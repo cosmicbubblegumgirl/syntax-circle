@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Syntax Circle is a quirky student study forum for developers, with code help, study rooms, quests, snippets and peer feedback."
+      content="Syntax Circle is a whimsical space-tech study forum for developers with learner accounts, progress tracking, timetables, questions, feedback and peer momentum."
     >
     <meta name="theme-color" content="#101917">
     <title>Syntax Circle | Student Developer Forum</title>
@@ -16,381 +16,58 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <button class="brand" id="homeButton" type="button" aria-label="Open Syntax Circle feed">
+        <button class="brand" id="brandButton" type="button" aria-label="Open Syntax Circle home">
           <span class="brand-mark" aria-hidden="true">
             <img src="assets/syntax-circle-icon.svg" alt="">
           </span>
           <span>
             <strong>Syntax Circle</strong>
-            <small>student dev study forum</small>
+            <small>orbit-born study forum</small>
           </span>
         </button>
+
         <nav class="nav-tabs" aria-label="Primary navigation">
-          <button class="active" data-tab="feed" type="button">Circle Feed</button>
-          <button data-tab="rooms" type="button">Study Rooms</button>
-          <button data-tab="lab" type="button">Snippet Lab</button>
-          <button data-tab="quests" type="button">Quest Board</button>
-          <button data-tab="profile" type="button">Profile</button>
-          <button data-tab="login" type="button">Login</button>
+          <button class="active" data-view="home" type="button">Home</button>
+          <button data-view="progress" type="button">My Progress</button>
+          <button data-view="timewarp" type="button">Timewarp Lab</button>
+          <button data-view="vortex" type="button">Curiosity Vortex</button>
+          <button data-view="feed" type="button">Experience Feed</button>
+          <button data-view="members" type="button">Circle Members</button>
+          <button data-view="profile" type="button">My Profile</button>
         </nav>
+
         <button class="profile-pill" id="profilePill" type="button">
           <span class="mini-avatar" id="pillAvatar">SC</span>
-          <span id="pillName">Guest dev</span>
+          <span id="pillName">Guest learner</span>
         </button>
       </header>
 
-      <main>
-        <section class="hero-panel">
-          <div class="hero-copy">
-            <p class="eyebrow">Peer-powered study circle</p>
-            <div class="hero-logo-lockup" aria-hidden="true">
-              <img src="assets/syntax-circle-logo.svg" alt="">
-            </div>
-            <h1>Ask better dev questions, share tiny wins, and grow in public.</h1>
-            <p>
-              A focused forum for student developers to post blockers, trade code snippets,
-              join study rooms, complete quests, and build a learner profile that shows momentum.
-            </p>
-            <div class="hero-actions">
-              <button class="primary-action" id="openComposer" type="button">Start a thread</button>
-              <button class="secondary-action" id="openLab" type="button">Open snippet lab</button>
-              <button class="secondary-action" id="openLogin" type="button">Create account</button>
-            </div>
-            <div class="spark-card">
-              <span>Daily spark</span>
-              <strong id="dailySparkTitle">Finding today's spark</strong>
-              <p id="dailySparkBody"></p>
-              <div class="button-row">
-                <button class="secondary-action small" id="useSpark" type="button">Use spark</button>
-                <button class="secondary-action small" id="nextSpark" type="button">Shuffle</button>
-              </div>
-            </div>
-          </div>
-          <aside class="circle-orbit" aria-label="Syntax Circle activity snapshot">
-            <div class="orbit-ring">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JS</span>
-              <span>Git</span>
-            </div>
-            <div class="orbit-core">
-              <strong id="heroThreadCount">0</strong>
-              <span>threads live</span>
-            </div>
-          </aside>
-        </section>
-
-        <section class="pulse-grid" aria-label="Syntax Circle pulse">
-          <div class="live-status">
-            <span>Live circle</span>
-            <strong id="liveStatus">Connecting</strong>
-          </div>
-          <div>
-            <span>Threads</span>
-            <strong id="pulseThreads">0</strong>
-          </div>
-          <div>
-            <span>Helpful replies</span>
-            <strong id="pulseComments">0</strong>
-          </div>
-          <div>
-            <span>Pinned stack</span>
-            <strong id="pulsePinned">0</strong>
-          </div>
-          <div>
-            <span>Next quest</span>
-            <strong id="pulseQuest">Ready</strong>
-          </div>
-        </section>
-
-        <section class="tab-panel active" id="feedPanel">
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow">Circle Feed</p>
-              <h2>Questions, wins, resources and debugging notes.</h2>
-            </div>
-            <div class="feed-tools">
-              <input id="searchInput" type="search" placeholder="Search threads, tags or code">
-              <select id="roomFilter" aria-label="Filter by study room">
-                <option value="all">All rooms</option>
-              </select>
-              <select id="typeFilter" aria-label="Filter by post type">
-                <option value="all">All types</option>
-                <option value="Question">Question</option>
-                <option value="Debug">Debug</option>
-                <option value="Resource">Resource</option>
-                <option value="Win">Win</option>
-              </select>
-            </div>
-          </div>
-
-          <section class="composer-card" id="composerCard">
-            <div class="composer-head">
-              <span class="mini-avatar" id="composerAvatar">SC</span>
-              <div>
-                <h3 id="composerName">Guest dev</h3>
-                <p>Post a blocker, study note, snippet or small victory.</p>
-              </div>
-            </div>
-            <div class="starter-row" aria-label="Thread starters">
-              <button class="secondary-action small" data-starter="debug" type="button">Debug help</button>
-              <button class="secondary-action small" data-starter="review" type="button">Review request</button>
-              <button class="secondary-action small" data-starter="win" type="button">Tiny win</button>
-              <button class="secondary-action small" data-starter="resource" type="button">Resource drop</button>
-            </div>
-            <div class="form-grid">
-              <label>
-                Thread type
-                <select id="postType">
-                  <option>Question</option>
-                  <option>Debug</option>
-                  <option>Resource</option>
-                  <option>Win</option>
-                </select>
-              </label>
-              <label>
-                Study room
-                <select id="postRoom"></select>
-              </label>
-              <label>
-                Tags
-                <input id="postTags" placeholder="javascript, css, git">
-              </label>
-            </div>
-            <label class="full-field">
-              Thread
-              <textarea id="postBody" placeholder="What are you trying to understand, fix or share?"></textarea>
-            </label>
-            <label class="full-field">
-              Code snippet
-              <textarea id="postCode" class="code-input" spellcheck="false" placeholder="Optional: paste a short snippet"></textarea>
-            </label>
-            <button class="primary-action" id="publishPost" type="button">Publish thread</button>
-          </section>
-
-          <section class="pinned-panel" id="pinnedPanel">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">Pinned Stack</p>
-                <h3>Threads you want to revisit.</h3>
-              </div>
-              <button class="secondary-action small" id="clearPins" type="button">Clear pins</button>
-            </div>
-            <div class="pinned-list" id="pinnedList"></div>
-          </section>
-
-          <div class="feed-list" id="feedList" aria-live="polite"></div>
-        </section>
-
-        <section class="tab-panel" id="loginPanel">
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow">Learner login</p>
-              <h2>Create an account, sign in, and join the live circle.</h2>
-            </div>
-          </div>
-          <div class="auth-layout">
-            <section class="auth-card">
-              <p class="eyebrow">Create account</p>
-              <h3>Claim your study handle.</h3>
-              <label>
-                Study handle
-                <input id="createHandle" autocomplete="username" placeholder="pixel-pilot">
-              </label>
-              <label>
-                Display name
-                <input id="createName" autocomplete="name" placeholder="Your name in the circle">
-              </label>
-              <label>
-                Password
-                <input id="createPassword" autocomplete="new-password" type="password" placeholder="At least 8 characters">
-              </label>
-              <button class="primary-action" id="createAccount" type="button">Create account</button>
-            </section>
-
-            <section class="auth-card">
-              <p class="eyebrow">Sign in</p>
-              <h3>Return to your circle.</h3>
-              <label>
-                Study handle
-                <input id="loginHandle" autocomplete="username" placeholder="pixel-pilot">
-              </label>
-              <label>
-                Password
-                <input id="loginPassword" autocomplete="current-password" type="password" placeholder="Your password">
-              </label>
-              <div class="button-row">
-                <button class="primary-action" id="signIn" type="button">Sign in</button>
-                <button class="secondary-action" id="signOut" type="button">Sign out</button>
-              </div>
-            </section>
-
-            <section class="auth-card account-card">
-              <p class="eyebrow">Account status</p>
-              <h3 id="accountStatus">Guest mode</h3>
-              <p id="accountNote">You can browse the circle now. Sign in to publish threads, reply, and carry your profile between devices.</p>
-            </section>
-          </div>
-        </section>
-
-        <section class="tab-panel" id="roomsPanel">
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow">Study Rooms</p>
-              <h2>Pick a circle and keep learning with a clear rhythm.</h2>
-            </div>
-            <button class="primary-action" id="matchBuddy" type="button">Find study buddy</button>
-          </div>
-          <section class="buddy-card" id="buddyCard">
-            <p class="eyebrow">Buddy Matcher</p>
-            <h3>Pair up for a focused study sprint.</h3>
-            <p id="buddyText">Join a room or click the matcher to get a peer-study plan.</p>
-          </section>
-          <div class="room-grid" id="roomGrid"></div>
-        </section>
-
-        <section class="tab-panel" id="labPanel">
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow">Snippet Lab</p>
-              <h2>Test tiny front-end ideas before asking for feedback.</h2>
-            </div>
-            <button class="secondary-action" id="saveSnippetPost" type="button">Save as thread</button>
-          </div>
-          <div class="lab-layout">
-            <section class="lab-editor">
-              <div class="editor-tabs" aria-label="Snippet editors">
-                <button class="active" data-editor="html" type="button">HTML</button>
-                <button data-editor="css" type="button">CSS</button>
-                <button data-editor="js" type="button">JS</button>
-              </div>
-              <textarea id="htmlEditor" class="code-input editor active" spellcheck="false"></textarea>
-              <textarea id="cssEditor" class="code-input editor" spellcheck="false"></textarea>
-              <textarea id="jsEditor" class="code-input editor" spellcheck="false"></textarea>
-              <div class="button-row">
-                <button class="primary-action" id="runPreview" type="button">Run preview</button>
-                <button class="secondary-action" id="resetSnippet" type="button">Reset starter</button>
-                <button class="secondary-action" id="copySnippet" type="button">Copy snippet</button>
-              </div>
-            </section>
-            <section class="preview-card">
-              <div class="browser-bar">
-                <span></span>
-                <span></span>
-                <span></span>
-                <p>Snippet preview</p>
-              </div>
-              <iframe id="snippetPreview" title="Snippet preview" sandbox="allow-scripts"></iframe>
-              <div class="quick-check" id="quickCheck"></div>
-            </section>
-          </div>
-        </section>
-
-        <section class="tab-panel" id="questsPanel">
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow">Quest Board</p>
-              <h2>Small developer quests that turn practice into proof.</h2>
-            </div>
-            <div class="focus-card">
-              <span>Focus sprint</span>
-              <strong id="focusClock">20:00</strong>
-              <button class="primary-action small" id="toggleFocus" type="button">Start</button>
-            </div>
-          </div>
-          <div class="quest-grid" id="questGrid"></div>
-        </section>
-
-        <section class="tab-panel" id="profilePanel">
-          <div class="profile-layout">
-            <section class="profile-card">
-              <p class="eyebrow">Developer profile</p>
-              <h2>Make the circle know who is posting.</h2>
-              <label>
-                Username
-                <input id="profileName" placeholder="Your study name">
-              </label>
-              <label>
-                Learning track
-                <select id="profileTrack">
-                  <option>Frontend Foundations</option>
-                  <option>JavaScript Learner</option>
-                  <option>Full-Stack Starter</option>
-                  <option>Data Structures Explorer</option>
-                  <option>Git and GitHub Builder</option>
-                </select>
-              </label>
-              <label>
-                Weekly goal
-                <input id="profileGoal" placeholder="Ship one small project">
-              </label>
-              <label>
-                Profile picture link
-                <input id="profilePhoto" inputmode="url" placeholder="https://example.com/profile.jpg">
-              </label>
-              <div class="avatar-row" id="avatarRow" aria-label="Avatar colours"></div>
-              <div class="button-row">
-                <button class="primary-action" id="saveProfile" type="button">Save profile</button>
-                <button class="secondary-action" id="exportWorkspace" type="button">Export workspace</button>
-              </div>
-            </section>
-            <section class="stats-card">
-              <p class="eyebrow">Momentum</p>
-              <div class="stat-grid">
-                <div>
-                  <span>Threads</span>
-                  <strong id="statThreads">0</strong>
-                </div>
-                <div>
-                  <span>Comments</span>
-                  <strong id="statComments">0</strong>
-                </div>
-                <div>
-                  <span>Rooms joined</span>
-                  <strong id="statRooms">0</strong>
-                </div>
-                <div>
-                  <span>Quests done</span>
-                  <strong id="statQuests">0</strong>
-                </div>
-              </div>
-              <button class="danger-action" id="resetWorkspace" type="button">Reset local workspace</button>
-            </section>
-          </div>
-        </section>
-      </main>
+      <main id="app" tabindex="-1"></main>
 
       <footer>
-        <span class="footer-brand"><img src="assets/syntax-circle-icon.svg" alt=""> Syntax Circle study forum</span>
-        <a href="https://github.com/cosmicbubblegumgirl" target="_blank" rel="noreferrer">GitHub universe</a>
+        <span class="footer-brand"><img src="assets/syntax-circle-icon.svg" alt=""> Syntax Circle</span>
+        <a href="https://cosmicbubblegumgirl.github.io/" target="_blank" rel="noreferrer">portfolio constellation</a>
+        <a href="https://cosmicbubblegumgirl.github.io/syntax-circle/" target="_blank" rel="noreferrer">live circle</a>
       </footer>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    </div>
 
-    <div id="postBlueprint" hidden>
-      <article class="post-card">
-        <div class="post-head">
-          <span class="mini-avatar post-avatar"></span>
+      <button class="xayle-summon" id="summonXayle" type="button" aria-expanded="false" aria-controls="xaylePanel">
+        <span aria-hidden="true">&#10022;</span>
+        <span>Summon Xayle</span>
+      </button>
+
+      <aside class="xayle-panel" id="xaylePanel" aria-label="Xayle study guide" hidden>
+        <div class="xayle-head">
+          <div class="xayle-gem" aria-hidden="true"></div>
           <div>
-            <h3></h3>
-            <p></p>
+            <p class="eyebrow">Xayle</p>
+            <h2>Study orbit keeper</h2>
           </div>
-          <span class="post-type"></span>
+          <button class="icon-button" id="closeXayle" type="button" aria-label="Close Xayle panel">x</button>
         </div>
-        <div class="post-meta"></div>
-        <p class="post-body"></p>
-        <pre class="post-code"></pre>
-        <div class="post-actions">
-          <button class="secondary-action small pin-button" type="button">Pin</button>
-          <button class="secondary-action small solve-button" type="button">Solved it</button>
-          <span class="solve-count"></span>
-        </div>
-        <div class="comments"></div>
-        <div class="comment-form">
-          <input placeholder="Add a helpful reply">
-          <button class="primary-action small" type="button">Reply</button>
-        </div>
-      </article>
+        <div id="xayleBody"></div>
+      </aside>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
 
     <script src="app.js" defer></script>

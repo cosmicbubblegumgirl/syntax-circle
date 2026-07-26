@@ -1,7 +1,7 @@
 {
   "name": "Syntax Circle",
   "short_name": "Syntax Circle",
-  "description": "A student developer study forum with threads, rooms, quests, snippets and peer feedback.",
+  "description": "A space-tech student developer forum with profiles, progress, timetables, questions, sandboxes and peer feedback.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#faf8f0",

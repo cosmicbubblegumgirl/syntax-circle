@@ -1,265 +1,132 @@
-const avatarSwatches = [
-  "linear-gradient(135deg, #2ad6ac, #5d4bff)",
-  "linear-gradient(135deg, #ff705c, #f4bd4f)",
-  "linear-gradient(135deg, #101917, #2ad6ac)",
-  "linear-gradient(135deg, #5d4bff, #ff70c8)",
-  "linear-gradient(135deg, #f4bd4f, #2ad6ac)",
-];
-
 const liveApiHost = "syntax-circle-live-service.quantumcupcake.chat" + "g" + "pt.site";
 const liveApiBase = `https://${liveApiHost}`;
 const sessionKey = "syntax-circle-session";
 
-const rooms = [
+const avatarSwatches = [
+  "linear-gradient(135deg, #31d8b1, #6255f6)",
+  "linear-gradient(135deg, #ff765f, #f4bd4f)",
+  "linear-gradient(135deg, #101917, #31d8b1)",
+  "linear-gradient(135deg, #6255f6, #2d93ff)",
+  "linear-gradient(135deg, #f4bd4f, #31d8b1)",
+];
+
+const localModules = [
   {
-    id: "frontend",
-    title: "Frontend Foundations",
-    focus: "HTML, CSS, responsive layouts and accessibility basics.",
-    rhythm: "Post one layout question and one tiny win each week.",
-    tags: ["HTML", "CSS", "Responsive"],
-    members: 18,
+    id: "module-orientation",
+    title: "Accelerator Orientation",
+    category: "Foundation",
+    description: "Set up tools, habits, notes and proof of learning.",
   },
   {
-    id: "javascript",
-    title: "JavaScript Debug Table",
-    focus: "Functions, arrays, objects, DOM events and debugging habits.",
-    rhythm: "Bring one error message, one theory and one attempted fix.",
-    tags: ["JS", "DOM", "Debug"],
-    members: 24,
-  },
-  {
-    id: "git",
+    id: "module-git",
     title: "Git Garden",
-    focus: "Commits, branches, pull requests and GitHub Pages confidence.",
-    rhythm: "Share a commit message and the reason behind it.",
-    tags: ["Git", "GitHub", "Deploy"],
-    members: 12,
+    category: "Developer Workflow",
+    description: "Practise commits, branches, pull requests and project history.",
   },
   {
-    id: "algorithms",
-    title: "Algorithm Arcade",
-    focus: "Loops, problem solving, data structures and interview drills.",
-    rhythm: "Explain the approach before posting code.",
-    tags: ["Loops", "Arrays", "Logic"],
-    members: 15,
+    id: "module-html-css",
+    title: "Interface Foundations",
+    category: "Frontend",
+    description: "Build responsive layouts with HTML, CSS and accessibility basics.",
   },
   {
-    id: "career",
+    id: "module-js",
+    title: "JavaScript Debug Table",
+    category: "Programming",
+    description: "Strengthen functions, arrays, objects, DOM events and debugging.",
+  },
+  {
+    id: "module-api",
+    title: "API Stargazing",
+    category: "Integration",
+    description: "Connect interfaces to services and data.",
+  },
+  {
+    id: "module-sap",
+    title: "SAP Experience Lab",
+    category: "SAP",
+    description: "Translate SAP concepts into working evidence and learner notes.",
+  },
+  {
+    id: "module-project",
+    title: "Project Lab",
+    category: "Portfolio",
+    description: "Shape project work into features, feedback and proof.",
+  },
+  {
+    id: "module-career",
     title: "Portfolio Pantry",
-    focus: "Project writeups, learner reflections and interview stories.",
-    rhythm: "Turn rough progress into one clear evidence paragraph.",
-    tags: ["Portfolio", "CV", "Stories"],
-    members: 20,
-  },
-  {
-    id: "build",
-    title: "Build Buddies",
-    focus: "Tiny projects, review swaps and launch checklists.",
-    rhythm: "Post what changed, what broke and what you need reviewed.",
-    tags: ["Projects", "Review", "Ship"],
-    members: 17,
+    category: "Career",
+    description: "Turn progress into project stories and interview talking points.",
   },
 ];
 
-const firstThreads = [
+const starterPosts = [
   {
-    id: "thread-css-layout",
+    id: "starter-post-1",
+    userId: "",
     author: "Mila R.",
     track: "Frontend Foundations",
     avatar: avatarSwatches[0],
-    type: "Question",
-    room: "frontend",
-    tags: "css, grid, mobile",
-    body:
-      "My cards look neat on desktop but stack awkwardly on mobile. Should I change the grid columns or the card width first?",
-    code: ".card-grid {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 14px;\n}\n\n.card-grid > * {\n  flex: 1 1 220px;\n}",
-    solved: 3,
+    photo: "",
+    type: "Challenge",
+    room: "Interface Foundations",
+    tags: "css, layout",
+    body: "My cards behaved beautifully on desktop and then became dramatic on mobile. I fixed the spacing by switching from stubborn widths to minmax grid tracks.",
+    code: ".card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }",
+    imageUrl: "",
     createdAt: "2026-07-26T08:10:00.000Z",
-    comments: [
-      {
-        author: "Thabo N.",
-        track: "JavaScript Learner",
-        avatar: avatarSwatches[2],
-        message: "Start with the grid. Try repeat(auto-fit, minmax(220px, 1fr)) so the layout can breathe.",
-        createdAt: "2026-07-26T08:24:00.000Z",
-      },
-    ],
+    updatedAt: "2026-07-26T08:10:00.000Z",
+    accelerateCount: 6,
+    viewerHasAccelerated: false,
   },
   {
-    id: "thread-form-debug",
+    id: "starter-post-2",
+    userId: "",
     author: "Anele K.",
-    track: "Full-Stack Starter",
+    track: "SAP Experience Lab",
     avatar: avatarSwatches[1],
-    type: "Debug",
-    room: "javascript",
-    tags: "events, forms, console",
-    body:
-      "I found the bug: my button was submitting the form before my click handler finished. Changing the type helped.",
-    code: '<button type="button" id="save">Save note</button>',
-    solved: 5,
-    createdAt: "2026-07-26T09:05:00.000Z",
-    comments: [
-      {
-        author: "Noor P.",
-        track: "Git and GitHub Builder",
-        avatar: avatarSwatches[3],
-        message: "Good catch. That is a perfect tiny lesson to add to a project README.",
-        createdAt: "2026-07-26T09:16:00.000Z",
-      },
-    ],
-  },
-  {
-    id: "thread-git-history",
-    author: "Lerato M.",
-    track: "Git and GitHub Builder",
-    avatar: avatarSwatches[4],
-    type: "Resource",
-    room: "git",
-    tags: "commits, github-pages, workflow",
-    body:
-      "My new study rule: every commit message should finish the sentence 'This change...' It makes my history easier to read.",
-    code: "git commit -m \"Add study room filters\"",
-    solved: 4,
-    createdAt: "2026-07-26T10:20:00.000Z",
-    comments: [],
-  },
-  {
-    id: "thread-array-win",
-    author: "Kai S.",
-    track: "Data Structures Explorer",
-    avatar: avatarSwatches[2],
+    photo: "",
     type: "Win",
-    room: "algorithms",
-    tags: "arrays, practice, confidence",
-    body:
-      "I finally explained map, filter and reduce without reading notes. Tiny win, big relief.",
-    code: "const passed = scores.filter((score) => score >= 50);",
-    solved: 7,
-    createdAt: "2026-07-26T11:35:00.000Z",
-    comments: [
-      {
-        author: "Mila R.",
-        track: "Frontend Foundations",
-        avatar: avatarSwatches[0],
-        message: "That is a big milestone. Try teaching it back with one real data example next.",
-        createdAt: "2026-07-26T11:42:00.000Z",
-      },
-    ],
+    room: "SAP Experience Lab",
+    tags: "sap, notes",
+    body: "Tiny win: I turned one confusing process flow into a hand-drawn map first, then rebuilt it digitally. Suddenly the jargon stopped shouting at me.",
+    code: "",
+    imageUrl: "",
+    createdAt: "2026-07-26T09:35:00.000Z",
+    updatedAt: "2026-07-26T09:35:00.000Z",
+    accelerateCount: 9,
+    viewerHasAccelerated: false,
   },
 ];
-
-const quests = [
-  {
-    id: "quest-question",
-    title: "Ask a sharper question",
-    room: "frontend",
-    reward: "Better answers from peers.",
-    tasks: ["State the goal", "Paste the smallest snippet", "Name what you already tried"],
-  },
-  {
-    id: "quest-debug",
-    title: "Debug diary",
-    room: "javascript",
-    reward: "A reusable problem-solving note.",
-    tasks: ["Copy the error", "Write your theory", "Record the fix"],
-  },
-  {
-    id: "quest-commit",
-    title: "Commit with context",
-    room: "git",
-    reward: "Cleaner project history.",
-    tasks: ["Write one focused commit", "Explain why it matters", "Push it"],
-  },
-  {
-    id: "quest-review",
-    title: "Review swap",
-    room: "build",
-    reward: "Friendlier peer feedback.",
-    tasks: ["Open a live project", "Find one strength", "Suggest one small improvement"],
-  },
-  {
-    id: "quest-story",
-    title: "Portfolio proof note",
-    room: "career",
-    reward: "A stronger project story.",
-    tasks: ["Name the user problem", "Describe your build choice", "Point to evidence"],
-  },
-  {
-    id: "quest-logic",
-    title: "Explain before code",
-    room: "algorithms",
-    reward: "Cleaner algorithm thinking.",
-    tasks: ["Write the input", "Write the steps", "Then write the code"],
-  },
-];
-
-const sparks = [
-  {
-    title: "Tiny Bug Museum",
-    body: "Post one bug you fixed, the line that caused it, and the clue that finally helped.",
-    type: "Debug",
-    room: "javascript",
-    tags: "debug, tiny-bug",
-  },
-  {
-    title: "Rubber Duck Relay",
-    body: "Explain a concept you learned today as if your study buddy has never seen it before.",
-    type: "Question",
-    room: "algorithms",
-    tags: "explain, practice",
-  },
-  {
-    title: "CSS Outfit Check",
-    body: "Share a layout or component and ask for one spacing, colour or responsiveness improvement.",
-    type: "Question",
-    room: "frontend",
-    tags: "css, review",
-  },
-  {
-    title: "Commit Confessional",
-    body: "Share a commit message and what the change actually improved for a user.",
-    type: "Resource",
-    room: "git",
-    tags: "git, workflow",
-  },
-  {
-    title: "Portfolio Proof Bite",
-    body: "Turn one small build into a two-sentence portfolio note: problem, action, evidence.",
-    type: "Win",
-    room: "career",
-    tags: "portfolio, proof",
-  },
-];
-
-const buddies = ["Mila R.", "Anele K.", "Noor P.", "Lerato M.", "Kai S.", "Thabo N."];
 
 const pocketSnippet = {
   html: `<main class="study-card">
   <span>Today I learned</span>
-  <h1>CSS Grid can adapt without panic.</h1>
-  <p>Resize the preview idea in your head: the card stays calm.</p>
-  <button>Save tiny win</button>
+  <h1>Small proof beats vague progress.</h1>
+  <p>One saved note, one working button, one cleaner explanation.</p>
+  <button type="button">Save tiny win</button>
 </main>`,
   css: `.study-card {
   max-width: 520px;
   margin: 48px auto;
   padding: 24px;
-  border: 2px solid #14201d;
-  border-radius: 12px;
+  border: 2px solid #101917;
+  border-radius: 8px;
   font-family: system-ui, sans-serif;
   background: #f8fff8;
 }
 
 .study-card span {
-  color: #0d8069;
+  color: #087e6b;
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .study-card button {
   border: 0;
-  border-radius: 10px;
-  background: #14201d;
+  border-radius: 8px;
+  background: #101917;
   color: white;
   padding: 10px 14px;
 }`,
@@ -268,243 +135,85 @@ const pocketSnippet = {
 });`,
 };
 
+const xayleLines = [
+  "Pick one orbit today: ask, build, revise or rest. Four choices. No fog.",
+  "If a task feels huge, write the smallest proof you could finish in twenty minutes.",
+  "A good question has three stars: goal, attempt, blocker.",
+  "Schedule catch-up before guilt starts writing fan fiction.",
+  "Portfolio evidence is just a learning receipt with a little polish.",
+];
+
 const state = {
-  activeTab: "feed",
+  view: "home",
+  authMode: "login",
+  token: localStorage.getItem(sessionKey) || "",
+  user: null,
+  stats: {},
+  modules: localModules,
+  progress: [],
+  sessions: [],
+  scheduleDraft: [],
+  posts: starterPosts,
+  postComments: [],
+  questions: [],
+  answers: [],
+  questionComments: [],
+  members: [],
+  snippet: readLocal("syntax-circle-snippet", pocketSnippet),
   activeEditor: "html",
-  signedIn: false,
-  liveStatus: "Connecting",
-  sessionToken: load(sessionKey, ""),
-  remotePosts: {},
-  remoteComments: {},
-  profile: load("syntax-profile", {
-    name: "Guest dev",
-    track: "Frontend Foundations",
-    goal: "Ship one small project",
-    avatar: avatarSwatches[0],
-    photo: "",
-  }),
-  localPosts: load("syntax-posts", firstThreads),
-  posts: load("syntax-posts", firstThreads),
-  joinedRooms: load("syntax-rooms", {}),
-  completedQuests: load("syntax-quests", {}),
-  pinnedPosts: load("syntax-pins", []),
-  sparkIndex: load("syntax-spark", 0),
-  snippet: load("syntax-snippet", pocketSnippet),
-  focus: load("syntax-focus", {
-    active: false,
-    startedAt: 0,
-    duration: 20 * 60,
-  }),
-};
-
-const els = {
-  navTabs: document.querySelectorAll("[data-tab]"),
-  panels: {
-    feed: document.querySelector("#feedPanel"),
-    login: document.querySelector("#loginPanel"),
-    rooms: document.querySelector("#roomsPanel"),
-    lab: document.querySelector("#labPanel"),
-    quests: document.querySelector("#questsPanel"),
-    profile: document.querySelector("#profilePanel"),
+  filters: {
+    progress: "all",
+    sessions: "all",
+    sessionDay: "",
+    sessionModule: "all",
+    questions: "newest",
+    questionSearch: "",
+    posts: "all",
+    postSearch: "",
+    memberSearch: "",
   },
-  profilePill: document.querySelector("#profilePill"),
-  pillAvatar: document.querySelector("#pillAvatar"),
-  pillName: document.querySelector("#pillName"),
-  composerAvatar: document.querySelector("#composerAvatar"),
-  composerName: document.querySelector("#composerName"),
-  heroThreadCount: document.querySelector("#heroThreadCount"),
-  dailySparkTitle: document.querySelector("#dailySparkTitle"),
-  dailySparkBody: document.querySelector("#dailySparkBody"),
-  liveStatus: document.querySelector("#liveStatus"),
-  pulseThreads: document.querySelector("#pulseThreads"),
-  pulseComments: document.querySelector("#pulseComments"),
-  pulsePinned: document.querySelector("#pulsePinned"),
-  pulseQuest: document.querySelector("#pulseQuest"),
-  searchInput: document.querySelector("#searchInput"),
-  roomFilter: document.querySelector("#roomFilter"),
-  typeFilter: document.querySelector("#typeFilter"),
-  postType: document.querySelector("#postType"),
-  postRoom: document.querySelector("#postRoom"),
-  postTags: document.querySelector("#postTags"),
-  postBody: document.querySelector("#postBody"),
-  postCode: document.querySelector("#postCode"),
-  pinnedList: document.querySelector("#pinnedList"),
-  feedList: document.querySelector("#feedList"),
-  postBlueprint: document.querySelector("#postBlueprint"),
-  roomGrid: document.querySelector("#roomGrid"),
-  questGrid: document.querySelector("#questGrid"),
-  htmlEditor: document.querySelector("#htmlEditor"),
-  cssEditor: document.querySelector("#cssEditor"),
-  jsEditor: document.querySelector("#jsEditor"),
-  snippetPreview: document.querySelector("#snippetPreview"),
-  quickCheck: document.querySelector("#quickCheck"),
-  buddyText: document.querySelector("#buddyText"),
-  focusClock: document.querySelector("#focusClock"),
-  toggleFocus: document.querySelector("#toggleFocus"),
-  profileName: document.querySelector("#profileName"),
-  profileTrack: document.querySelector("#profileTrack"),
-  profileGoal: document.querySelector("#profileGoal"),
-  profilePhoto: document.querySelector("#profilePhoto"),
-  avatarRow: document.querySelector("#avatarRow"),
-  createHandle: document.querySelector("#createHandle"),
-  createName: document.querySelector("#createName"),
-  createPassword: document.querySelector("#createPassword"),
-  loginHandle: document.querySelector("#loginHandle"),
-  loginPassword: document.querySelector("#loginPassword"),
-  accountStatus: document.querySelector("#accountStatus"),
-  accountNote: document.querySelector("#accountNote"),
-  statThreads: document.querySelector("#statThreads"),
-  statComments: document.querySelector("#statComments"),
-  statRooms: document.querySelector("#statRooms"),
-  statQuests: document.querySelector("#statQuests"),
-  toast: document.querySelector("#toast"),
+  pendingPhoto: "",
+  pendingPostImage: "",
+  xayleOpen: false,
 };
 
-function load(key, fallback) {
+const app = document.querySelector("#app");
+const toast = document.querySelector("#toast");
+const navButtons = document.querySelectorAll("[data-view]");
+const profilePill = document.querySelector("#profilePill");
+const pillAvatar = document.querySelector("#pillAvatar");
+const pillName = document.querySelector("#pillName");
+const xaylePanel = document.querySelector("#xaylePanel");
+const xayleBody = document.querySelector("#xayleBody");
+const summonXayle = document.querySelector("#summonXayle");
+
+function readLocal(key, fallback) {
   try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
   } catch {
     return fallback;
   }
 }
 
-function save(key, value) {
+function writeLocal(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+function text(value, fallback = "") {
+  return String(value ?? fallback).trim();
+}
+
 function cleanHandle(value) {
-  return value
-    .trim()
+  return text(value)
     .toLowerCase()
     .replace(/[^a-z0-9_-]/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
 }
 
-function canUseLive() {
-  return Boolean(state.sessionToken && state.signedIn);
-}
-
-async function liveRequest(path, options = {}) {
-  const headers = {
-    "Content-Type": "application/json",
-    ...(options.headers || {}),
-  };
-  if (state.sessionToken) headers.Authorization = `Bearer ${state.sessionToken}`;
-  const response = await fetch(`${liveApiBase}${path}`, {
-    ...options,
-    headers,
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || "Live circle request failed.");
-  return data;
-}
-
-function createId(prefix) {
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-}
-
-function initials(name) {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("") || "SC";
-}
-
-function cleanPhotoUrl(value) {
-  const url = String(value || "").trim();
-  if (!url || !/^https?:\/\//i.test(url)) return "";
-  return url.replace(/["\\\n\r]/g, "");
-}
-
-function paintAvatar(element, name, avatar, photo = "") {
-  const picture = cleanPhotoUrl(photo);
-  element.style.setProperty("--avatar", avatar || avatarSwatches[0]);
-  element.style.backgroundImage = picture ? `url("${picture}")` : "";
-  element.classList.toggle("has-photo", Boolean(picture));
-  element.textContent = picture ? "" : initials(name);
-}
-
-function formatDate(value) {
-  return new Intl.DateTimeFormat("en-ZA", {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(value));
-}
-
-function showToast(message) {
-  els.toast.textContent = message;
-  els.toast.classList.add("show");
-  window.clearTimeout(showToast.timer);
-  showToast.timer = window.setTimeout(() => els.toast.classList.remove("show"), 2200);
-}
-
-function setLiveStatus(message) {
-  state.liveStatus = message;
-  if (els.liveStatus) els.liveStatus.textContent = message;
-}
-
-function renderAccount() {
-  if (!els.accountStatus) return;
-  if (state.signedIn) {
-    els.accountStatus.textContent = `${state.profile.name} is signed in`;
-    els.accountNote.textContent =
-      "Threads, replies and profile changes now sync through the live circle. Other signed-in learners can see and reply to your posts.";
-    els.pillName.textContent = state.profile.name;
-    setLiveStatus("Signed in");
-    return;
-  }
-  els.accountStatus.textContent = "Guest mode";
-  els.accountNote.textContent =
-    "You can browse the circle now. Sign in to publish threads, reply, and carry your profile between devices.";
-  setLiveStatus("Ready");
-}
-
-async function publishProfile() {
-  if (!canUseLive()) return;
-  const profile = {
-    name: state.profile.name,
-    track: state.profile.track,
-    goal: state.profile.goal,
-    avatar: state.profile.avatar,
-    photo: cleanPhotoUrl(state.profile.photo),
-  };
-  try {
-    const data = await liveRequest("/api/profile", {
-      method: "PATCH",
-      body: JSON.stringify(profile),
-    });
-    applySignedInProfile(data.user);
-  } catch (error) {
-    showToast(error.message);
-  }
-}
-
-function applySignedInProfile(profile = {}) {
-  state.profile = {
-    name: profile.name || state.profile.name || "Guest dev",
-    track: profile.track || state.profile.track || "Frontend Foundations",
-    goal: profile.goal || state.profile.goal || "Ship one small project",
-    avatar: profile.avatar || state.profile.avatar || avatarSwatches[0],
-    photo: cleanPhotoUrl(profile.photo || state.profile.photo),
-  };
-  save("syntax-profile", state.profile);
-  renderProfilePills();
-  renderProfile();
-  renderAccount();
-}
-
-function roomName(roomId) {
-  return rooms.find((room) => room.id === roomId)?.title ?? roomId;
-}
-
 function escapeHtml(value) {
-  return String(value)
+  return String(value ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
@@ -512,830 +221,1599 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function switchTab(tabId) {
-  state.activeTab = tabId;
-  els.navTabs.forEach((button) => button.classList.toggle("active", button.dataset.tab === tabId));
-  Object.entries(els.panels).forEach(([id, panel]) => panel.classList.toggle("active", id === tabId));
-  if (tabId === "profile") renderProfile();
+function initials(name) {
+  return (
+    text(name, "SC")
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() || "")
+      .join("") || "SC"
+  );
 }
 
-function renderProfilePills() {
-  const name = state.profile.name || "Guest dev";
-  [els.pillAvatar, els.composerAvatar].forEach((avatar) => {
-    paintAvatar(avatar, name, state.profile.avatar, state.profile.photo);
-  });
-  els.pillName.textContent = name;
-  els.composerName.textContent = name;
+function canUsePhoto(value) {
+  return /^https?:\/\//i.test(value) || /^data:image\/(png|jpe?g|webp);base64,/i.test(value);
 }
 
-function activeSpark() {
-  return sparks[state.sparkIndex % sparks.length];
+function avatarMarkup(person, size = "mini-avatar") {
+  const name = person?.name || person?.author || "Circle learner";
+  const photo = text(person?.photo || person?.avatarUrl);
+  const avatar = text(person?.avatar, avatarSwatches[0]);
+  const photoStyle = canUsePhoto(photo) ? `background-image:url('${escapeHtml(photo)}')` : "";
+  const classes = `${size}${canUsePhoto(photo) ? " has-photo" : ""}`;
+  return `<span class="${classes}" style="--avatar:${escapeHtml(avatar)};${photoStyle}" aria-label="${escapeHtml(name)} profile picture">${canUsePhoto(photo) ? "" : initials(name)}</span>`;
 }
 
-function renderSpark() {
-  const spark = activeSpark();
-  els.dailySparkTitle.textContent = spark.title;
-  els.dailySparkBody.textContent = spark.body;
+function paintTopProfile() {
+  const user = state.user;
+  const name = user?.name || "Guest learner";
+  pillName.textContent = name;
+  pillAvatar.style.setProperty("--avatar", user?.avatar || avatarSwatches[0]);
+  const photo = text(user?.photo);
+  if (canUsePhoto(photo)) {
+    pillAvatar.style.backgroundImage = `url("${photo}")`;
+    pillAvatar.classList.add("has-photo");
+    pillAvatar.textContent = "";
+  } else {
+    pillAvatar.style.backgroundImage = "";
+    pillAvatar.classList.remove("has-photo");
+    pillAvatar.textContent = initials(name);
+  }
 }
 
-function useSpark() {
-  const spark = activeSpark();
-  els.postType.value = spark.type;
-  els.postRoom.value = spark.room;
-  els.postTags.value = spark.tags;
-  els.postBody.value = spark.body;
-  switchTab("feed");
-  document.querySelector("#composerCard").scrollIntoView({ behavior: "smooth", block: "start" });
-  showToast("Spark loaded into the composer.");
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
-function nextSpark() {
-  state.sparkIndex = (state.sparkIndex + 1) % sparks.length;
-  save("syntax-spark", state.sparkIndex);
-  renderSpark();
+async function api(path, options = {}) {
+  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+  if (state.token) headers.Authorization = `Bearer ${state.token}`;
+  const response = await fetch(`${liveApiBase}${path}`, { ...options, headers });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "The circle could not finish that request.");
+  return data;
 }
 
-function nextOpenQuest() {
-  return quests.find((quest) => !state.completedQuests[quest.id]) ?? quests[0];
+function isSignedIn() {
+  return Boolean(state.user && state.token);
 }
 
-function renderPulse() {
-  const commentCount = state.posts.reduce((total, post) => total + post.comments.length, 0);
-  const nextQuest = nextOpenQuest();
-  els.pulseThreads.textContent = state.posts.length;
-  els.pulseComments.textContent = commentCount;
-  els.pulsePinned.textContent = state.pinnedPosts.length;
-  els.pulseQuest.textContent = nextQuest ? nextQuest.title : "Complete";
+function viewRequiresAccount(view) {
+  return ["progress", "timewarp", "vortex", "feed", "members", "profile"].includes(view);
 }
 
-function normalizeLivePost(data, id) {
-  if (!data || !data.body) return null;
-  return {
-    id,
-    author: data.author || "Circle learner",
-    track: data.track || "Frontend Foundations",
-    avatar: data.avatar || avatarSwatches[0],
-    photo: cleanPhotoUrl(data.photo),
-    type: data.type || "Question",
-    room: data.room || "frontend",
-    tags: data.tags || "study",
-    body: data.body || "",
-    code: data.code || "",
-    solved: Number(data.solved || 0),
-    createdAt: data.createdAt || new Date().toISOString(),
-    userId: data.userId || "",
-    live: true,
-    comments: [],
-  };
-}
-
-function normalizeLiveComment(data, id) {
-  if (!data || !data.message || !data.postId) return null;
-  return {
-    id,
-    postId: data.postId,
-    author: data.author || "Circle learner",
-    track: data.track || "Frontend Foundations",
-    avatar: data.avatar || avatarSwatches[0],
-    photo: cleanPhotoUrl(data.photo),
-    message: data.message,
-    createdAt: data.createdAt || new Date().toISOString(),
-    userId: data.userId || "",
-  };
-}
-
-function commentsForPost(postId) {
-  return Object.values(state.remoteComments)
-    .filter((comment) => comment.postId === postId)
-    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-}
-
-function rebuildLiveFeed() {
-  const remotePosts = Object.values(state.remotePosts)
-    .map((post) => ({
-      ...post,
-      comments: commentsForPost(post.id),
-    }))
-    .filter((post) => post.body);
-  const remoteIds = new Set(remotePosts.map((post) => post.id));
-  const localPosts = state.localPosts
-    .filter((post) => !remoteIds.has(post.id))
-    .map((post) => ({
-      ...post,
-      comments: [...post.comments, ...commentsForPost(post.id)],
-    }));
-  state.posts = [...remotePosts, ...localPosts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  if (els.feedList) renderFeed();
-  if (els.statThreads) renderStats();
-}
-
-function renderPinned() {
-  const pinned = state.pinnedPosts
-    .map((id) => state.posts.find((post) => post.id === id))
-    .filter(Boolean);
-
-  if (pinned.length === 0) {
-    els.pinnedList.innerHTML = '<div class="empty-state"><h3>No pinned threads yet</h3><p>Pin useful threads from the feed to build your study stack.</p></div>';
+function setView(view) {
+  if (viewRequiresAccount(view) && !isSignedIn()) {
+    state.view = "home";
+    state.authMode = view === "profile" ? "login" : state.authMode;
+    render();
+    document.querySelector("#authCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast("Log in or create an account to enter that part of the circle.");
     return;
   }
-
-  els.pinnedList.innerHTML = pinned
-    .map(
-      (post) => `
-        <button class="pinned-item" data-pin-jump="${post.id}" type="button">
-          <span>${escapeHtml(post.type)} / ${escapeHtml(roomName(post.room))}</span>
-          <strong>${escapeHtml(post.body.slice(0, 92))}${post.body.length > 92 ? "..." : ""}</strong>
-        </button>
-      `,
-    )
-    .join("");
-
-  document.querySelectorAll("[data-pin-jump]").forEach((button) => {
-    button.addEventListener("click", () => {
-      els.searchInput.value = "";
-      els.roomFilter.value = "all";
-      els.typeFilter.value = "all";
-      renderFeed();
-      showToast("Pinned thread is in the feed below.");
-    });
-  });
+  state.view = view;
+  render();
+  app.focus();
 }
 
-function renderFilters() {
-  const options = rooms.map((room) => `<option value="${room.id}">${escapeHtml(room.title)}</option>`).join("");
-  els.roomFilter.insertAdjacentHTML("beforeend", options);
-  els.postRoom.innerHTML = options;
+function syncNav() {
+  navButtons.forEach((button) => {
+    const active = button.dataset.view === state.view;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-current", active ? "page" : "false");
+  });
+  paintTopProfile();
+}
+
+function formatDate(value) {
+  if (!value) return "No date";
+  return new Intl.DateTimeFormat("en-ZA", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
+}
+
+function formatPlainDate(value) {
+  if (!value) return "No date";
+  return new Intl.DateTimeFormat("en-ZA", { weekday: "short", month: "short", day: "numeric" }).format(new Date(`${value}T12:00:00`));
+}
+
+function minutesBetween(start, end) {
+  const [sh, sm] = start.split(":").map(Number);
+  const [eh, em] = end.split(":").map(Number);
+  return eh * 60 + em - (sh * 60 + sm);
+}
+
+function hoursLabel(minutes) {
+  if (!minutes) return "0h";
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return `${hours ? `${hours}h` : ""}${hours && mins ? " " : ""}${mins ? `${mins}m` : ""}`;
+}
+
+function currentProgress() {
+  if (!state.modules.length) return 0;
+  const progressByModule = new Map(state.progress.map((item) => [item.moduleId, Number(item.progressPercentage || 0)]));
+  const total = state.modules.reduce((sum, module) => sum + (progressByModule.get(module.id) || 0), 0);
+  return Math.round(total / state.modules.length);
+}
+
+function moduleTitle(id) {
+  return state.modules.find((module) => module.id === id)?.title || "Open study";
+}
+
+function commentsFor(targetType, targetId) {
+  const pool = targetType === "post" ? state.postComments : state.questionComments;
+  return pool.filter((comment) => comment.targetType === targetType && comment.targetId === targetId);
+}
+
+function answersFor(questionId) {
+  return state.answers.filter((answer) => answer.questionId === questionId);
+}
+
+function owner(userId) {
+  return isSignedIn() && userId === state.user.id;
+}
+
+function render() {
+  syncNav();
+  if (!isSignedIn()) app.innerHTML = renderLanding();
+  else if (state.view === "progress") app.innerHTML = renderProgress();
+  else if (state.view === "timewarp") app.innerHTML = renderTimewarp();
+  else if (state.view === "vortex") app.innerHTML = renderVortex();
+  else if (state.view === "feed") app.innerHTML = renderFeed();
+  else if (state.view === "members") app.innerHTML = renderMembers();
+  else if (state.view === "profile") app.innerHTML = renderProfile();
+  else app.innerHTML = renderDashboard();
+  syncXayle();
+  afterRender();
+}
+
+function renderLanding() {
+  return `
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Student developer orbit</p>
+        <h1>Enter the circle. Track the chaos. Accelerate together.</h1>
+        <p>Syntax Circle is a space-tech study forum for learners moving through the SAP Experience Accelerator: plan your week, ask sharper questions, swap feedback, test snippets and keep visible proof of progress.</p>
+        <div class="hero-actions">
+          <button class="primary-action" data-action="scroll-auth" type="button">Login or create account</button>
+          <button class="secondary-action" data-action="summon-xayle" type="button">Summon Xayle</button>
+        </div>
+      </div>
+      <aside class="orbit-card">
+        <div class="orbit-map" aria-label="Syntax Circle learner features">
+          <span>Plan</span>
+          <span>Ask</span>
+          <span>Build</span>
+          <span>Share</span>
+          <div class="orbit-core">
+            <strong>${state.posts.length}</strong>
+            <small>live notes</small>
+          </div>
+        </div>
+        <p>Whimsical on the surface, practical underneath: real accounts, saved progress and community feedback.</p>
+      </aside>
+    </section>
+
+    <section class="auth-layout" id="authCard">
+      <article class="auth-card auth-brand">
+        <p class="eyebrow">Welcome aboard</p>
+        <h2>No names are filled in here. This orbit starts with you.</h2>
+        <p>Create a learner account to unlock progress tracking, The Timewarp Lab, The Curiosity Vortex, Experience Feed, Circle Members and Xayle's study nudges.</p>
+        <div class="login-orbit-card">
+          <p class="eyebrow">What unlocks</p>
+          <div class="chip-row">
+            <span class="chip">Profile picture</span>
+            <span class="chip">Saved timetable</span>
+            <span class="chip">Q&A</span>
+            <span class="chip">Accelerates</span>
+            <span class="chip">Sandboxes</span>
+          </div>
+        </div>
+      </article>
+      ${renderAuthCard()}
+    </section>
+
+    <section class="three-grid">
+      ${starterPosts
+        .map(
+          (post) => `
+        <article class="post-card">
+          <div class="author-row">${avatarMarkup(post)}<div><h3>${escapeHtml(post.author)}</h3><p class="muted">${escapeHtml(post.track)}</p></div></div>
+          <span class="chip">${escapeHtml(post.type)}</span>
+          <p>${escapeHtml(post.body)}</p>
+          ${renderAccelerateButton("post", post.id, post.accelerateCount, false, true)}
+        </article>`,
+        )
+        .join("")}
+      <article class="post-card">
+        <p class="eyebrow">Xayle says</p>
+        <h3>${escapeHtml(xayleLines[0])}</h3>
+        <p class="muted">Open the circle to get suggestions based on your progress, schedule and questions.</p>
+      </article>
+    </section>
+  `;
+}
+
+function renderAuthCard() {
+  const createActive = state.authMode === "create";
+  return `
+    <article class="auth-card">
+      <div class="login-tabs" aria-label="Account choice">
+        <button class="${createActive ? "" : "active"}" data-action="auth-mode" data-mode="login" type="button">Login</button>
+        <button class="${createActive ? "active" : ""}" data-action="auth-mode" data-mode="create" type="button">Create account</button>
+      </div>
+      ${
+        createActive
+          ? `
+        <form id="createForm" class="auth-form">
+          <div class="form-grid">
+            <label>Display name<input name="name" autocomplete="name" required></label>
+            <label>Email<input name="email" autocomplete="email" type="email" required></label>
+            <label>Study handle<input name="handle" autocomplete="username" required></label>
+          </div>
+          <div class="form-grid">
+            <label>Password<input name="password" autocomplete="new-password" type="password" minlength="8" required></label>
+            <label>Learning track<input name="track" value="SAP Experience Accelerator"></label>
+            <label>Current focus<input name="currentFocus" placeholder="APIs, UI polish, Git flow"></label>
+          </div>
+          <label>Personal goal<input name="personalGoal" placeholder="Finish a small deployable project this week"></label>
+          <button class="primary-action" type="submit">Create account</button>
+        </form>`
+          : `
+        <form id="loginForm" class="auth-form">
+          <label>Handle or email<input name="handle" autocomplete="username" required></label>
+          <label>Password<input name="password" autocomplete="current-password" type="password" required></label>
+          <div class="button-row">
+            <button class="primary-action" type="submit">Sign in</button>
+            <button class="secondary-action" data-action="forgot" type="button">Forgot password</button>
+          </div>
+        </form>`
+      }
+      <p class="field-help">Your progress, timetable, questions, answers and feedback are saved to the live circle after sign-in.</p>
+    </article>
+  `;
+}
+
+function renderDashboard() {
+  const completion = currentProgress();
+  const nextSession = [...state.sessions].filter((session) => !session.completed).sort((a, b) => `${a.sessionDate}${a.startTime}`.localeCompare(`${b.sessionDate}${b.startTime}`))[0];
+  const openQuestions = state.questions.filter((question) => !question.acceptedAnswerId).length;
+  return `
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Home orbit</p>
+        <h1>Welcome back, ${escapeHtml(state.user.name)}.</h1>
+        <p>Today's mission: keep the evidence moving. Update one module, rescue one timetable slot, answer one learner or post one honest reflection.</p>
+        <div class="hero-actions">
+          <button class="primary-action" data-view-target="timewarp" type="button">Open Timewarp Lab</button>
+          <button class="secondary-action" data-view-target="vortex" type="button">Visit Curiosity Vortex</button>
+          <button class="secondary-action" data-action="summon-xayle" type="button">Summon Xayle</button>
+        </div>
+      </div>
+      <aside class="orbit-card">
+        <div class="orbit-map">
+          <span>${completion}%</span>
+          <span>${state.posts.length}</span>
+          <span>${state.questions.length}</span>
+          <span>${state.sessions.length}</span>
+          <div class="orbit-core"><strong>${state.stats.acceleratesReceived || 0}</strong><small>received</small></div>
+        </div>
+        <p>Accelerates received, questions asked, sessions planned and modules moving.</p>
+      </aside>
+    </section>
+
+    <section class="metric-grid">
+      <article class="metric-card highlight"><span class="muted">Overall progress</span><strong>${completion}%</strong><div class="progress-track"><span class="progress-fill" style="--progress:${completion}%"></span></div></article>
+      <article class="metric-card"><span class="muted">Next session</span><strong>${nextSession ? escapeHtml(nextSession.title) : "Plan one"}</strong><span class="muted">${nextSession ? `${formatPlainDate(nextSession.sessionDate)} at ${nextSession.startTime}` : "The Timewarp Lab is ready."}</span></article>
+      <article class="metric-card"><span class="muted">Open questions</span><strong>${openQuestions}</strong><span class="muted">Missing pieces waiting in the vortex.</span></article>
+      <article class="metric-card"><span class="muted">Circle members</span><strong>${state.members.length}</strong><span class="muted">Learners in this orbit.</span></article>
+    </section>
+
+    <section class="split-grid">
+      <article class="tool-card">
+        <p class="eyebrow">Orbit Sandbox</p>
+        <h2>Test a tiny idea before you share it.</h2>
+        ${renderSandbox()}
+      </article>
+      <article class="tool-card">
+        <p class="eyebrow">Learner nudges</p>
+        <h2>Xayle's pocket checklist</h2>
+        <div class="list">${xayleSuggestions()
+          .map((line) => `<div class="comment"><strong>${escapeHtml(line.title)}</strong><p>${escapeHtml(line.body)}</p></div>`)
+          .join("")}</div>
+      </article>
+    </section>
+  `;
+}
+
+function renderProgress() {
+  const filter = state.filters.progress;
+  const rows = state.modules
+    .map((module) => ({ module, progress: state.progress.find((item) => item.moduleId === module.id) || {} }))
+    .filter(({ progress }) => filter === "all" || (progress.status || "not-started") === filter);
+  const overdue = state.progress.filter((item) => item.dueDate && item.status !== "completed" && item.dueDate < today()).length;
+  return `
+    <section class="page">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">My Progress</p>
+          <h1>Make learning visible before it gets blurry.</h1>
+        </div>
+        <select data-filter="progress" aria-label="Filter modules">
+          <option value="all" ${filter === "all" ? "selected" : ""}>All modules</option>
+          <option value="not-started" ${filter === "not-started" ? "selected" : ""}>Not started</option>
+          <option value="in-progress" ${filter === "in-progress" ? "selected" : ""}>In progress</option>
+          <option value="completed" ${filter === "completed" ? "selected" : ""}>Completed</option>
+        </select>
+      </div>
+      <section class="metric-grid">
+        <article class="metric-card highlight"><span class="muted">Completion</span><strong>${currentProgress()}%</strong><div class="progress-track"><span class="progress-fill" style="--progress:${currentProgress()}%"></span></div></article>
+        <article class="metric-card"><span class="muted">Modules</span><strong>${state.modules.length}</strong><span class="muted">Editable accelerator map.</span></article>
+        <article class="metric-card"><span class="muted">Overdue</span><strong>${overdue}</strong><span class="muted">Items that need a rescue slot.</span></article>
+        <article class="metric-card"><span class="muted">Submitted</span><strong>${state.progress.filter((item) => item.submitted).length}</strong><span class="muted">Proof sent in.</span></article>
+      </section>
+      <section class="list">${rows.length ? rows.map(renderModuleCard).join("") : emptyState("No modules match that filter.", "Switch filters or update a module when your orbit changes.")}</section>
+    </section>
+  `;
+}
+
+function renderModuleCard({ module, progress }) {
+  const status = progress.status || "not-started";
+  const percent = Number(progress.progressPercentage || 0);
+  return `
+    <article class="module-card">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">${escapeHtml(module.category)}</p>
+          <h2>${escapeHtml(module.title)}</h2>
+          <p class="muted">${escapeHtml(module.description)}</p>
+        </div>
+        <span class="chip ${status === "completed" ? "gold" : status === "in-progress" ? "" : "dark"}">${statusLabel(status)}</span>
+      </div>
+      <div class="progress-track" aria-label="${escapeHtml(module.title)} progress"><span class="progress-fill" style="--progress:${percent}%"></span></div>
+      <form class="module-form form-grid" data-module-form="${escapeHtml(module.id)}">
+        <label>Status
+          <select name="status">
+            <option value="not-started" ${status === "not-started" ? "selected" : ""}>Not started</option>
+            <option value="in-progress" ${status === "in-progress" ? "selected" : ""}>In progress</option>
+            <option value="completed" ${status === "completed" ? "selected" : ""}>Completed</option>
+          </select>
+        </label>
+        <label>Progress %
+          <input name="progressPercentage" type="number" min="0" max="100" value="${percent}">
+        </label>
+        <label>Due date
+          <input name="dueDate" type="date" value="${escapeHtml(progress.dueDate || "")}">
+        </label>
+        <label>Submitted
+          <select name="submitted">
+            <option value="false" ${progress.submitted ? "" : "selected"}>Not yet</option>
+            <option value="true" ${progress.submitted ? "selected" : ""}>Submitted</option>
+          </select>
+        </label>
+        <label class="hide"></label>
+        <label class="hide"></label>
+        <label style="grid-column:1 / -1">Notes
+          <textarea name="notes" placeholder="What changed, what is stuck, what proof exists?">${escapeHtml(progress.notes || "")}</textarea>
+        </label>
+        <button class="primary-action" type="submit">Save module</button>
+        <button class="secondary-action" data-action="plan-module" data-module="${escapeHtml(module.id)}" type="button">Plan session</button>
+      </form>
+    </article>
+  `;
+}
+
+function statusLabel(status) {
+  if (status === "completed") return "Completed";
+  if (status === "in-progress") return "In progress";
+  return "Not started";
+}
+
+function renderTimewarp() {
+  const sessions = filteredSessions();
+  const plannedMinutes = state.sessions.reduce((sum, session) => sum + Math.max(0, minutesBetween(session.startTime, session.endTime)), 0);
+  const doneMinutes = state.sessions.filter((session) => session.completed).reduce((sum, session) => sum + Math.max(0, minutesBetween(session.startTime, session.endTime)), 0);
+  const completion = state.sessions.length ? Math.round((state.sessions.filter((session) => session.completed).length / state.sessions.length) * 100) : 0;
+  const overlaps = overlapWarnings(state.sessions);
+  const catchUps = state.sessions.filter((session) => !session.completed && session.sessionDate < today());
+  return `
+    <section class="page">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">THE TIMEWARP LAB</p>
+          <h1>Bend your schedule before your schedule bends you.</h1>
+        </div>
+        <div class="button-row">
+          <button class="secondary-action" data-action="build-draft" type="button">Build suggested plan</button>
+          <button class="primary-action" data-action="summon-xayle" type="button">Ask Xayle</button>
+        </div>
+      </div>
+      <section class="time-stats">
+        <div><span>Planned time</span><strong>${hoursLabel(plannedMinutes)}</strong></div>
+        <div><span>Completed time</span><strong>${hoursLabel(doneMinutes)}</strong></div>
+        <div><span>Session completion</span><strong>${completion}%</strong></div>
+      </section>
+      ${overlaps.length ? `<div class="warning">${escapeHtml(overlaps[0])}</div>` : ""}
+      ${catchUps.length ? `<div class="warning">${catchUps.length} past session${catchUps.length > 1 ? "s" : ""} can become catch-up work. Use the rescue buttons below.</div>` : ""}
+      <section class="time-layout">
+        <div class="list">
+          ${renderSessionForm()}
+          ${renderPlanBuilder()}
+        </div>
+        <div class="list">
+          ${renderSessionFilters()}
+          ${renderWeekView(sessions)}
+          ${sessions.length ? sessions.map(renderSessionCard).join("") : emptyState("No sessions in this view.", "Add one manually or build a suggested plan.")}
+        </div>
+      </section>
+    </section>
+  `;
+}
+
+function renderSessionForm(session = {}) {
+  return `
+    <article class="tool-card">
+      <p class="eyebrow">${session.id ? "Edit session" : "Add study session"}</p>
+      <form id="sessionForm" class="form-grid">
+        <input type="hidden" name="id" value="${escapeHtml(session.id || "")}">
+        <label>Title<input name="title" value="${escapeHtml(session.title || "")}" placeholder="Build API notes" required></label>
+        <label>Module<select name="moduleId">${moduleOptions(session.moduleId)}</select></label>
+        <label>Date<input name="sessionDate" type="date" value="${escapeHtml(session.sessionDate || today())}" required></label>
+        <label>Start<input name="startTime" type="time" value="${escapeHtml(session.startTime || "18:00")}" required></label>
+        <label>End<input name="endTime" type="time" value="${escapeHtml(session.endTime || "19:00")}" required></label>
+        <label>Priority<select name="priority">
+          ${["low", "medium", "high", "urgent"].map((level) => `<option value="${level}" ${(session.priority || "medium") === level ? "selected" : ""}>${level}</option>`).join("")}
+        </select></label>
+        <label>Completed<select name="completed">
+          <option value="false" ${session.completed ? "" : "selected"}>Not yet</option>
+          <option value="true" ${session.completed ? "selected" : ""}>Completed</option>
+        </select></label>
+        <label>Repeat<select name="recurrenceRule">
+          <option value="" ${session.recurrenceRule ? "" : "selected"}>No repeat</option>
+          <option value="weekly-4" ${session.recurrenceRule === "weekly-4" ? "selected" : ""}>Weekly for 4 weeks</option>
+        </select></label>
+        <label style="grid-column:1 / -1">Notes<textarea name="notes" placeholder="What should future-you remember?">${escapeHtml(session.notes || "")}</textarea></label>
+        <button class="primary-action" type="submit">${session.id ? "Save session" : "Add session"}</button>
+      </form>
+    </article>
+  `;
+}
+
+function renderPlanBuilder() {
+  return `
+    <article class="tool-card">
+      <p class="eyebrow">Suggested schedule builder</p>
+      <form id="draftForm" class="form-grid">
+        <label>Modules<select name="modules" multiple size="5">${state.modules.map((module) => `<option value="${module.id}" selected>${escapeHtml(module.title)}</option>`).join("")}</select></label>
+        <label>Available days<input name="days" value="Mon, Wed, Sat" aria-describedby="daysHelp"><span class="field-help" id="daysHelp">Use short day names.</span></label>
+        <label>Target date<input name="targetDate" type="date" value="${datePlus(21)}"></label>
+        <label>Daily hours<input name="dailyHours" type="number" min="1" max="8" value="2"></label>
+        <label>Session length<input name="sessionLength" type="number" min="30" max="180" step="15" value="60"></label>
+        <label>Start time<input name="startTime" type="time" value="18:00"></label>
+        <button class="secondary-action" type="submit">Preview plan</button>
+        <button class="primary-action ${state.scheduleDraft.length ? "" : "hide"}" data-action="confirm-draft" type="button">Save preview</button>
+      </form>
+      ${state.scheduleDraft.length ? `<div class="list">${state.scheduleDraft.slice(0, 6).map((session) => `<div class="session-pill"><strong>${escapeHtml(session.title)}</strong><span class="muted">${formatPlainDate(session.sessionDate)} ${session.startTime}-${session.endTime}</span></div>`).join("")}</div>` : `<p class="muted">Preview stays unsaved until you confirm it.</p>`}
+    </article>
+  `;
+}
+
+function renderSessionFilters() {
+  return `
+    <div class="filter-row">
+      <select data-filter="sessions" aria-label="Filter by completion">
+        <option value="all" ${state.filters.sessions === "all" ? "selected" : ""}>All sessions</option>
+        <option value="open" ${state.filters.sessions === "open" ? "selected" : ""}>Open</option>
+        <option value="completed" ${state.filters.sessions === "completed" ? "selected" : ""}>Completed</option>
+      </select>
+      <select data-filter="sessionModule" aria-label="Filter by module">
+        <option value="all">All modules</option>
+        ${state.modules.map((module) => `<option value="${module.id}" ${state.filters.sessionModule === module.id ? "selected" : ""}>${escapeHtml(module.title)}</option>`).join("")}
+      </select>
+      <input data-filter="sessionDay" type="date" value="${escapeHtml(state.filters.sessionDay)}" aria-label="Filter by date">
+    </div>
+  `;
+}
+
+function renderWeekView(sessions) {
+  const byDay = groupBy(sessions.slice(0, 40), (session) => session.sessionDate);
+  return `
+    <article class="panel">
+      <p class="eyebrow">Weekly drift map</p>
+      <div class="week-grid">
+        ${Object.entries(byDay).length ? Object.entries(byDay).map(([date, items]) => `
+          <div class="week-day">
+            <strong>${formatPlainDate(date)}</strong>
+            ${items.map((session) => `<div class="session-pill ${escapeHtml(session.priority)}"><span>${escapeHtml(session.startTime)}</span><p>${escapeHtml(session.title)}</p></div>`).join("")}
+          </div>`).join("") : `<p class="muted">Your week map is waiting for its first orbit.</p>`}
+      </div>
+    </article>
+  `;
+}
+
+function renderSessionCard(session) {
+  return `
+    <article class="session-card ${escapeHtml(session.priority)}">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">${escapeHtml(moduleTitle(session.moduleId))}</p>
+          <h2>${escapeHtml(session.title)}</h2>
+          <p class="muted">${formatPlainDate(session.sessionDate)} • ${escapeHtml(session.startTime)}-${escapeHtml(session.endTime)} • ${hoursLabel(minutesBetween(session.startTime, session.endTime))}</p>
+        </div>
+        <span class="chip ${session.completed ? "gold" : ""}">${session.completed ? "Completed" : session.priority}</span>
+      </div>
+      ${session.notes ? `<p>${escapeHtml(session.notes)}</p>` : ""}
+      <div class="session-actions">
+        <button class="secondary-action small" data-action="toggle-session" data-id="${escapeHtml(session.id)}" type="button">${session.completed ? "Reopen" : "Complete"}</button>
+        <button class="secondary-action small" data-action="catch-up" data-id="${escapeHtml(session.id)}" type="button">Catch-up copy</button>
+        <button class="danger-action small" data-action="delete-session" data-id="${escapeHtml(session.id)}" type="button">Delete</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderVortex() {
+  const questions = filteredQuestions();
+  return `
+    <section class="page">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">THE CURIOSITY VORTEX</p>
+          <h1>Drop a question into the vortex. Someone in the circle may have the missing piece.</h1>
+        </div>
+        <button class="primary-action" data-action="summon-xayle" type="button">Ask Xayle for a question starter</button>
+      </div>
+      <section class="split-grid">
+        <article class="composer-card">
+          <p class="eyebrow">New question</p>
+          <form id="questionForm" class="form-grid">
+            <label>Title<input name="title" placeholder="What are you trying to understand?" required></label>
+            <label>Topic<select name="topic">${["SAP", "JavaScript", "HTML/CSS", "Git", "APIs", "Projects", "Career", "Other"].map((topic) => `<option>${topic}</option>`).join("")}</select></label>
+            <label>Urgency<select name="urgent"><option value="false">Regular orbit</option><option value="true">Urgent wobble</option></select></label>
+            <label style="grid-column:1 / -1">Details<textarea name="body" placeholder="Goal, what you tried, where it gets weird." required></textarea></label>
+            <label>Tags<input name="tags" placeholder="sap, api, forms"></label>
+            <button class="primary-action" type="submit">Post question</button>
+          </form>
+        </article>
+        <article class="tool-card">
+          <p class="eyebrow">Vortex filters</p>
+          <div class="filter-row">
+            <input data-filter="questionSearch" value="${escapeHtml(state.filters.questionSearch)}" type="search" placeholder="Search questions">
+            <select data-filter="questions">
+              <option value="newest" ${state.filters.questions === "newest" ? "selected" : ""}>Newest</option>
+              <option value="unanswered" ${state.filters.questions === "unanswered" ? "selected" : ""}>Unanswered</option>
+              <option value="answered" ${state.filters.questions === "answered" ? "selected" : ""}>Answered</option>
+              <option value="urgent" ${state.filters.questions === "urgent" ? "selected" : ""}>Urgent</option>
+              <option value="accelerated" ${state.filters.questions === "accelerated" ? "selected" : ""}>Most accelerated</option>
+            </select>
+          </div>
+          <p class="muted">A clear question saves everyone from orbiting the same moon twice.</p>
+        </article>
+      </section>
+      <section class="list">${questions.length ? questions.map(renderQuestionCard).join("") : emptyState("The vortex is quiet.", "Post the question you almost talked yourself out of asking.")}</section>
+    </section>
+  `;
+}
+
+function renderQuestionCard(question) {
+  const answers = answersFor(question.id);
+  return `
+    <article class="question-card">
+      <div class="card-head">
+        <div class="author-row">${avatarMarkup(question)}<div><h2>${escapeHtml(question.title)}</h2><p class="muted">${escapeHtml(question.author)} • ${escapeHtml(question.topic)} • ${formatDate(question.createdAt)}</p></div></div>
+        <span class="chip ${question.urgent ? "coral" : ""}">${question.urgent ? "Urgent" : question.acceptedAnswerId ? "Answered" : "Open"}</span>
+      </div>
+      <p>${escapeHtml(question.body)}</p>
+      <div class="chip-row">${tagList(question.tags)}${question.acceptedAnswerId ? `<span class="chip gold">Accepted answer</span>` : ""}</div>
+      <div class="question-actions">
+        ${renderAccelerateButton("question", question.id, question.accelerateCount, question.viewerHasAccelerated)}
+        ${owner(question.userId) ? `<button class="danger-action small" data-action="delete-question" data-id="${escapeHtml(question.id)}" type="button">Delete</button>` : ""}
+        <button class="secondary-action small" data-action="report" data-type="question" data-id="${escapeHtml(question.id)}" type="button">Report</button>
+      </div>
+      <form class="answer-form" data-answer-form="${escapeHtml(question.id)}">
+        <textarea name="body" placeholder="Add an answer with steps, clues or a tiny example."></textarea>
+        <button class="primary-action small" type="submit">Answer</button>
+      </form>
+      <div class="answer-list">${answers.length ? answers.map((answer) => renderAnswerCard(answer, question)).join("") : `<p class="muted">No answers yet. Be the missing piece.</p>`}</div>
+    </article>
+  `;
+}
+
+function renderAnswerCard(answer, question) {
+  const accepted = question.acceptedAnswerId === answer.id;
+  return `
+    <article class="answer-card">
+      <div class="answer-head">${avatarMarkup(answer)}<div><h3>${escapeHtml(answer.author)}</h3><p class="muted">${formatDate(answer.createdAt)}${accepted ? " • accepted" : ""}</p></div></div>
+      <p>${escapeHtml(answer.body)}</p>
+      <div class="answer-actions">
+        ${renderAccelerateButton("answer", answer.id, answer.accelerateCount, answer.viewerHasAccelerated)}
+        ${owner(question.userId) && !accepted ? `<button class="secondary-action small" data-action="accept-answer" data-question="${escapeHtml(question.id)}" data-answer="${escapeHtml(answer.id)}" type="button">Accept</button>` : ""}
+        ${owner(answer.userId) ? `<button class="danger-action small" data-action="delete-answer" data-id="${escapeHtml(answer.id)}" type="button">Delete</button>` : ""}
+        <button class="secondary-action small" data-action="report" data-type="answer" data-id="${escapeHtml(answer.id)}" type="button">Report</button>
+      </div>
+      <div class="comment-list">${commentsFor("answer", answer.id).map(renderComment).join("")}</div>
+      <form class="comment-form" data-comment-form="answer" data-id="${escapeHtml(answer.id)}">
+        <input name="message" placeholder="Comment on this answer">
+        <button class="primary-action small" type="submit">Comment</button>
+      </form>
+    </article>
+  `;
 }
 
 function renderFeed() {
-  const search = els.searchInput.value.trim().toLowerCase();
-  const room = els.roomFilter.value;
-  const type = els.typeFilter.value;
-  const filtered = state.posts.filter((post) => {
-    const haystack = [post.author, post.track, post.type, roomName(post.room), post.tags, post.body, post.code]
-      .join(" ")
-      .toLowerCase();
-    return (room === "all" || post.room === room) && (type === "all" || post.type === type) && haystack.includes(search);
-  });
-
-  els.heroThreadCount.textContent = state.posts.length;
-  els.feedList.innerHTML = "";
-  renderPinned();
-  renderPulse();
-
-  if (filtered.length === 0) {
-    els.feedList.innerHTML = `
-      <div class="empty-state">
-        <h3>No threads found</h3>
-        <p>Try a broader search, switch rooms, or start the thread you hoped to find.</p>
-      </div>`;
-    return;
-  }
-
-  filtered.forEach((post) => {
-    const node = els.postBlueprint.firstElementChild.cloneNode(true);
-    const avatar = node.querySelector(".post-avatar");
-    paintAvatar(avatar, post.author, post.avatar, post.photo);
-    node.querySelector(".post-head h3").textContent = post.author;
-    node.querySelector(".post-head p").textContent = `${post.track} / ${formatDate(post.createdAt)}`;
-    node.querySelector(".post-type").textContent = post.type;
-    node.querySelector(".post-meta").innerHTML = `
-      <span>${escapeHtml(roomName(post.room))}</span>
-      <span>${escapeHtml(post.tags || "study")}</span>
-    `;
-    node.querySelector(".post-body").textContent = post.body;
-    node.querySelector(".post-code").textContent = post.code || "";
-    node.querySelector(".solve-count").textContent = `${post.solved} solved-this taps`;
-    const pinButton = node.querySelector(".pin-button");
-    const pinned = state.pinnedPosts.includes(post.id);
-    pinButton.textContent = pinned ? "Unpin" : "Pin";
-    pinButton.addEventListener("click", () => {
-      if (state.pinnedPosts.includes(post.id)) {
-        state.pinnedPosts = state.pinnedPosts.filter((id) => id !== post.id);
-        showToast("Thread removed from pinned stack.");
-      } else {
-        state.pinnedPosts = [post.id, ...state.pinnedPosts].slice(0, 8);
-        showToast("Thread pinned to your study stack.");
-      }
-      save("syntax-pins", state.pinnedPosts);
-      renderFeed();
-      renderStats();
-    });
-    node.querySelector(".solve-button").addEventListener("click", async () => {
-      if (!state.signedIn) {
-        switchTab("login");
-        showToast("Sign in to mark a thread helpful.");
-        return;
-      }
-      if (post.live) {
-        try {
-          const data = await liveRequest("/api/solve", {
-            method: "POST",
-            body: JSON.stringify({ postId: post.id }),
-          });
-          state.remotePosts[post.id] = {
-            ...state.remotePosts[post.id],
-            solved: data.post.solved,
-          };
-        } catch (error) {
-          showToast(error.message);
-          return;
-        }
-      } else {
-        post.solved += 1;
-        state.localPosts = state.localPosts.map((item) => (item.id === post.id ? post : item));
-        save("syntax-posts", state.localPosts);
-      }
-      showToast("Nice. Marked as helpful.");
-      rebuildLiveFeed();
-      renderStats();
-    });
-
-    const comments = node.querySelector(".comments");
-    comments.innerHTML = post.comments
-      .map(
-        (comment) => `
-          <div class="comment">
-            <strong>${escapeHtml(comment.author)}</strong>
-            <span>${escapeHtml(comment.track)} / ${formatDate(comment.createdAt)}</span>
-            <p>${escapeHtml(comment.message)}</p>
-          </div>`,
-      )
-      .join("");
-
-    const commentInput = node.querySelector(".comment-form input");
-    node.querySelector(".comment-form button").addEventListener("click", async () => {
-      const message = commentInput.value.trim();
-      if (!message) return;
-      if (!canUseLive()) {
-        switchTab("login");
-        showToast("Sign in to reply to the live circle.");
-        return;
-      }
-      if (post.live) {
-        try {
-          const data = await liveRequest("/api/comments", {
-            method: "POST",
-            body: JSON.stringify({ postId: post.id, message }),
-          });
-          state.remoteComments[data.comment.id] = normalizeLiveComment(data.comment, data.comment.id);
-        } catch (error) {
-          showToast(error.message);
-          return;
-        }
-      } else {
-        post.comments.push({
-          author: state.profile.name,
-          track: state.profile.track,
-          avatar: state.profile.avatar,
-          photo: cleanPhotoUrl(state.profile.photo),
-          message,
-          createdAt: new Date().toISOString(),
-        });
-        state.localPosts = state.localPosts.map((item) => (item.id === post.id ? post : item));
-        save("syntax-posts", state.localPosts);
-      }
-      commentInput.value = "";
-      showToast("Reply added.");
-      rebuildLiveFeed();
-    });
-
-    els.feedList.appendChild(node);
-  });
+  const posts = filteredPosts();
+  return `
+    <section class="page">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Experience Feed</p>
+          <h1>What is currently looping through your learning orbit?</h1>
+        </div>
+        <button class="primary-action" data-action="summon-xayle" type="button">Summon Xayle</button>
+      </div>
+      <section class="split-grid">
+        <article class="composer-card">
+          <p class="eyebrow">Share with the circle</p>
+          <form id="postForm" class="form-grid">
+            <label>Type<select name="type">${["Progress", "Experience", "Win", "Challenge", "Advice", "Reflection", "Resource"].map((type) => `<option>${type}</option>`).join("")}</select></label>
+            <label>Module or room<select name="room"><option>General Orbit</option>${state.modules.map((module) => `<option>${escapeHtml(module.title)}</option>`).join("")}</select></label>
+            <label>Tags<input name="tags" placeholder="sap, frontend, portfolio"></label>
+            <label style="grid-column:1 / -1">Post<textarea name="body" placeholder="Share the messy middle, a tiny win, a question, or a useful resource." required></textarea></label>
+            <label style="grid-column:1 / -1">Code or notes<textarea class="code-input" name="code" placeholder="Optional: paste a short snippet or checklist"></textarea></label>
+            <label class="upload-drop">Optional image<input name="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <button class="primary-action" type="submit">Publish post</button>
+          </form>
+          ${state.pendingPostImage ? `<img class="post-image" src="${escapeHtml(state.pendingPostImage)}" alt="Post image preview">` : ""}
+        </article>
+        <article class="tool-card">
+          <p class="eyebrow">Feed controls</p>
+          <div class="filter-row">
+            <input data-filter="postSearch" value="${escapeHtml(state.filters.postSearch)}" type="search" placeholder="Search feed">
+            <select data-filter="posts">
+              <option value="all" ${state.filters.posts === "all" ? "selected" : ""}>All posts</option>
+              <option value="mine" ${state.filters.posts === "mine" ? "selected" : ""}>My posts</option>
+              <option value="accelerated" ${state.filters.posts === "accelerated" ? "selected" : ""}>Most accelerated</option>
+              ${state.members.map((member) => `<option value="member:${member.id}" ${state.filters.posts === `member:${member.id}` ? "selected" : ""}>${escapeHtml(member.name)}</option>`).join("")}
+            </select>
+          </div>
+          ${renderSandbox()}
+        </article>
+      </section>
+      <section class="list">${posts.length ? posts.map(renderPostCard).join("") : emptyState("Nothing matches the filter.", "Change the search or share a fresh orbit note.")}</section>
+    </section>
+  `;
 }
 
-async function publishPost() {
-  const body = els.postBody.value.trim();
-  if (!body) return;
-  if (!canUseLive()) {
-    switchTab("login");
-    showToast("Sign in to publish to the live circle.");
-    return;
-  }
-  const post = {
-    type: els.postType.value,
-    room: els.postRoom.value,
-    tags: els.postTags.value.trim(),
-    body,
-    code: els.postCode.value.trim(),
-  };
-  try {
-    const data = await liveRequest("/api/posts", {
-      method: "POST",
-      body: JSON.stringify(post),
-    });
-    state.remotePosts[data.post.id] = normalizeLivePost(data.post, data.post.id);
-    rebuildLiveFeed();
-    els.postBody.value = "";
-    els.postCode.value = "";
-    els.postTags.value = "";
-    showToast("Thread published to the live circle.");
-    switchTab("feed");
-  } catch (error) {
-    showToast(error.message);
-  }
+function renderPostCard(post) {
+  return `
+    <article class="post-card">
+      <div class="card-head">
+        <div class="author-row">${avatarMarkup(post)}<div><h2>${escapeHtml(post.author)}</h2><p class="muted">${escapeHtml(post.track || post.room)} • ${formatDate(post.createdAt)}</p></div></div>
+        <span class="chip">${escapeHtml(post.type)}</span>
+      </div>
+      <p>${escapeHtml(post.body)}</p>
+      ${post.imageUrl ? `<img class="post-image" src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.type)} image shared by ${escapeHtml(post.author)}">` : ""}
+      ${post.code ? `<pre>${escapeHtml(post.code)}</pre>` : ""}
+      <div class="chip-row">${tagList(post.tags)}<span class="chip">${commentsFor("post", post.id).length} comments</span></div>
+      <div class="post-actions">
+        ${renderAccelerateButton("post", post.id, post.accelerateCount, post.viewerHasAccelerated)}
+        ${owner(post.userId) ? `<button class="danger-action small" data-action="delete-post" data-id="${escapeHtml(post.id)}" type="button">Delete</button>` : ""}
+        <button class="secondary-action small" data-action="report" data-type="post" data-id="${escapeHtml(post.id)}" type="button">Report</button>
+      </div>
+      <div class="comment-list">${commentsFor("post", post.id).map(renderComment).join("")}</div>
+      <form class="comment-form" data-comment-form="post" data-id="${escapeHtml(post.id)}">
+        <input name="message" placeholder="Add helpful feedback">
+        <button class="primary-action small" type="submit">Comment</button>
+      </form>
+    </article>
+  `;
 }
 
-function applyStarter(starter) {
-  const starters = {
-    debug: {
-      type: "Debug",
-      room: "javascript",
-      tags: "debug, help",
-      body:
-        "I am trying to fix:\n\nExpected result:\n\nActual result:\n\nWhat I already tried:\n\nSmallest clue I found:",
-      code: "// Paste the smallest snippet that shows the problem",
-    },
-    review: {
-      type: "Question",
-      room: "build",
-      tags: "review, project",
-      body:
-        "I need feedback on this small build. Please look at:\n\n1. Clarity\n2. Responsiveness\n3. One improvement I should make next",
-      code: "",
-    },
-    win: {
-      type: "Win",
-      room: "career",
-      tags: "tiny-win, portfolio",
-      body:
-        "Tiny win:\n\nWhat changed:\n\nWhat I learned:\n\nHow I can show this in my portfolio:",
-      code: "",
-    },
-    resource: {
-      type: "Resource",
-      room: "git",
-      tags: "resource, study-note",
-      body:
-        "Resource or study note:\n\nWhy it helped:\n\nBest part to remember:\n\nWho should use it:",
-      code: "",
-    },
-  };
-  const selected = starters[starter];
-  if (!selected) return;
-  els.postType.value = selected.type;
-  els.postRoom.value = selected.room;
-  els.postTags.value = selected.tags;
-  els.postBody.value = selected.body;
-  els.postCode.value = selected.code;
-  showToast("Thread starter loaded.");
+function renderMembers() {
+  const search = state.filters.memberSearch.toLowerCase();
+  const members = state.members.filter((member) => [member.name, member.handle, member.programme, member.currentFocus, member.skills].join(" ").toLowerCase().includes(search));
+  return `
+    <section class="page">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Circle Members</p>
+          <h1>See who else is building through the orbit.</h1>
+        </div>
+        <input data-filter="memberSearch" value="${escapeHtml(state.filters.memberSearch)}" type="search" placeholder="Search members">
+      </div>
+      <section class="three-grid">${members.length ? members.map(renderMemberCard).join("") : emptyState("No members found.", "Try a different search.")}</section>
+    </section>
+  `;
 }
 
-function matchBuddy() {
-  const joined = Object.entries(state.joinedRooms)
-    .filter(([, joinedRoom]) => joinedRoom)
-    .map(([roomId]) => roomId);
-  const roomId = joined[0] ?? rooms[Math.floor(Math.random() * rooms.length)].id;
-  const buddyPool = buddies.filter((name) => name !== state.profile.name);
-  const buddy = buddyPool[Math.floor(Math.random() * buddyPool.length)] ?? buddies[0];
-  const room = roomName(roomId);
-  els.buddyText.textContent = `${buddy} would be a good ${room} partner today. Try a 20-minute sprint: one person explains the problem, the other asks only clarifying questions, then swap.`;
-  showToast("Study buddy plan ready.");
-}
-
-function renderRooms() {
-  els.roomGrid.innerHTML = rooms
-    .map(
-      (room) => `
-        <article class="room-card ${state.joinedRooms[room.id] ? "joined" : ""}">
-          <p class="eyebrow">${room.members + Number(Boolean(state.joinedRooms[room.id]))} learners</p>
-          <h3>${escapeHtml(room.title)}</h3>
-          <p>${escapeHtml(room.focus)}</p>
-          <div class="room-tags">${room.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
-          <p>${escapeHtml(room.rhythm)}</p>
-          <button class="${state.joinedRooms[room.id] ? "secondary-action" : "primary-action"} join-room" data-room="${room.id}" type="button">
-            ${state.joinedRooms[room.id] ? "Leave room" : "Join room"}
-          </button>
-        </article>`,
-    )
-    .join("");
-
-  document.querySelectorAll(".join-room").forEach((button) => {
-    button.addEventListener("click", () => {
-      const roomId = button.dataset.room;
-      state.joinedRooms[roomId] = !state.joinedRooms[roomId];
-      save("syntax-rooms", state.joinedRooms);
-      showToast(state.joinedRooms[roomId] ? "Room joined." : "Room left.");
-      renderRooms();
-      renderStats();
-    });
-  });
-}
-
-function renderQuests() {
-  els.questGrid.innerHTML = quests
-    .map(
-      (quest) => `
-        <article class="quest-card ${state.completedQuests[quest.id] ? "done" : ""}">
-          <p class="eyebrow">${escapeHtml(roomName(quest.room))}</p>
-          <h3>${escapeHtml(quest.title)}</h3>
-          <p>${escapeHtml(quest.reward)}</p>
-          <ul>${quest.tasks.map((task) => `<li>${escapeHtml(task)}</li>`).join("")}</ul>
-          <button class="${state.completedQuests[quest.id] ? "secondary-action" : "primary-action"} complete-quest" data-quest="${quest.id}" type="button">
-            ${state.completedQuests[quest.id] ? "Reopen quest" : "Mark complete"}
-          </button>
-        </article>`,
-    )
-    .join("");
-
-  document.querySelectorAll(".complete-quest").forEach((button) => {
-    button.addEventListener("click", () => {
-      const questId = button.dataset.quest;
-      state.completedQuests[questId] = !state.completedQuests[questId];
-      save("syntax-quests", state.completedQuests);
-      showToast(state.completedQuests[questId] ? "Quest marked complete." : "Quest reopened.");
-      renderQuests();
-      renderStats();
-    });
-  });
-}
-
-function setEditor(editor) {
-  state.activeEditor = editor;
-  document.querySelectorAll("[data-editor]").forEach((button) => {
-    button.classList.toggle("active", button.dataset.editor === editor);
-  });
-  document.querySelectorAll(".editor").forEach((textarea) => textarea.classList.remove("active"));
-  document.querySelector(`#${editor}Editor`).classList.add("active");
-}
-
-function syncSnippetFromEditors() {
-  state.snippet = {
-    html: els.htmlEditor.value,
-    css: els.cssEditor.value,
-    js: els.jsEditor.value,
-  };
-  save("syntax-snippet", state.snippet);
-}
-
-function renderSnippetEditors() {
-  els.htmlEditor.value = state.snippet.html;
-  els.cssEditor.value = state.snippet.css;
-  els.jsEditor.value = state.snippet.js;
-  runPreview();
-}
-
-function runPreview() {
-  syncSnippetFromEditors();
-  const srcdoc = `<!doctype html>
-    <html>
-      <head>
-        <meta charset="utf-8">
-        <style>${state.snippet.css}</style>
-      </head>
-      <body>
-        ${state.snippet.html}
-        <script>${state.snippet.js.replaceAll("</script", "<\\/script")}<\/script>
-      </body>
-    </html>`;
-  els.snippetPreview.srcdoc = srcdoc;
-  renderQuickCheck();
-}
-
-function renderQuickCheck() {
-  const checks = [
-    state.snippet.html.includes("<button") ? "Button present" : "Add an interactive button",
-    state.snippet.css.includes("border-radius") ? "Shape styling present" : "Try a radius or border",
-    state.snippet.js.includes("addEventListener") ? "Event listener present" : "Try a simple event listener",
-  ];
-  els.quickCheck.innerHTML = checks.map((check) => `<span>${escapeHtml(check)}</span>`).join("");
-}
-
-async function saveSnippetAsPost() {
-  if (!canUseLive()) {
-    switchTab("login");
-    showToast("Sign in to share a snippet for feedback.");
-    return;
-  }
-  const post = {
-    type: "Debug",
-    room: "build",
-    tags: "snippet-lab, review",
-    body: "I saved this snippet from the lab for peer review. What should I improve first?",
-    code: `${state.snippet.html}\n\n/* CSS */\n${state.snippet.css}\n\n// JS\n${state.snippet.js}`,
-  };
-  try {
-    const data = await liveRequest("/api/posts", {
-      method: "POST",
-      body: JSON.stringify(post),
-    });
-    state.remotePosts[data.post.id] = normalizeLivePost(data.post, data.post.id);
-    showToast("Snippet saved as a feedback thread.");
-    rebuildLiveFeed();
-    switchTab("feed");
-  } catch (error) {
-    showToast(error.message);
-  }
-}
-
-async function copySnippet() {
-  syncSnippetFromEditors();
-  const text = `${state.snippet.html}\n\n/* CSS */\n${state.snippet.css}\n\n// JS\n${state.snippet.js}`;
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast("Snippet copied.");
-  } catch {
-    showToast("Copy blocked by the browser. You can still select the code manually.");
-  }
+function renderMemberCard(member) {
+  const progress = Number(member.progress || 0);
+  return `
+    <article class="member-card">
+      <div class="profile-head">${avatarMarkup(member, "member-photo")}<div><h2>${escapeHtml(member.name)}</h2><p class="muted">@${escapeHtml(member.handle)} • ${escapeHtml(member.programme || member.track || "Syntax Circle")}</p></div></div>
+      <p>${escapeHtml(member.bio || member.personalGoal || "Building proof one small orbit at a time.")}</p>
+      <div class="progress-track"><span class="progress-fill" style="--progress:${progress}%"></span></div>
+      <div class="profile-facts">
+        <div><span>Progress</span><strong>${progress}%</strong></div>
+        <div><span>Accelerates</span><strong>${member.acceleratesReceived || 0}</strong></div>
+        <div><span>Posts</span><strong>${member.posts || 0}</strong></div>
+        <div><span>Q&A</span><strong>${Number(member.questions || 0) + Number(member.answers || 0)}</strong></div>
+      </div>
+      <p class="muted">${escapeHtml(member.currentFocus || "Current focus not posted yet.")}</p>
+      <div class="member-links">${profileLinks(member)}</div>
+    </article>
+  `;
 }
 
 function renderProfile() {
-  els.profileName.value = state.profile.name;
-  els.profileTrack.value = state.profile.track;
-  els.profileGoal.value = state.profile.goal;
-  els.profilePhoto.value = state.profile.photo || "";
-  els.avatarRow.innerHTML = avatarSwatches
-    .map(
-      (swatch) => `
-        <button class="${state.profile.avatar === swatch ? "active" : ""}" data-avatar="${escapeHtml(swatch)}" style="--swatch: ${swatch}" type="button" aria-label="Select avatar colour"></button>
-      `,
-    )
+  const user = state.user;
+  return `
+    <section class="page">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">My Profile</p>
+          <h1>Your learner signal, not a blank badge.</h1>
+        </div>
+        <button class="secondary-action" data-action="logout" type="button">Sign out</button>
+      </div>
+      <section class="profile-layout">
+        <article class="profile-card">
+          <div class="photo-preview">
+            ${avatarMarkup({ ...user, photo: state.pendingPhoto || user.photo }, "profile-photo")}
+            <div><h2>${escapeHtml(user.name)}</h2><p class="muted">@${escapeHtml(user.handle)} • joined ${formatPlainDate(user.createdAt?.slice(0, 10))}</p></div>
+          </div>
+          <div class="profile-facts">
+            <div><span>Progress</span><strong>${currentProgress()}%</strong></div>
+            <div><span>Posts</span><strong>${state.stats.posts || 0}</strong></div>
+            <div><span>Questions</span><strong>${state.stats.questions || 0}</strong></div>
+            <div><span>Answers</span><strong>${state.stats.answers || 0}</strong></div>
+          </div>
+          <div class="avatar-row">${avatarSwatches.map((swatch) => `<button class="${user.avatar === swatch ? "active" : ""}" data-action="pick-avatar" data-avatar="${escapeHtml(swatch)}" style="--swatch:${escapeHtml(swatch)}" type="button" aria-label="Choose avatar colour"></button>`).join("")}</div>
+        </article>
+        <article class="profile-card">
+          <form id="profileForm" class="form-grid">
+            <label>Display name<input name="name" value="${escapeHtml(user.name)}" required></label>
+            <label>Email<input name="email" type="email" value="${escapeHtml(user.email)}" required></label>
+            <label>Programme<input name="programme" value="${escapeHtml(user.programme || user.track || "SAP Experience Accelerator")}"></label>
+            <label>Learning track<input name="track" value="${escapeHtml(user.track || "")}"></label>
+            <label>Current focus<input name="currentFocus" value="${escapeHtml(user.currentFocus || "")}"></label>
+            <label>Skills<input name="skills" value="${escapeHtml(user.skills || "")}" placeholder="JavaScript, SAP, CSS"></label>
+            <label style="grid-column:1 / -1">Short biography<textarea name="bio" placeholder="A few lines about how you learn and what you build.">${escapeHtml(user.bio || "")}</textarea></label>
+            <label style="grid-column:1 / -1">Personal goal<input name="personalGoal" value="${escapeHtml(user.personalGoal || user.goal || "")}"></label>
+            <label>Portfolio<input name="portfolioUrl" type="url" value="${escapeHtml(user.portfolioUrl || "")}"></label>
+            <label>LinkedIn<input name="linkedinUrl" type="url" value="${escapeHtml(user.linkedinUrl || "")}"></label>
+            <label>GitHub<input name="githubUrl" type="url" value="${escapeHtml(user.githubUrl || "")}"></label>
+            <label class="upload-drop" style="grid-column:1 / -1">Upload profile picture<input name="photoFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <button class="primary-action" type="submit">Save profile</button>
+          </form>
+        </article>
+      </section>
+    </section>
+  `;
+}
+
+function renderSandbox() {
+  return `
+    <div class="sandbox-grid">
+      <div class="sandbox-card">
+        <div class="editor-tabs">
+          <button class="${state.activeEditor === "html" ? "active" : ""}" data-editor="html" type="button">HTML</button>
+          <button class="${state.activeEditor === "css" ? "active" : ""}" data-editor="css" type="button">CSS</button>
+          <button class="${state.activeEditor === "js" ? "active" : ""}" data-editor="js" type="button">JS</button>
+        </div>
+        <textarea id="htmlEditor" class="code-input editor ${state.activeEditor === "html" ? "active" : ""}" spellcheck="false">${escapeHtml(state.snippet.html)}</textarea>
+        <textarea id="cssEditor" class="code-input editor ${state.activeEditor === "css" ? "active" : ""}" spellcheck="false">${escapeHtml(state.snippet.css)}</textarea>
+        <textarea id="jsEditor" class="code-input editor ${state.activeEditor === "js" ? "active" : ""}" spellcheck="false">${escapeHtml(state.snippet.js)}</textarea>
+        <div class="button-row">
+          <button class="primary-action small" data-action="run-snippet" type="button">Run</button>
+          <button class="secondary-action small" data-action="reset-snippet" type="button">Reset</button>
+          <button class="secondary-action small" data-action="share-snippet" type="button">Share to feed</button>
+        </div>
+      </div>
+      <div class="sandbox-card">
+        <div class="browser-bar"><span></span><span></span><span></span><p>Preview</p></div>
+        <iframe class="snippet-frame" id="snippetFrame" title="Snippet preview" sandbox="allow-scripts"></iframe>
+      </div>
+    </div>
+  `;
+}
+
+function renderAccelerateButton(targetType, targetId, count = 0, active = false, disabled = false) {
+  const label = active ? `Remove acceleration from this ${targetType}` : `Accelerate this ${targetType}`;
+  return `
+    <button
+      class="accelerate-button small ${active ? "active" : ""}"
+      data-action="accelerate"
+      data-type="${escapeHtml(targetType)}"
+      data-id="${escapeHtml(targetId)}"
+      ${disabled ? "disabled" : ""}
+      aria-label="${escapeHtml(label)}"
+      type="button">
+      <span class="bolt" aria-hidden="true">&#9889;</span>
+      <span class="wide-label">Accelerate</span>
+      <strong class="accelerate-count">${Number(count || 0)}</strong>
+    </button>
+  `;
+}
+
+function renderComment(comment) {
+  return `
+    <div class="comment">
+      <div class="author-row">${avatarMarkup(comment)}<div><strong>${escapeHtml(comment.author)}</strong><p class="muted">${formatDate(comment.createdAt)}</p></div></div>
+      <p>${escapeHtml(comment.message)}</p>
+      ${owner(comment.userId) ? `<button class="danger-action small" data-action="delete-comment" data-id="${escapeHtml(comment.id)}" type="button">Delete</button>` : ""}
+    </div>
+  `;
+}
+
+function emptyState(title, body) {
+  return `<article class="empty-state"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></article>`;
+}
+
+function tagList(tags) {
+  return text(tags)
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter(Boolean)
+    .map((tag) => `<span class="chip">#${escapeHtml(tag)}</span>`)
     .join("");
-  document.querySelectorAll("[data-avatar]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.profile.avatar = button.dataset.avatar;
-      save("syntax-profile", state.profile);
-      renderProfile();
-      renderProfilePills();
-    });
-  });
-  renderStats();
 }
 
-function saveProfile() {
-  state.profile = {
-    name: els.profileName.value.trim() || "Guest dev",
-    track: els.profileTrack.value,
-    goal: els.profileGoal.value.trim() || "Ship one small project",
-    avatar: state.profile.avatar,
-    photo: cleanPhotoUrl(els.profilePhoto.value),
-  };
-  save("syntax-profile", state.profile);
-  renderProfilePills();
-  renderFeed();
-  renderProfile();
-  publishProfile();
-  renderAccount();
+function profileLinks(member) {
+  const links = [
+    ["Portfolio", member.portfolioUrl],
+    ["LinkedIn", member.linkedinUrl],
+    ["GitHub", member.githubUrl],
+  ].filter(([, url]) => /^https?:\/\//i.test(text(url)));
+  return links.length ? links.map(([label, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${label}</a>`).join(" · ") : "No links posted yet.";
 }
 
-function finishSignIn(user, token) {
-  state.signedIn = true;
-  state.sessionToken = token;
-  save(sessionKey, token);
-  setLiveStatus("Signed in");
-  applySignedInProfile(user);
-  fetchLiveFeed();
-  showToast("Welcome to the live circle.");
+function moduleOptions(selected) {
+  return `<option value="">Open study</option>${state.modules.map((module) => `<option value="${module.id}" ${selected === module.id ? "selected" : ""}>${escapeHtml(module.title)}</option>`).join("")}`;
 }
 
-async function createAccount() {
-  const handle = cleanHandle(els.createHandle.value);
-  const displayName = els.createName.value.trim();
-  const password = els.createPassword.value;
-  if (handle.length < 3) {
-    showToast("Choose a study handle with at least 3 characters.");
-    return;
-  }
-  if (password.length < 8) {
-    showToast("Use a password with at least 8 characters.");
-    return;
-  }
-  setLiveStatus("Creating");
-  try {
-    const data = await liveRequest("/api/signup", {
-      method: "POST",
-      body: JSON.stringify({
-        handle,
-        name: displayName || handle,
-        password,
-        track: state.profile.track,
-        goal: state.profile.goal,
-        avatar: state.profile.avatar,
-        photo: state.profile.photo,
-      }),
-    });
-    els.createPassword.value = "";
-    finishSignIn(data.user, data.token);
-  } catch (error) {
-    setLiveStatus("Ready");
-    showToast(error.message);
-  }
+function filteredSessions() {
+  return state.sessions
+    .filter((session) => state.filters.sessions === "all" || (state.filters.sessions === "completed" ? session.completed : !session.completed))
+    .filter((session) => !state.filters.sessionDay || session.sessionDate === state.filters.sessionDay)
+    .filter((session) => state.filters.sessionModule === "all" || session.moduleId === state.filters.sessionModule)
+    .sort((a, b) => `${a.sessionDate}${a.startTime}`.localeCompare(`${b.sessionDate}${b.startTime}`));
 }
 
-async function signIn() {
-  const handle = cleanHandle(els.loginHandle.value);
-  const password = els.loginPassword.value;
-  if (!handle || !password) {
-    showToast("Enter your handle and password.");
-    return;
-  }
-  setLiveStatus("Signing in");
-  try {
-    const data = await liveRequest("/api/login", {
-      method: "POST",
-      body: JSON.stringify({ handle, password }),
-    });
-    els.loginPassword.value = "";
-    finishSignIn(data.user, data.token);
-  } catch (error) {
-    setLiveStatus("Ready");
-    showToast(error.message);
-  }
+function filteredQuestions() {
+  const search = state.filters.questionSearch.toLowerCase();
+  let rows = state.questions.filter((question) => [question.title, question.body, question.topic, question.tags, question.author].join(" ").toLowerCase().includes(search));
+  if (state.filters.questions === "unanswered") rows = rows.filter((question) => !answersFor(question.id).length);
+  if (state.filters.questions === "answered") rows = rows.filter((question) => answersFor(question.id).length);
+  if (state.filters.questions === "urgent") rows = rows.filter((question) => question.urgent);
+  if (state.filters.questions === "accelerated") rows = rows.sort((a, b) => Number(b.accelerateCount || 0) - Number(a.accelerateCount || 0));
+  return rows;
 }
 
-function signOut() {
-  state.signedIn = false;
-  state.sessionToken = "";
-  localStorage.removeItem(sessionKey);
-  state.profile = {
-    name: "Guest dev",
-    track: "Frontend Foundations",
-    goal: "Ship one small project",
-    avatar: avatarSwatches[0],
-    photo: "",
-  };
-  save("syntax-profile", state.profile);
-  renderProfilePills();
-  renderProfile();
-  renderAccount();
-  switchTab("login");
-  showToast("Signed out.");
+function filteredPosts() {
+  const search = state.filters.postSearch.toLowerCase();
+  let rows = state.posts.filter((post) => [post.body, post.type, post.room, post.tags, post.author, post.code].join(" ").toLowerCase().includes(search));
+  if (state.filters.posts === "mine") rows = rows.filter((post) => owner(post.userId));
+  if (state.filters.posts.startsWith("member:")) rows = rows.filter((post) => post.userId === state.filters.posts.slice(7));
+  if (state.filters.posts === "accelerated") rows = rows.sort((a, b) => Number(b.accelerateCount || 0) - Number(a.accelerateCount || 0));
+  return rows;
 }
 
-function renderStats() {
-  els.statThreads.textContent = state.posts.filter((post) => post.author === state.profile.name).length;
-  els.statComments.textContent = state.posts.reduce(
-    (total, post) => total + post.comments.filter((comment) => comment.author === state.profile.name).length,
-    0,
-  );
-  els.statRooms.textContent = Object.values(state.joinedRooms).filter(Boolean).length;
-  els.statQuests.textContent = Object.values(state.completedQuests).filter(Boolean).length;
-  renderPulse();
+function groupBy(items, getKey) {
+  return items.reduce((result, item) => {
+    const key = getKey(item);
+    result[key] = result[key] || [];
+    result[key].push(item);
+    return result;
+  }, {});
 }
 
-function exportWorkspace() {
-  const payload = {
-    profile: state.profile,
-    posts: state.posts,
-    joinedRooms: state.joinedRooms,
-    completedQuests: state.completedQuests,
-    pinnedPosts: state.pinnedPosts,
-    sparkIndex: state.sparkIndex,
-    snippet: state.snippet,
-    exportedAt: new Date().toISOString(),
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = "syntax-circle-workspace.json";
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  URL.revokeObjectURL(url);
-  showToast("Workspace export started.");
+function today() {
+  return new Date().toISOString().slice(0, 10);
 }
 
-function resetWorkspace() {
-  if (!confirm("Reset Syntax Circle data on this device?")) return;
-  ["syntax-profile", "syntax-posts", "syntax-rooms", "syntax-quests", "syntax-pins", "syntax-spark", "syntax-snippet", "syntax-focus"]
-    .forEach((key) => localStorage.removeItem(key));
-  window.location.reload();
+function datePlus(days) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString().slice(0, 10);
 }
 
-function focusRemaining() {
-  if (!state.focus.active) return state.focus.duration;
-  return Math.max(0, state.focus.duration - Math.floor((Date.now() - state.focus.startedAt) / 1000));
+function addMinutes(time, minutes) {
+  const [hours, mins] = time.split(":").map(Number);
+  const total = hours * 60 + mins + minutes;
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
 }
 
-function formatClock(seconds) {
-  const mins = Math.floor(seconds / 60).toString().padStart(2, "0");
-  const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
-  return `${mins}:${secs}`;
-}
-
-function renderFocus() {
-  const remaining = focusRemaining();
-  els.focusClock.textContent = formatClock(remaining);
-  els.toggleFocus.textContent = state.focus.active ? "Pause" : "Start";
-  if (state.focus.active && remaining === 0) {
-    state.focus.active = false;
-    save("syntax-focus", state.focus);
-  }
-}
-
-function toggleFocus() {
-  if (state.focus.active) {
-    state.focus.duration = focusRemaining();
-    state.focus.active = false;
-  } else {
-    state.focus.active = true;
-    state.focus.startedAt = Date.now();
-    if (state.focus.duration <= 0) state.focus.duration = 20 * 60;
-  }
-  save("syntax-focus", state.focus);
-  renderFocus();
-}
-
-async function fetchLiveFeed() {
-  try {
-    const data = await liveRequest("/api/posts", { method: "GET" });
-    state.remotePosts = {};
-    state.remoteComments = {};
-    (data.posts || []).forEach((post) => {
-      state.remotePosts[post.id] = normalizeLivePost(post, post.id);
-    });
-    (data.comments || []).forEach((comment) => {
-      state.remoteComments[comment.id] = normalizeLiveComment(comment, comment.id);
-    });
-    rebuildLiveFeed();
-    if (!state.signedIn) setLiveStatus("Ready");
-  } catch {
-    setLiveStatus("Offline");
-  }
-}
-
-async function startLiveCircle() {
-  setLiveStatus("Ready");
-  if (state.sessionToken) {
-    try {
-      const data = await liveRequest("/api/me", { method: "GET" });
-      if (data.user) {
-        state.signedIn = true;
-        applySignedInProfile(data.user);
-      } else {
-        state.sessionToken = "";
-        localStorage.removeItem(sessionKey);
-      }
-    } catch {
-      state.sessionToken = "";
-      localStorage.removeItem(sessionKey);
+function overlapWarnings(sessions) {
+  const byDate = groupBy(sessions, (session) => session.sessionDate);
+  const warnings = [];
+  Object.entries(byDate).forEach(([date, items]) => {
+    const sorted = items.slice().sort((a, b) => a.startTime.localeCompare(b.startTime));
+    for (let i = 1; i < sorted.length; i += 1) {
+      if (sorted[i].startTime < sorted[i - 1].endTime) warnings.push(`${formatPlainDate(date)} has an overlap between "${sorted[i - 1].title}" and "${sorted[i].title}".`);
     }
-  }
-  await fetchLiveFeed();
-  renderAccount();
-  window.setInterval(fetchLiveFeed, 12000);
+  });
+  return warnings;
+}
+
+function xayleSuggestions() {
+  const completion = currentProgress();
+  const overdue = state.progress.filter((item) => item.dueDate && item.status !== "completed" && item.dueDate < today());
+  const unanswered = state.questions.filter((question) => !answersFor(question.id).length);
+  const openSessions = state.sessions.filter((session) => !session.completed && session.sessionDate < today());
+  return [
+    {
+      title: completion < 35 ? "Make one small proof" : "Polish the proof trail",
+      body: completion < 35 ? "Choose one module and save a note with proof you can point to later." : "Pick a completed module and add the clearest portfolio sentence you can write.",
+    },
+    {
+      title: overdue.length ? "Rescue a due date" : "Protect the next slot",
+      body: overdue.length ? `${overdue[0].moduleId ? moduleTitle(overdue[0].moduleId) : "One module"} needs a catch-up block.` : "Add one focused session before the week starts making decisions for you.",
+    },
+    {
+      title: unanswered.length ? "Answer orbit" : "Question craft",
+      body: unanswered.length ? `Try helping with "${unanswered[0].title}". Even a clue counts.` : "Write a question with goal, attempt and blocker so replies can land faster.",
+    },
+    {
+      title: openSessions.length ? "Timewarp repair" : "Momentum snack",
+      body: openSessions.length ? "Convert one missed session into a catch-up copy." : xayleLines[Math.floor(Date.now() / 60000) % xayleLines.length],
+    },
+  ];
+}
+
+function syncXayle() {
+  summonXayle.setAttribute("aria-expanded", String(state.xayleOpen));
+  xaylePanel.hidden = !state.xayleOpen;
+  xayleBody.innerHTML = `
+    <div class="list">
+      ${xayleSuggestions()
+        .map((item) => `<div class="comment"><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.body)}</p></div>`)
+        .join("")}
+      <button class="primary-action" data-view-target="timewarp" type="button">Open Timewarp Lab</button>
+      <button class="secondary-action" data-view-target="vortex" type="button">Open Curiosity Vortex</button>
+    </div>
+  `;
+}
+
+function afterRender() {
+  const frame = document.querySelector("#snippetFrame");
+  if (frame) runSnippet(false);
+}
+
+function readForm(form) {
+  return Object.fromEntries(new FormData(form).entries());
 }
 
 function bindEvents() {
-  els.navTabs.forEach((button) => button.addEventListener("click", () => switchTab(button.dataset.tab)));
-  document.querySelector("#homeButton").addEventListener("click", () => switchTab("feed"));
-  els.profilePill.addEventListener("click", () => switchTab(state.signedIn ? "profile" : "login"));
-  document.querySelector("#openComposer").addEventListener("click", () => {
-    switchTab("feed");
-    document.querySelector("#composerCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector("#brandButton").addEventListener("click", () => setView("home"));
+  navButtons.forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
+  profilePill.addEventListener("click", () => setView(isSignedIn() ? "profile" : "home"));
+  summonXayle.addEventListener("click", () => {
+    state.xayleOpen = !state.xayleOpen;
+    syncXayle();
   });
-  document.querySelector("#openLab").addEventListener("click", () => switchTab("lab"));
-  document.querySelector("#openLogin").addEventListener("click", () => switchTab("login"));
-  document.querySelector("#useSpark").addEventListener("click", useSpark);
-  document.querySelector("#nextSpark").addEventListener("click", nextSpark);
-  document.querySelectorAll("[data-starter]").forEach((button) => {
-    button.addEventListener("click", () => applyStarter(button.dataset.starter));
+  document.querySelector("#closeXayle").addEventListener("click", () => {
+    state.xayleOpen = false;
+    syncXayle();
   });
-  document.querySelector("#clearPins").addEventListener("click", () => {
-    state.pinnedPosts = [];
-    save("syntax-pins", state.pinnedPosts);
-    renderPinned();
-    renderPulse();
-    showToast("Pinned stack cleared.");
-  });
-  document.querySelector("#publishPost").addEventListener("click", publishPost);
-  [els.searchInput, els.roomFilter, els.typeFilter].forEach((control) => control.addEventListener("input", renderFeed));
-  document.querySelectorAll("[data-editor]").forEach((button) => {
-    button.addEventListener("click", () => setEditor(button.dataset.editor));
-  });
-  document.querySelector("#runPreview").addEventListener("click", runPreview);
-  document.querySelector("#resetSnippet").addEventListener("click", () => {
+
+  app.addEventListener("click", handleClick);
+  app.addEventListener("submit", handleSubmit);
+  app.addEventListener("input", handleInput);
+  app.addEventListener("change", handleChange);
+  xaylePanel.addEventListener("click", handleClick);
+}
+
+async function handleClick(event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const action = button.dataset.action;
+  if (button.dataset.viewTarget) {
+    setView(button.dataset.viewTarget);
+    return;
+  }
+  if (action === "scroll-auth") document.querySelector("#authCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (action === "summon-xayle") {
+    state.xayleOpen = true;
+    syncXayle();
+  }
+  if (button.dataset.editor) {
+    state.activeEditor = button.dataset.editor;
+    render();
+  }
+  if (action === "auth-mode") {
+    state.authMode = button.dataset.mode;
+    render();
+  }
+  if (action === "forgot") forgotPassword();
+  if (action === "logout") logout();
+  if (action === "pick-avatar") pickAvatar(button.dataset.avatar);
+  if (action === "run-snippet") runSnippet(true);
+  if (action === "reset-snippet") {
     state.snippet = { ...pocketSnippet };
-    save("syntax-snippet", state.snippet);
-    renderSnippetEditors();
+    writeLocal("syntax-circle-snippet", state.snippet);
+    render();
+  }
+  if (action === "share-snippet") shareSnippet();
+  if (action === "accelerate") accelerate(button);
+  if (action === "delete-post") deleteItem("/api/posts", button.dataset.id, "post");
+  if (action === "delete-question") deleteItem("/api/questions", button.dataset.id, "question");
+  if (action === "delete-answer") deleteItem("/api/answers", button.dataset.id, "answer");
+  if (action === "delete-comment") deleteItem("/api/comments", button.dataset.id, "comment");
+  if (action === "delete-session") deleteItem("/api/timetable", button.dataset.id, "session");
+  if (action === "toggle-session") toggleSession(button.dataset.id);
+  if (action === "catch-up") catchUp(button.dataset.id);
+  if (action === "plan-module") {
+    state.view = "timewarp";
+    render();
+    const select = document.querySelector("#sessionForm select[name='moduleId']");
+    if (select) select.value = button.dataset.module;
+  }
+  if (action === "build-draft") document.querySelector("#draftForm")?.requestSubmit();
+  if (action === "confirm-draft") confirmDraft();
+  if (action === "accept-answer") acceptAnswer(button.dataset.question, button.dataset.answer);
+  if (action === "report") reportItem(button.dataset.type, button.dataset.id);
+}
+
+async function handleSubmit(event) {
+  event.preventDefault();
+  const form = event.target;
+  if (form.id === "createForm") createAccount(form);
+  if (form.id === "loginForm") login(form);
+  if (form.id === "profileForm") saveProfile(form);
+  if (form.matches(".module-form")) saveProgress(form);
+  if (form.id === "sessionForm") saveSession(form);
+  if (form.id === "draftForm") buildDraft(form);
+  if (form.id === "questionForm") postQuestion(form);
+  if (form.matches("[data-answer-form]")) postAnswer(form);
+  if (form.id === "postForm") postFeed(form);
+  if (form.matches("[data-comment-form]")) postComment(form);
+}
+
+function handleInput(event) {
+  const control = event.target;
+  if (control.dataset.filter) {
+    state.filters[control.dataset.filter] = control.value;
+    render();
+  }
+  if (["htmlEditor", "cssEditor", "jsEditor"].includes(control.id)) {
+    state.snippet = {
+      html: document.querySelector("#htmlEditor")?.value || state.snippet.html,
+      css: document.querySelector("#cssEditor")?.value || state.snippet.css,
+      js: document.querySelector("#jsEditor")?.value || state.snippet.js,
+    };
+    writeLocal("syntax-circle-snippet", state.snippet);
+  }
+}
+
+async function handleChange(event) {
+  const control = event.target;
+  if (control.dataset.filter) {
+    state.filters[control.dataset.filter] = control.value;
+    render();
+  }
+  if (control.dataset.editor) {
+    state.activeEditor = control.dataset.editor;
+    render();
+  }
+  if (control.name === "photoFile" && control.files?.[0]) {
+    state.pendingPhoto = await fileToImage(control.files[0]);
+    render();
+  }
+  if (control.name === "image" && control.files?.[0]) {
+    state.pendingPostImage = await fileToImage(control.files[0]);
+    render();
+  }
+}
+
+async function createAccount(form) {
+  const data = readForm(form);
+  const handle = cleanHandle(data.handle);
+  if (handle.length < 3) return showToast("Choose a handle with at least 3 characters.");
+  if (text(data.password).length < 8) return showToast("Use a password with at least 8 characters.");
+  try {
+    const result = await api("/api/signup", {
+      method: "POST",
+      body: JSON.stringify({
+        handle,
+        email: data.email,
+        name: data.name,
+        password: data.password,
+        track: data.track || "SAP Experience Accelerator",
+        programme: data.track || "SAP Experience Accelerator",
+        currentFocus: data.currentFocus,
+        personalGoal: data.personalGoal,
+        avatar: avatarSwatches[0],
+      }),
+    });
+    finishAuth(result);
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function login(form) {
+  const data = readForm(form);
+  try {
+    const result = await api("/api/login", {
+      method: "POST",
+      body: JSON.stringify({ handle: data.handle, password: data.password }),
+    });
+    finishAuth(result);
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function forgotPassword() {
+  const input = document.querySelector("#loginForm input[name='handle']");
+  const handle = input?.value || "";
+  if (!handle) return showToast("Enter your handle or email first.");
+  try {
+    const result = await api("/api/password-reset", {
+      method: "POST",
+      body: JSON.stringify({ handle }),
+    });
+    showToast(result.message || "Recovery request logged.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function finishAuth(result) {
+  state.token = result.token;
+  state.user = result.user;
+  state.stats = result.stats || {};
+  localStorage.setItem(sessionKey, state.token);
+  state.view = "home";
+  await loadAll();
+  render();
+  showToast("Welcome to the circle.");
+}
+
+async function logout() {
+  state.token = "";
+  state.user = null;
+  state.stats = {};
+  localStorage.removeItem(sessionKey);
+  state.view = "home";
+  state.authMode = "login";
+  render();
+  showToast("Signed out.");
+}
+
+async function saveProfile(form) {
+  const data = readForm(form);
+  try {
+    const result = await api("/api/profile", {
+      method: "PATCH",
+      body: JSON.stringify({
+        ...data,
+        avatar: state.user.avatar,
+        photo: state.pendingPhoto || state.user.photo,
+      }),
+    });
+    state.user = result.user;
+    state.pendingPhoto = "";
+    await loadMe();
+    render();
+    showToast("Profile saved.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+function pickAvatar(avatar) {
+  state.user.avatar = avatar;
+  render();
+}
+
+async function saveProgress(form) {
+  const data = readForm(form);
+  const moduleId = form.dataset.moduleForm;
+  try {
+    const result = await api("/api/progress", {
+      method: "PATCH",
+      body: JSON.stringify({ ...data, moduleId, submitted: data.submitted === "true" }),
+    });
+    state.progress = [...state.progress.filter((item) => item.moduleId !== moduleId), result.progress];
+    await loadMe();
+    render();
+    showToast("Module saved.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function saveSession(form) {
+  const data = readForm(form);
+  try {
+    if (data.id) {
+      const result = await api("/api/timetable", { method: "PATCH", body: JSON.stringify({ ...data, completed: data.completed === "true" }) });
+      state.sessions = state.sessions.map((session) => (session.id === result.session.id ? result.session : session));
+    } else {
+      const sessions = expandRecurring(data).map((session) => ({ ...session, completed: data.completed === "true" }));
+      const result = await api("/api/timetable", { method: "POST", body: JSON.stringify({ sessions }) });
+      state.sessions = [...state.sessions, ...(result.sessions || [])];
+    }
+    render();
+    showToast("Timewarp session saved.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+function expandRecurring(data) {
+  const count = data.recurrenceRule === "weekly-4" ? 4 : 1;
+  return Array.from({ length: count }, (_, index) => {
+    const date = new Date(`${data.sessionDate}T12:00:00`);
+    date.setDate(date.getDate() + index * 7);
+    return { ...data, sessionDate: date.toISOString().slice(0, 10) };
   });
-  document.querySelector("#copySnippet").addEventListener("click", copySnippet);
-  document.querySelector("#saveSnippetPost").addEventListener("click", saveSnippetAsPost);
-  document.querySelector("#matchBuddy").addEventListener("click", matchBuddy);
-  document.querySelector("#toggleFocus").addEventListener("click", toggleFocus);
-  document.querySelector("#saveProfile").addEventListener("click", saveProfile);
-  document.querySelector("#createAccount").addEventListener("click", createAccount);
-  document.querySelector("#signIn").addEventListener("click", signIn);
-  document.querySelector("#signOut").addEventListener("click", signOut);
-  document.querySelector("#exportWorkspace").addEventListener("click", exportWorkspace);
-  document.querySelector("#resetWorkspace").addEventListener("click", resetWorkspace);
+}
+
+function buildDraft(form) {
+  const formData = new FormData(form);
+  const selectedModules = formData.getAll("modules");
+  const days = text(formData.get("days"), "Mon, Wed").split(",").map((day) => day.trim().slice(0, 3).toLowerCase());
+  const targetDate = text(formData.get("targetDate"), datePlus(21));
+  const dailyHours = Math.max(1, Math.min(8, Number(formData.get("dailyHours") || 2)));
+  const sessionLength = Math.max(30, Math.min(180, Number(formData.get("sessionLength") || 60)));
+  const startTime = text(formData.get("startTime"), "18:00");
+  const perDay = Math.max(1, Math.floor((dailyHours * 60) / sessionLength));
+  const draft = [];
+  let moduleIndex = 0;
+  const cursor = new Date(`${today()}T12:00:00`);
+  const end = new Date(`${targetDate}T12:00:00`);
+  const dayNames = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+  while (cursor <= end && draft.length < 40 && selectedModules.length) {
+    if (days.includes(dayNames[cursor.getDay()])) {
+      for (let slot = 0; slot < perDay && draft.length < 40; slot += 1) {
+        const moduleId = selectedModules[moduleIndex % selectedModules.length];
+        const start = addMinutes(startTime, slot * sessionLength);
+        draft.push({
+          moduleId,
+          title: `${moduleTitle(moduleId)} focus block`,
+          sessionDate: cursor.toISOString().slice(0, 10),
+          startTime: start,
+          endTime: addMinutes(start, sessionLength),
+          priority: "medium",
+          notes: "Suggested block. Adjust it before saving if life has opinions.",
+          recurrenceRule: "",
+          completed: false,
+        });
+        moduleIndex += 1;
+      }
+    }
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  state.scheduleDraft = draft;
+  render();
+  showToast("Preview built. Save it only if it fits your week.");
+}
+
+async function confirmDraft() {
+  if (!state.scheduleDraft.length) return;
+  try {
+    const result = await api("/api/timetable", { method: "POST", body: JSON.stringify({ sessions: state.scheduleDraft }) });
+    state.sessions = [...state.sessions, ...(result.sessions || [])];
+    state.scheduleDraft = [];
+    render();
+    showToast("Suggested plan saved.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function toggleSession(id) {
+  const session = state.sessions.find((item) => item.id === id);
+  if (!session) return;
+  try {
+    const result = await api("/api/timetable", { method: "PATCH", body: JSON.stringify({ ...session, completed: !session.completed }) });
+    state.sessions = state.sessions.map((item) => (item.id === id ? result.session : item));
+    render();
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function catchUp(id) {
+  const session = state.sessions.find((item) => item.id === id);
+  if (!session) return;
+  const tomorrow = datePlus(1);
+  try {
+    const result = await api("/api/timetable", {
+      method: "POST",
+      body: JSON.stringify({
+        title: `Catch-up: ${session.title}`,
+        moduleId: session.moduleId,
+        sessionDate: tomorrow,
+        startTime: session.startTime,
+        endTime: session.endTime,
+        priority: "high",
+        notes: `Rescue copy from ${formatPlainDate(session.sessionDate)}.`,
+        completed: false,
+      }),
+    });
+    state.sessions = [...state.sessions, ...(result.sessions || [])];
+    render();
+    showToast("Catch-up task created for tomorrow.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function postQuestion(form) {
+  const data = readForm(form);
+  try {
+    const result = await api("/api/questions", { method: "POST", body: JSON.stringify({ ...data, urgent: data.urgent === "true" }) });
+    state.questions = [result.question, ...state.questions];
+    form.reset();
+    render();
+    showToast("Question dropped into the vortex.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function postAnswer(form) {
+  const data = readForm(form);
+  try {
+    const result = await api("/api/answers", {
+      method: "POST",
+      body: JSON.stringify({ questionId: form.dataset.answerForm, body: data.body }),
+    });
+    state.answers = [...state.answers, result.answer];
+    render();
+    showToast("Answer added.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function acceptAnswer(questionId, answerId) {
+  const question = state.questions.find((item) => item.id === questionId);
+  if (!question) return;
+  try {
+    const result = await api("/api/questions", { method: "PATCH", body: JSON.stringify({ ...question, acceptedAnswerId: answerId }) });
+    state.questions = state.questions.map((item) => (item.id === questionId ? result.question : item));
+    render();
+    showToast("Answer accepted.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function postFeed(form) {
+  const data = readForm(form);
+  try {
+    const result = await api("/api/posts", {
+      method: "POST",
+      body: JSON.stringify({ ...data, imageUrl: state.pendingPostImage }),
+    });
+    state.posts = [result.post, ...state.posts.filter((post) => !post.id.startsWith("starter-"))];
+    state.pendingPostImage = "";
+    form.reset();
+    render();
+    showToast("Post published.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function postComment(form) {
+  const data = readForm(form);
+  const targetType = form.dataset.commentForm;
+  const targetId = form.dataset.id;
+  try {
+    const result = await api("/api/comments", { method: "POST", body: JSON.stringify({ targetType, targetId, message: data.message }) });
+    if (targetType === "post") state.postComments = [...state.postComments, result.comment];
+    else state.questionComments = [...state.questionComments, result.comment];
+    render();
+    showToast("Comment added.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function accelerate(button) {
+  if (button.disabled) return;
+  button.disabled = true;
+  const targetType = button.dataset.type;
+  const targetId = button.dataset.id;
+  const wasActive = button.classList.contains("active");
+  const countEl = button.querySelector(".accelerate-count");
+  const nextCount = Math.max(0, Number(countEl.textContent || 0) + (wasActive ? -1 : 1));
+  setAccelerateVisual(button, !wasActive, nextCount);
+  strike(button);
+  updateLocalAcceleration(targetType, targetId, !wasActive, nextCount);
+  try {
+    const result = await api("/api/accelerate", { method: "POST", body: JSON.stringify({ targetType, targetId }) });
+    updateLocalAcceleration(targetType, targetId, result.accelerated, result.count);
+    render();
+  } catch (error) {
+    setAccelerateVisual(button, wasActive, Number(countEl.textContent || 0) + (wasActive ? 1 : -1));
+    updateLocalAcceleration(targetType, targetId, wasActive, Number(countEl.textContent || 0));
+    showToast(error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function setAccelerateVisual(button, active, count) {
+  button.classList.toggle("active", active);
+  const countEl = button.querySelector(".accelerate-count");
+  if (countEl) {
+    countEl.textContent = String(count);
+    countEl.classList.remove("count-bounce");
+    void countEl.offsetWidth;
+    countEl.classList.add("count-bounce");
+  }
+}
+
+function strike(button) {
+  button.classList.remove("zap");
+  button.querySelectorAll(".zap-spark").forEach((spark) => spark.remove());
+  void button.offsetWidth;
+  button.classList.add("zap");
+  const sparks = [
+    ["-22px", "-14px", "#f4bd4f"],
+    ["20px", "-18px", "#31d8b1"],
+    ["26px", "16px", "#ff765f"],
+    ["-18px", "18px", "#2d93ff"],
+  ];
+  sparks.forEach(([x, y, color]) => {
+    const spark = document.createElement("span");
+    spark.className = "zap-spark";
+    spark.style.setProperty("--x", x);
+    spark.style.setProperty("--y", y);
+    spark.style.setProperty("--spark", color);
+    button.appendChild(spark);
+  });
+  setTimeout(() => {
+    button.classList.remove("zap");
+    button.querySelectorAll(".zap-spark").forEach((spark) => spark.remove());
+  }, 760);
+}
+
+function updateLocalAcceleration(targetType, targetId, accelerated, count) {
+  const update = (item) => (item.id === targetId ? { ...item, viewerHasAccelerated: accelerated, accelerateCount: count } : item);
+  if (targetType === "post") state.posts = state.posts.map(update);
+  if (targetType === "question") state.questions = state.questions.map(update);
+  if (targetType === "answer") state.answers = state.answers.map(update);
+}
+
+async function deleteItem(path, id, label) {
+  if (!confirm(`Delete this ${label}?`)) return;
+  try {
+    await api(`${path}?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    if (label === "post") state.posts = state.posts.filter((item) => item.id !== id);
+    if (label === "question") state.questions = state.questions.filter((item) => item.id !== id);
+    if (label === "answer") state.answers = state.answers.filter((item) => item.id !== id);
+    if (label === "comment") {
+      state.postComments = state.postComments.filter((item) => item.id !== id);
+      state.questionComments = state.questionComments.filter((item) => item.id !== id);
+    }
+    if (label === "session") state.sessions = state.sessions.filter((item) => item.id !== id);
+    render();
+    showToast(`${label[0].toUpperCase()}${label.slice(1)} deleted.`);
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function reportItem(targetType, targetId) {
+  if (!confirm("Send this to the circle keepers for review?")) return;
+  const reason = "Community review requested by a learner.";
+  try {
+    const result = await api("/api/reports", { method: "POST", body: JSON.stringify({ targetType, targetId, reason }) });
+    showToast(result.message || "Report sent.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function fileToImage(file) {
+  const allowed = ["image/png", "image/jpeg", "image/webp"];
+  if (!allowed.includes(file.type)) {
+    showToast("Use a PNG, JPG or WebP image.");
+    return "";
+  }
+  if (file.size > 240000) {
+    showToast("Please choose an image smaller than 240 KB.");
+    return "";
+  }
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => resolve("");
+    reader.readAsDataURL(file);
+  });
+}
+
+function runSnippet(notify) {
+  const html = document.querySelector("#htmlEditor")?.value ?? state.snippet.html;
+  const css = document.querySelector("#cssEditor")?.value ?? state.snippet.css;
+  const js = document.querySelector("#jsEditor")?.value ?? state.snippet.js;
+  state.snippet = { html, css, js };
+  writeLocal("syntax-circle-snippet", state.snippet);
+  const frame = document.querySelector("#snippetFrame");
+  if (!frame) return;
+  frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}<script>${js.replaceAll("</script", "<\\/script")}<\/script></body></html>`;
+  if (notify) showToast("Sandbox refreshed.");
+}
+
+async function shareSnippet() {
+  runSnippet(false);
+  if (!isSignedIn()) return showToast("Sign in before sharing a sandbox.");
+  try {
+    const result = await api("/api/posts", {
+      method: "POST",
+      body: JSON.stringify({
+        type: "Resource",
+        room: "Orbit Sandbox",
+        tags: "sandbox, snippet",
+        body: "I saved this sandbox from my study orbit. Feedback welcome.",
+        code: `${state.snippet.html}\n\n/* CSS */\n${state.snippet.css}\n\n// JS\n${state.snippet.js}`,
+      }),
+    });
+    state.posts = [result.post, ...state.posts];
+    state.view = "feed";
+    render();
+    showToast("Sandbox shared to the feed.");
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function loadMe() {
+  const result = await api("/api/me");
+  if (result.user) {
+    state.user = result.user;
+    state.stats = result.stats || {};
+  }
+}
+
+async function loadAll() {
+  if (!state.token) return;
+  try {
+    await loadMe();
+    const [progress, timetable, posts, questions, members] = await Promise.all([
+      api("/api/progress"),
+      api("/api/timetable"),
+      api("/api/posts"),
+      api("/api/questions"),
+      api("/api/members"),
+    ]);
+    state.modules = progress.modules?.length ? progress.modules : localModules;
+    state.progress = progress.progress || [];
+    state.sessions = timetable.sessions || [];
+    state.posts = posts.posts?.length ? posts.posts : starterPosts;
+    state.postComments = posts.comments || [];
+    state.questions = questions.questions || [];
+    state.answers = questions.answers || [];
+    state.questionComments = questions.comments || [];
+    state.members = members.members || [];
+  } catch (error) {
+    if (state.token) showToast(error.message);
+  }
 }
 
 function init() {
   bindEvents();
-  renderFilters();
-  renderSpark();
-  renderProfilePills();
-  renderFeed();
-  renderRooms();
-  renderQuests();
-  renderSnippetEditors();
-  renderProfile();
-  renderFocus();
-  renderAccount();
-  startLiveCircle();
-  window.setInterval(renderFocus, 1000);
+  if (state.token) {
+    loadAll()
+      .then(() => render())
+      .catch(() => {
+        state.token = "";
+        localStorage.removeItem(sessionKey);
+        render();
+      });
+  } else {
+    render();
+  }
 }
 
 init();
