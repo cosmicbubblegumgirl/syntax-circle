@@ -1094,7 +1094,8 @@ function setView(view) {
   }
   state.view = view;
   render();
-  app.focus();
+  window.scrollTo({ top: 0, left: 0 });
+  app.focus({ preventScroll: true });
 }
 
 function syncNav() {
@@ -1842,8 +1843,9 @@ function renderWeekView(sessions) {
 function renderSessionCard(session) {
   const extra = sessionExtra(session);
   const theme = timeTheme(extra.themeId);
+  const priority = text(session.priority || "medium").toLowerCase();
   return `
-    <article class="session-card time-designed ${escapeHtml(session.priority)} ${escapeHtml(theme.pattern)}" style="${themeVars(theme)}">
+    <article class="session-card time-designed ${escapeHtml(priority)} ${escapeHtml(theme.pattern)}" style="${themeVars(theme)}">
       <div class="session-stickers">${extra.stickers.map((sticker) => `<span title="${escapeHtml(stickerLabels[sticker] || sticker)}">${stickerSymbol(sticker)}</span>`).join("")}</div>
       <div class="card-head">
         <div>
@@ -1851,7 +1853,7 @@ function renderSessionCard(session) {
           <h2>${escapeHtml(session.title)}</h2>
           <p class="muted">${formatPlainDate(session.sessionDate)} • ${escapeHtml(session.startTime)}-${escapeHtml(session.endTime)} • ${hoursLabel(minutesBetween(session.startTime, session.endTime))}</p>
         </div>
-        <span class="chip ${session.completed ? "gold" : ""}">${session.completed ? "Completed" : session.priority}</span>
+        <span class="chip ${session.completed ? "gold" : ""}">${session.completed ? "Completed" : escapeHtml(priority)}</span>
       </div>
       ${session.notes ? `<p>${escapeHtml(session.notes)}</p>` : ""}
       <div class="session-actions">
@@ -1872,8 +1874,9 @@ function renderSessionCard(session) {
 function renderSessionPill(session) {
   const extra = sessionExtra(session);
   const theme = timeTheme(extra.themeId);
+  const priority = text(session.priority || "medium").toLowerCase();
   return `
-    <div class="session-pill ${escapeHtml(session.priority)} designed-pill" style="${themeVars(theme)}">
+    <div class="session-pill ${escapeHtml(priority)} designed-pill" style="${themeVars(theme)}">
       <span>${escapeHtml(session.startTime)}</span>
       <p>${escapeHtml(session.title)}</p>
       <small>${extra.stickers.slice(0, 3).map(stickerSymbol).join(" ")}</small>
