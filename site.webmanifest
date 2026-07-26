@@ -1,0 +1,17 @@
+{
+  "name": "Syntax Circle",
+  "short_name": "Syntax Circle",
+  "description": "A student developer study forum with threads, rooms, quests, snippets and peer feedback.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8f0",
+  "theme_color": "#101917",
+  "icons": [
+    {
+      "src": "assets/syntax-circle-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
