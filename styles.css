@@ -458,6 +458,7 @@ main {
 .tool-card,
 .auth-card,
 .sandbox-card,
+.prep-card,
 .empty-state {
   background: var(--panel);
   border: 1px solid rgba(219, 230, 223, 0.95);
@@ -476,6 +477,7 @@ main {
 .tool-card,
 .auth-card,
 .sandbox-card,
+.prep-card,
 .empty-state {
   padding: 18px;
 }
@@ -629,7 +631,8 @@ pre {
 .session-card,
 .question-card,
 .post-card,
-.member-card {
+.member-card,
+.prep-card {
   display: grid;
   gap: 13px;
 }
@@ -938,6 +941,117 @@ pre:empty,
   font-weight: 900;
 }
 
+.prep-hero {
+  min-height: 390px;
+}
+
+.prep-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.prep-card {
+  overflow: hidden;
+  position: relative;
+}
+
+.prep-card::before {
+  background: linear-gradient(180deg, var(--mint), var(--blue), var(--coral));
+  content: "";
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 5px;
+}
+
+.prep-card > * {
+  position: relative;
+}
+
+.prep-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.prep-list li::marker {
+  color: var(--mint-dark);
+  font-weight: 950;
+}
+
+.prep-orbit-card {
+  justify-content: center;
+}
+
+.prep-radar {
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  display: grid;
+  min-height: 250px;
+  place-items: center;
+  position: relative;
+}
+
+.prep-radar::before,
+.prep-radar::after {
+  border: 1px solid rgba(183, 255, 240, 0.22);
+  border-radius: 50%;
+  content: "";
+  position: absolute;
+}
+
+.prep-radar::before {
+  inset: 15%;
+}
+
+.prep-radar::after {
+  inset: 31%;
+}
+
+.prep-radar span {
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--tight);
+  color: #ffffff;
+  font-weight: 950;
+  padding: 8px 10px;
+  position: absolute;
+}
+
+.prep-radar span:nth-child(1) {
+  top: 7%;
+}
+
+.prep-radar span:nth-child(2) {
+  right: 2%;
+}
+
+.prep-radar span:nth-child(3) {
+  bottom: 9%;
+}
+
+.prep-radar span:nth-child(4) {
+  left: 0;
+}
+
+.prep-radar strong {
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff, #dffff6);
+  border-radius: 50%;
+  color: var(--night);
+  display: inline-flex;
+  font-size: 3rem;
+  height: 92px;
+  justify-content: center;
+  line-height: 1;
+  width: 92px;
+  z-index: 1;
+}
+
 .empty-state {
   border-style: dashed;
   text-align: center;
@@ -1040,12 +1154,12 @@ pre:empty,
   display: grid;
   gap: 14px;
   max-height: calc(100vh - 120px);
-  max-width: min(430px, calc(100vw - 24px));
+  max-width: min(520px, calc(100vw - 24px));
   overflow: auto;
   padding: 16px;
   position: fixed;
   right: 20px;
-  width: 430px;
+  width: 520px;
   z-index: 44;
 }
 
@@ -1070,6 +1184,98 @@ pre:empty,
   box-shadow: 0 12px 26px rgba(98, 85, 246, 0.28);
   transform: rotate(45deg);
   width: 46px;
+}
+
+.xayle-chat-card {
+  display: grid;
+  gap: 12px;
+}
+
+.xayle-chat-log {
+  background:
+    linear-gradient(135deg, rgba(13, 21, 20, 0.96), rgba(28, 57, 91, 0.9)),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 28px);
+  border: 1px solid rgba(16, 25, 23, 0.12);
+  border-radius: var(--tight);
+  display: grid;
+  gap: 10px;
+  max-height: 330px;
+  overflow: auto;
+  padding: 12px;
+}
+
+.xayle-message {
+  border-radius: var(--tight);
+  display: grid;
+  gap: 4px;
+  max-width: 90%;
+  padding: 10px 12px;
+}
+
+.xayle-message strong {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.xayle-message p {
+  color: var(--ink);
+}
+
+.xayle-message.xayle {
+  background: #f6fff9;
+  border: 1px solid rgba(49, 216, 177, 0.35);
+  justify-self: start;
+}
+
+.xayle-message.xayle strong {
+  color: var(--mint-dark);
+}
+
+.xayle-message.student {
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  color: #ffffff;
+  justify-self: end;
+}
+
+.xayle-message.student p,
+.xayle-message.student strong {
+  color: #ffffff;
+}
+
+.xayle-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.xayle-chip {
+  background: #f4faf7;
+  border: 1px solid #cddbd3;
+  border-radius: 999px;
+  color: #203530;
+  font-size: 0.82rem;
+  font-weight: 880;
+  min-height: 34px;
+  padding: 7px 10px;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.xayle-chip:hover {
+  background: #ffffff;
+  border-color: var(--mint);
+  transform: translateY(-1px);
+}
+
+.xayle-chat-form {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.typing-dots::after {
+  animation: dotPulse 1100ms infinite;
+  content: "";
 }
 
 .icon-button {
@@ -1191,6 +1397,21 @@ footer a {
   }
 }
 
+@keyframes dotPulse {
+  0% {
+    content: ".";
+  }
+
+  35% {
+    content: "..";
+  }
+
+  70%,
+  100% {
+    content: "...";
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1221,6 +1442,7 @@ footer a {
 
   .metric-grid,
   .three-grid,
+  .prep-grid,
   .form-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1256,6 +1478,7 @@ footer a {
     padding: 6px;
     position: fixed;
     right: 10px;
+    top: auto;
     z-index: 50;
   }
 
@@ -1269,6 +1492,7 @@ footer a {
   .metric-grid,
   .two-grid,
   .three-grid,
+  .prep-grid,
   .form-grid,
   .time-stats,
   .profile-facts,
@@ -1292,10 +1516,12 @@ footer a {
   }
 
   .xayle-panel {
-    bottom: 150px;
+    bottom: 170px;
     left: 12px;
+    max-height: none;
     max-width: none;
     right: 12px;
+    top: 145px;
     width: auto;
   }
 

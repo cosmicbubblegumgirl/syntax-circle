@@ -1,6 +1,6 @@
 # Syntax Circle
 
-Syntax Circle is a playful space-tech study forum for learners moving through the SAP Experience Accelerator. It includes real learner accounts, editable profiles, saved progress, The Timewarp Lab, The Curiosity Vortex, an Experience Feed, Circle Members, interactive sandboxes and a lightning-bolt Accelerate action.
+Syntax Circle is a playful space-tech study forum for learners moving through the SAP Experience Accelerator. It includes real learner accounts, editable profiles, saved progress, The Timewarp Lab, The Curiosity Vortex, an Experience Feed, Prep Orbit, Circle Members, interactive sandboxes and a lightning-bolt Accelerate action.
 
 ## What Is Included
 
@@ -12,7 +12,9 @@ Syntax Circle is a playful space-tech study forum for learners moving through th
 - Experience Feed for posts, images, snippets, comments and member filters
 - Circle Members directory with public learner progress summaries
 - Orbit Sandbox for HTML, CSS and JavaScript experiments
-- Xayle, the summonable study guide
+- Prep Orbit for Coderbyte, Codebyte and TestGorilla-style assessment warm-ups
+- Developer Track LB2 and LB3 revision notes inside Xayle
+- Xayle, the summonable chat guide with hints, quizzes and study plans
 - Duplicate-safe Accelerate button with a contained lightning animation
 
 ## Current Structure

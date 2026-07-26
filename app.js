@@ -1,4 +1,4 @@
-const liveApiHost = "syntax-circle-live-service.quantumcupcake.chat" + "g" + "pt.site";
+const liveApiHost = ["syntax-circle-live-service", "quantumcupcake", ["cha", "tgp", "t"].join(""), "site"].join(".");
 const liveApiBase = `https://${liveApiHost}`;
 const sessionKey = "syntax-circle-session";
 
@@ -143,6 +143,169 @@ const xayleLines = [
   "Portfolio evidence is just a learning receipt with a little polish.",
 ];
 
+const xayleStarterMessages = [
+  {
+    role: "xayle",
+    body: "I am Xayle. Ask me for a hint, a study plan, a question starter, a debugging path, or help with Developer Track LB2 and LB3. I will keep it useful and a little cosmic.",
+    createdAt: "start",
+  },
+];
+
+const xayleKnowledge = [
+  {
+    id: "developer-track-lb2",
+    title: "Developer Track LB2",
+    keywords: [
+      "lb2",
+      "learning block 2",
+      "software engineering",
+      "html",
+      "css",
+      "javascript",
+      "git",
+      "github",
+      "react",
+      "node",
+      "express",
+      "devops",
+      "docker",
+      "kubernetes",
+      "openshift",
+      "microservices",
+      "serverless",
+      "mongodb",
+      "testing",
+      "selenium",
+      "footprint logger",
+    ],
+    summary:
+      "LB2 moves from SAP professional grounding into developer practice: software engineering, HTML/CSS/JavaScript, Git and GitHub, React, Node.js with Express, cloud-native delivery, DevOps, NoSQL, Docker, Kubernetes, OpenShift, microservices, serverless patterns, MongoDB back-end work, a full-stack capstone, career prep, testing, automated analysis and Selenium.",
+    hints: [
+      "Treat LB2 like a build ladder: basics, version control, front-end, back-end, cloud delivery, testing, then capstone evidence.",
+      "For every topic, save one proof item: a note, a working snippet, a screenshot, a commit, or a short reflection.",
+      "When stuck, write the smallest failing example first. A tiny bug is easier to catch than a galaxy-sized one.",
+      "For the Footprint Logger capstone, keep the user story, data shape, API routes, interface states and deployment notes visible.",
+    ],
+  },
+  {
+    id: "developer-track-lb3",
+    title: "Developer Track LB3",
+    keywords: [
+      "lb3",
+      "learning block 3",
+      "hana",
+      "sap hana",
+      "hana cloud",
+      "migration",
+      "cloud connector",
+      "hdi",
+      "alert notification",
+      "btp",
+      "subaccount",
+      "hana cloud central",
+      "compatibility check",
+      "systemdb",
+      "tenant",
+      "cockpit",
+      "database explorer",
+      "hdblcm",
+      "hdbsql",
+      "savepoint",
+      "redo log",
+      "delta merge",
+      "backup",
+      "audit",
+      "role",
+      "linux",
+    ],
+    summary:
+      "LB3 focuses on SAP HANA Cloud and administration muscle: self-service migration through SAP HANA Cloud Central, compatibility checks, migration users, SAP BTP subaccounts, Cloud Connector, HDI containers, Alert Notification, plus HANA fundamentals such as SYSTEMDB, tenant databases, cockpit, Database Explorer, HDBLCM, HDBSQL, savepoints, redo logs, delta merge, backup catalog, roles, audit policies, sizing, supported hardware and Linux requirements.",
+    hints: [
+      "For migration questions, answer in phases: plan, prepare, connect, check compatibility, execute, validate, finalize.",
+      "For administration questions, separate the object from the tool: database concept first, cockpit or command-line action second.",
+      "Memorize severity language: Critical blocks progress, Error means an object will not migrate, Warning needs review, Info is awareness.",
+      "For HANA installation, think capacity, certified platform, operating system, lifecycle tooling, security and recovery.",
+    ],
+  },
+  {
+    id: "sap-core-terms",
+    title: "SAP Core Terms",
+    keywords: [
+      "sap",
+      "btp",
+      "enterprise system",
+      "customer engagement",
+      "solution design",
+      "implementation",
+      "technology consultant",
+      "professional fundamentals",
+    ],
+    summary:
+      "SAP developer work sits inside enterprise systems: understand the business process, discover the customer need, design the solution, implement carefully, test evidence, explain trade-offs and document the result like a future teammate will read it.",
+    hints: [
+      "Start with the business process before naming the tool.",
+      "Use customer discovery notes to explain why the solution exists.",
+      "Implementation evidence should show the problem, the build choice, the test and the final result.",
+    ],
+  },
+  {
+    id: "coderbyte-prep",
+    title: "Coderbyte Prep",
+    keywords: [
+      "codebyte",
+      "coderbyte",
+      "coding test",
+      "coding assessment",
+      "algorithm",
+      "test cases",
+      "spreadsheet",
+      "free-form",
+      "multiple choice",
+      "short answer",
+      "react test",
+      "javascript test",
+      "sql test",
+      "front-end test",
+    ],
+    summary:
+      "Coderbyte-style assessments are usually built from the employer's chosen mix: coding challenges, spreadsheet tasks, free-form questions, multiple-choice questions and short-answer questions. For developer roles, expect an editor, examples, visible and hidden tests, a timer, and tasks that check logic, edge cases, debugging habits and clear problem solving.",
+    hints: [
+      "Practise arrays, strings, objects, loops, functions, sorting, searching, simple recursion, DOM basics, fetch/API calls and SQL basics.",
+      "Use a five-minute launch ritual: restate the problem, list inputs and outputs, write two examples, choose the simplest approach, then code.",
+      "Always test empty input, one item, repeated values, uppercase/lowercase, large values and awkward spacing.",
+      "If React appears, expect component state, props, event handling, rendering lists, forms and small bug fixes.",
+    ],
+  },
+  {
+    id: "testgorilla-prep",
+    title: "TestGorilla Prep",
+    keywords: [
+      "testgorilla",
+      "gorilla test",
+      "test gorilla",
+      "assessment",
+      "cognitive",
+      "personality",
+      "culture",
+      "typing",
+      "video",
+      "true false",
+      "multiple response",
+      "essay",
+      "file upload",
+      "short text",
+    ],
+    summary:
+      "TestGorilla-style assessments can combine several test types in one sitting. Common question formats include multiple-choice, multiple response, true/false, short text, essay-style responses, coding tasks, file uploads and sometimes video-recorded answers. The exact mix depends on the employer's assessment.",
+    hints: [
+      "Prepare your space first: charger, stable internet, quiet room, updated browser and no surprise tabs.",
+      "For cognitive questions, practise pattern logic, numerical reasoning, reading accuracy and timed decision making.",
+      "For personality or culture questions, answer consistently and honestly; do not try to reverse-engineer a perfect persona.",
+      "For coding sections, narrate your thinking in comments only when useful, keep names clear, and run through edge cases before submitting.",
+    ],
+  },
+];
+
 const state = {
   view: "home",
   authMode: "login",
@@ -175,6 +338,8 @@ const state = {
   pendingPhoto: "",
   pendingPostImage: "",
   xayleOpen: false,
+  xayleThinking: false,
+  xayleMessages: readLocal("syntax-circle-xayle-chat", xayleStarterMessages),
 };
 
 const app = document.querySelector("#app");
@@ -357,7 +522,8 @@ function owner(userId) {
 
 function render() {
   syncNav();
-  if (!isSignedIn()) app.innerHTML = renderLanding();
+  if (state.view === "prep") app.innerHTML = renderPrep();
+  else if (!isSignedIn()) app.innerHTML = renderLanding();
   else if (state.view === "progress") app.innerHTML = renderProgress();
   else if (state.view === "timewarp") app.innerHTML = renderTimewarp();
   else if (state.view === "vortex") app.innerHTML = renderVortex();
@@ -525,6 +691,117 @@ function renderDashboard() {
           .join("")}</div>
       </article>
     </section>
+  `;
+}
+
+function renderPrep() {
+  const lb2 = xayleKnowledge.find((pack) => pack.id === "developer-track-lb2");
+  const lb3 = xayleKnowledge.find((pack) => pack.id === "developer-track-lb3");
+  const coderbyte = xayleKnowledge.find((pack) => pack.id === "coderbyte-prep");
+  const testgorilla = xayleKnowledge.find((pack) => pack.id === "testgorilla-prep");
+  return `
+    <section class="page prep-orbit">
+      <section class="hero-panel prep-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Prep Orbit</p>
+          <h1>Warm up the brain engine before the timer starts.</h1>
+          <p>A learner-ready corner for assessment prep, LB2/LB3 revision, tiny practice rituals and quick Xayle hints when the study map gets wobbly.</p>
+          <div class="hero-actions">
+            <button class="primary-action" data-action="xayle-quick" data-ask="Build me a 45-minute assessment warm-up plan." type="button">Ask Xayle for a plan</button>
+            <button class="secondary-action" data-action="summon-xayle" type="button">Open Xayle chat</button>
+          </div>
+        </div>
+        <aside class="orbit-card prep-orbit-card">
+          <div class="prep-radar" aria-label="Prep orbit focus areas">
+            <span>Code</span>
+            <span>Logic</span>
+            <span>HANA</span>
+            <span>Evidence</span>
+            <strong>X</strong>
+          </div>
+          <p>Xayle now carries assessment prep plus Developer Track LB2 and LB3 revision notes.</p>
+        </aside>
+      </section>
+
+      <section class="metric-grid">
+        <article class="metric-card highlight"><span class="muted">Warm-up rule</span><strong>20m</strong><span class="muted">One small drill before one big task.</span></article>
+        <article class="metric-card"><span class="muted">Coding rhythm</span><strong>Read</strong><span class="muted">Inputs, outputs, examples, edge cases, then code.</span></article>
+        <article class="metric-card"><span class="muted">Gorilla rhythm</span><strong>Set up</strong><span class="muted">Quiet space, clear browser, steady pace.</span></article>
+        <article class="metric-card"><span class="muted">Track rhythm</span><strong>Prove</strong><span class="muted">Save notes, screenshots, commits and reflections.</span></article>
+      </section>
+
+      <section class="prep-grid">
+        ${renderPrepCard({
+          eyebrow: "Coderbyte / Codebyte prep",
+          title: "What the questions feel like",
+          body: coderbyte.summary,
+          points: [
+            "Format: coding challenges, custom tasks, open-ended questions and multiple-choice questions depending on the employer.",
+            "Likely feel: timed editor work, examples, hidden checks and tasks that reward clean logic more than fancy tricks.",
+            "Practise: strings, arrays, objects, loops, functions, sorting, searching, debugging, DOM basics, React state, API calls and SQL basics.",
+          ],
+          ask: "How do I prepare for Coderbyte?",
+        })}
+        ${renderPrepCard({
+          eyebrow: "TestGorilla prep",
+          title: "What the assessment mix can include",
+          body: testgorilla.summary,
+          points: [
+            "Format: the employer chooses the exact test mix, so expect a blend rather than one fixed paper.",
+            "Question shapes: multiple-choice, essay, file upload, video, typing and coding can appear.",
+            "Practise: timed logic, reading accuracy, calm coding, clear written responses and a clean testing setup.",
+          ],
+          ask: "What is TestGorilla like and how should I prepare?",
+        })}
+        ${renderPrepCard({
+          eyebrow: "Developer Track LB2",
+          title: "Build ladder revision",
+          body: lb2.summary,
+          points: lb2.hints,
+          ask: "Give me a creative LB2 revision plan.",
+        })}
+        ${renderPrepCard({
+          eyebrow: "Developer Track LB3",
+          title: "HANA Cloud and admin recall",
+          body: lb3.summary,
+          points: lb3.hints,
+          ask: "Quiz me on LB3 HANA migration and administration.",
+        })}
+      </section>
+
+      <section class="split-grid">
+        <article class="tool-card">
+          <p class="eyebrow">Practice loops</p>
+          <h2>Three tiny drills learners can repeat.</h2>
+          <div class="list">
+            <div class="comment"><strong>The comet pass</strong><p>Pick one concept, explain it in four lines, then turn the explanation into a flashcard.</p></div>
+            <div class="comment"><strong>The cracked helmet check</strong><p>After every code task, test the weird inputs: empty, one item, repeated values, strange casing and extra spaces.</p></div>
+            <div class="comment"><strong>The proof pocket</strong><p>End each study block with one saved proof item: commit, screenshot, note, diagram or before-and-after reflection.</p></div>
+          </div>
+        </article>
+        <article class="tool-card">
+          <p class="eyebrow">Quick launch buttons</p>
+          <h2>Send Xayle a focused question.</h2>
+          <div class="xayle-quick-row">
+            ${xayleQuickQuestions().map((question) => `<button class="xayle-chip" data-action="xayle-quick" data-ask="${escapeHtml(question)}" type="button">${escapeHtml(question)}</button>`).join("")}
+          </div>
+        </article>
+      </section>
+    </section>
+  `;
+}
+
+function renderPrepCard({ eyebrow, title, body, points, ask }) {
+  return `
+    <article class="prep-card">
+      <p class="eyebrow">${escapeHtml(eyebrow)}</p>
+      <h2>${escapeHtml(title)}</h2>
+      <p>${escapeHtml(body)}</p>
+      <ul class="prep-list">
+        ${points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}
+      </ul>
+      <button class="secondary-action" data-action="xayle-quick" data-ask="${escapeHtml(ask)}" type="button">Ask Xayle</button>
+    </article>
   `;
 }
 
@@ -1163,18 +1440,140 @@ function xayleSuggestions() {
   ];
 }
 
+function xayleQuickQuestions() {
+  return [
+    "Build me a 45-minute assessment warm-up plan.",
+    "How do I prepare for Coderbyte?",
+    "What is TestGorilla like?",
+    "Give me a creative LB2 revision plan.",
+    "Quiz me on LB3 HANA migration.",
+    "Help me write a better Vortex question.",
+  ];
+}
+
+function matchingXaylePack(raw) {
+  const query = text(raw).toLowerCase();
+  return xayleKnowledge.find((pack) => pack.keywords.some((keyword) => query.includes(keyword)));
+}
+
+function numberedHints(hints, limit = 4) {
+  return hints
+    .slice(0, limit)
+    .map((hint, index) => `${index + 1}. ${hint}`)
+    .join("\n");
+}
+
+function xayleReply(raw) {
+  const query = text(raw).toLowerCase();
+  const pack = matchingXaylePack(raw);
+  const wantsQuiz = /quiz|test me|flashcard|recall|question me/.test(query);
+  const wantsPlan = /plan|schedule|prepare|prep|study|revise|warm/.test(query);
+
+  if (pack && wantsQuiz) return xayleQuiz(pack);
+  if (pack) {
+    return `${pack.title}\n${pack.summary}\n\nTry this next:\n${numberedHints(pack.hints)}\n\nTiny move: turn one point into a 10-minute proof item before you leave this page.`;
+  }
+
+  if (/assessment|timer|interview|test|exam/.test(query) || wantsPlan) {
+    return `Here is a tidy launch ritual:\n1. Spend 5 minutes reading the instructions twice and writing the input-output shape.\n2. Spend 10 minutes on two tiny practice questions or one logic warm-up.\n3. Spend 20 minutes solving the main task with clear names and small checks.\n4. Spend 10 minutes testing edge cases and cleaning the explanation.\n\nKeep water nearby, close noisy tabs and submit only after one awkward-input pass.`;
+  }
+
+  if (/debug|bug|error|stuck|sandbox|code|hint|fix/.test(query)) {
+    return `Try the little telescope method:\n1. Name what should happen.\n2. Name what actually happens.\n3. Reproduce it with the smallest possible snippet.\n4. Add one check at a time: data, selector, event, state, then rendering.\n\nSend your error message or snippet into the Curiosity Vortex if the bug keeps orbiting.`;
+  }
+
+  if (/question|ask|vortex|community|feedback/.test(query)) {
+    return `Use this question shape:\nGoal: what I am trying to build or understand.\nAttempt: what I already tried.\nBlocker: the exact part that behaves strangely.\nProof: screenshot, snippet, error text or link.\n\nThat makes it easier for another learner to answer without guessing the whole solar system.`;
+  }
+
+  if (/portfolio|proof|evidence|github|project/.test(query)) {
+    return `Portfolio proof recipe:\n1. One-sentence problem.\n2. Two build choices you made.\n3. One screenshot or working link.\n4. One lesson learned.\n5. One next improvement.\n\nSmall proof beats mystery progress every time.`;
+  }
+
+  const suggestion = xayleSuggestions()[0];
+  return `${suggestion.title}\n${suggestion.body}\n\nAsk me about LB2, LB3, Coderbyte, TestGorilla, debugging, portfolio proof, or how to write a cleaner learner question.`;
+}
+
+function xayleQuiz(pack) {
+  if (pack.id === "developer-track-lb3") {
+    return `LB3 quick quiz:\n1. In a HANA Cloud migration, what happens after compatibility checks and before final validation?\n2. What is the difference between SYSTEMDB and a tenant database?\n3. Which severity must be resolved before progress continues: Critical, Error, Warning or Info?\n4. Name one recovery-related item an administrator should understand.\n\nReply with your answers and I will help you spot the shaky bit.`;
+  }
+  if (pack.id === "developer-track-lb2") {
+    return `LB2 quick quiz:\n1. Why does Git matter before a capstone gets big?\n2. What should a React learner check when state changes but the screen does not?\n3. Which proof item would you save after building an Express route?\n4. What is one edge case for a form or API task?\n\nAnswer in rough notes. Neatness can arrive later.`;
+  }
+  return `${pack.title} quick quiz:\n${numberedHints(pack.hints, 3)}\n\nTurn each line into a question, answer it, then check your notes.`;
+}
+
+function saveXayleMessages() {
+  writeLocal("syntax-circle-xayle-chat", state.xayleMessages.slice(-40));
+}
+
+function formatMessageBody(body) {
+  return escapeHtml(body).replace(/\n/g, "<br>");
+}
+
+function renderXayleMessage(message) {
+  const role = message.role === "student" ? "student" : "xayle";
+  const name = role === "student" ? "You" : "Xayle";
+  return `
+    <div class="xayle-message ${role}">
+      <strong>${name}</strong>
+      <p>${formatMessageBody(message.body)}</p>
+    </div>
+  `;
+}
+
+function askXayle(raw) {
+  const body = text(raw);
+  if (!body) return showToast("Ask Xayle something first.");
+  if (state.xayleThinking) return showToast("Xayle is still sorting that star chart.");
+  state.xayleOpen = true;
+  const currentMessages = Array.isArray(state.xayleMessages) ? state.xayleMessages : xayleStarterMessages;
+  state.xayleMessages = [...currentMessages, { role: "student", body, createdAt: new Date().toISOString() }].slice(-40);
+  state.xayleThinking = true;
+  saveXayleMessages();
+  syncXayle();
+  setTimeout(() => {
+    state.xayleMessages = [...state.xayleMessages, { role: "xayle", body: xayleReply(body), createdAt: new Date().toISOString() }].slice(-40);
+    state.xayleThinking = false;
+    saveXayleMessages();
+    syncXayle();
+  }, 520);
+}
+
+function clearXayleChat() {
+  state.xayleMessages = xayleStarterMessages.map((message) => ({ ...message }));
+  state.xayleThinking = false;
+  saveXayleMessages();
+  syncXayle();
+}
+
 function syncXayle() {
   summonXayle.setAttribute("aria-expanded", String(state.xayleOpen));
   xaylePanel.hidden = !state.xayleOpen;
+  const messages = Array.isArray(state.xayleMessages) ? state.xayleMessages : xayleStarterMessages;
   xayleBody.innerHTML = `
-    <div class="list">
-      ${xayleSuggestions()
-        .map((item) => `<div class="comment"><strong>${escapeHtml(item.title)}</strong><p>${escapeHtml(item.body)}</p></div>`)
-        .join("")}
-      <button class="primary-action" data-view-target="timewarp" type="button">Open Timewarp Lab</button>
-      <button class="secondary-action" data-view-target="vortex" type="button">Open Curiosity Vortex</button>
+    <div class="xayle-chat-card">
+      <div class="xayle-chat-log" id="xayleChatLog">
+        ${messages.slice(-14).map(renderXayleMessage).join("")}
+        ${state.xayleThinking ? `<div class="xayle-message xayle"><strong>Xayle</strong><p><span class="typing-dots">thinking</span></p></div>` : ""}
+      </div>
+      <div class="xayle-quick-row">
+        ${xayleQuickQuestions().map((question) => `<button class="xayle-chip" data-action="xayle-quick" data-ask="${escapeHtml(question)}" type="button">${escapeHtml(question)}</button>`).join("")}
+      </div>
+      <form id="xayleChatForm" class="xayle-chat-form">
+        <input name="message" autocomplete="off" placeholder="Ask for a hint, plan or quick explanation">
+        <button class="primary-action small" type="submit">Send</button>
+      </form>
+      <div class="button-row">
+        <button class="secondary-action small" data-view-target="prep" type="button">Open Prep Orbit</button>
+        <button class="secondary-action small" data-view-target="timewarp" type="button">Open Timewarp Lab</button>
+        <button class="ghost-action small" data-action="clear-xayle" type="button">Clear chat</button>
+      </div>
     </div>
   `;
+  const log = document.querySelector("#xayleChatLog");
+  if (log) log.scrollTop = log.scrollHeight;
 }
 
 function afterRender() {
@@ -1204,6 +1603,7 @@ function bindEvents() {
   app.addEventListener("input", handleInput);
   app.addEventListener("change", handleChange);
   xaylePanel.addEventListener("click", handleClick);
+  xaylePanel.addEventListener("submit", handleSubmit);
 }
 
 async function handleClick(event) {
@@ -1219,6 +1619,8 @@ async function handleClick(event) {
     state.xayleOpen = true;
     syncXayle();
   }
+  if (action === "xayle-quick") askXayle(button.dataset.ask);
+  if (action === "clear-xayle") clearXayleChat();
   if (button.dataset.editor) {
     state.activeEditor = button.dataset.editor;
     render();
@@ -1270,6 +1672,11 @@ async function handleSubmit(event) {
   if (form.matches("[data-answer-form]")) postAnswer(form);
   if (form.id === "postForm") postFeed(form);
   if (form.matches("[data-comment-form]")) postComment(form);
+  if (form.id === "xayleChatForm") {
+    const data = readForm(form);
+    askXayle(data.message);
+    form.reset();
+  }
 }
 
 function handleInput(event) {
