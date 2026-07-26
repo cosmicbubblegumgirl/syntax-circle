@@ -1,4 +1,4 @@
-const liveApiHost = ["syntax-circle-live-service", "quantumcupcake", ["cha", "tgp", "t"].join(""), "site"].join(".");
+const liveApiHost = ["syntax-circle-live-service", "quantumcupcake", ["chat", "gp", "t"].join(""), "site"].join(".");
 const liveApiBase = `https://${liveApiHost}`;
 const sessionKey = "syntax-circle-session";
 
@@ -59,11 +59,59 @@ const localModules = [
     category: "Career",
     description: "Turn progress into project stories and interview talking points.",
   },
+  {
+    id: "module-react",
+    title: "React Relay Station",
+    category: "Frontend",
+    description: "Build component state, props, forms, lists and tiny reusable interface pieces.",
+  },
+  {
+    id: "module-node",
+    title: "Node Kitchen",
+    category: "Backend",
+    description: "Cook up routes, request handling, validation and small Express services.",
+  },
+  {
+    id: "module-cloud",
+    title: "Cloud Native Hangar",
+    category: "Delivery",
+    description: "Practise containers, service thinking, deployment notes and cloud vocabulary.",
+  },
+  {
+    id: "module-hana",
+    title: "HANA Cloud Runway",
+    category: "SAP",
+    description: "Revise SAP HANA Cloud, migration phases, cockpit, tenants, backups and admin basics.",
+  },
+  {
+    id: "module-testing",
+    title: "Testing Telescope",
+    category: "Quality",
+    description: "Use manual checks, edge cases, browser testing and simple automation notes.",
+  },
+  {
+    id: "module-assessment",
+    title: "Assessment Arena",
+    category: "Prep",
+    description: "Warm up for Coderbyte, Codebyte and TestGorilla-style timed assessments.",
+  },
+  {
+    id: "module-business",
+    title: "Business Case Board",
+    category: "Business",
+    description: "Connect technical choices to customers, value, risks, operations and finance.",
+  },
+  {
+    id: "module-showcase",
+    title: "Showcase Launchpad",
+    category: "Portfolio",
+    description: "Shape capstone evidence into a clear project page, repo notes and demo story.",
+  },
 ];
 
-const starterPosts = [
+const pinboardPosts = [
   {
-    id: "starter-post-1",
+    id: "pinboard-post-1",
     userId: "",
     author: "Mila R.",
     track: "Frontend Foundations",
@@ -81,7 +129,7 @@ const starterPosts = [
     viewerHasAccelerated: false,
   },
   {
-    id: "starter-post-2",
+    id: "pinboard-post-2",
     userId: "",
     author: "Anele K.",
     track: "SAP Experience Lab",
@@ -97,6 +145,420 @@ const starterPosts = [
     updatedAt: "2026-07-26T09:35:00.000Z",
     accelerateCount: 9,
     viewerHasAccelerated: false,
+  },
+  {
+    id: "pinboard-post-3",
+    userId: "",
+    author: "Nadia P.",
+    track: "Node Kitchen",
+    avatar: avatarSwatches[2],
+    photo: "",
+    type: "Reflection",
+    room: "Node Kitchen",
+    tags: "node, express, routes",
+    body: "I finally understood routes after I wrote them like door labels: GET opens the display door, POST drops something at the desk, PATCH edits the note, DELETE clears the shelf.",
+    code: "app.patch('/habits/:id', (request, response) => {\n  response.json({ saved: true, id: request.params.id });\n});",
+    imageUrl: "",
+    createdAt: "2026-07-26T10:20:00.000Z",
+    updatedAt: "2026-07-26T10:20:00.000Z",
+    accelerateCount: 11,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "pinboard-post-4",
+    userId: "",
+    author: "Kea M.",
+    track: "Assessment Arena",
+    avatar: avatarSwatches[3],
+    photo: "",
+    type: "Advice",
+    room: "Assessment Arena",
+    tags: "coderbyte, prep, edge-cases",
+    body: "My assessment warm-up now has a tiny ritual: read twice, write two examples, code the plain version, then test empty values and duplicates. It feels less like panic and more like packing a neat lunchbox.",
+    code: "",
+    imageUrl: "",
+    createdAt: "2026-07-26T11:05:00.000Z",
+    updatedAt: "2026-07-26T11:05:00.000Z",
+    accelerateCount: 14,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "pinboard-post-5",
+    userId: "",
+    author: "Ruan D.",
+    track: "HANA Cloud Runway",
+    avatar: avatarSwatches[4],
+    photo: "",
+    type: "Resource",
+    room: "HANA Cloud Runway",
+    tags: "hana, migration, lb3",
+    body: "The migration phases clicked when I stopped memorising them as a list and drew them as a runway: plan, prepare, connect, check, move, validate, finalise.",
+    code: "Critical -> fix first\nError -> object will not move\nWarning -> review before launch\nInfo -> note it and continue",
+    imageUrl: "",
+    createdAt: "2026-07-26T12:30:00.000Z",
+    updatedAt: "2026-07-26T12:30:00.000Z",
+    accelerateCount: 8,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "pinboard-post-6",
+    userId: "",
+    author: "Tara S.",
+    track: "Testing Telescope",
+    avatar: avatarSwatches[0],
+    photo: "",
+    type: "Win",
+    room: "Testing Telescope",
+    tags: "testing, forms, bugs",
+    body: "I caught a form bug by pretending to be a very impatient user: spaces before names, weird casing, one-letter inputs, and pressing submit too early. Rude, but effective.",
+    code: "",
+    imageUrl: "",
+    createdAt: "2026-07-26T13:10:00.000Z",
+    updatedAt: "2026-07-26T13:10:00.000Z",
+    accelerateCount: 7,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "pinboard-post-7",
+    userId: "",
+    author: "Imani L.",
+    track: "Portfolio Pantry",
+    avatar: avatarSwatches[1],
+    photo: "",
+    type: "Progress",
+    room: "Showcase Launchpad",
+    tags: "portfolio, proof, github",
+    body: "Portfolio sentence I am keeping: I built a study tracker that turns vague progress into saved modules, questions, reflections and timetable evidence.",
+    code: "",
+    imageUrl: "",
+    createdAt: "2026-07-26T14:25:00.000Z",
+    updatedAt: "2026-07-26T14:25:00.000Z",
+    accelerateCount: 12,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "pinboard-post-8",
+    userId: "",
+    author: "Josh N.",
+    track: "Cloud Native Hangar",
+    avatar: avatarSwatches[2],
+    photo: "",
+    type: "Challenge",
+    room: "Cloud Native Hangar",
+    tags: "docker, cloud, notes",
+    body: "Containers sounded mystical until I wrote the smallest explanation: package the app with what it needs, run it predictably, then stop blaming the laptop weather.",
+    code: "",
+    imageUrl: "",
+    createdAt: "2026-07-26T15:15:00.000Z",
+    updatedAt: "2026-07-26T15:15:00.000Z",
+    accelerateCount: 5,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "pinboard-post-9",
+    userId: "",
+    author: "Lethu B.",
+    track: "Business Case Board",
+    avatar: avatarSwatches[3],
+    photo: "",
+    type: "Experience",
+    room: "Business Case Board",
+    tags: "business, value, sap",
+    body: "Today I paired a feature with a business reason. Not just 'we need a dashboard' but 'support needs faster exception spotting before customers start knocking'.",
+    code: "",
+    imageUrl: "",
+    createdAt: "2026-07-26T16:40:00.000Z",
+    updatedAt: "2026-07-26T16:40:00.000Z",
+    accelerateCount: 10,
+    viewerHasAccelerated: false,
+  },
+];
+
+const pinboardComments = [
+  {
+    id: "pinboard-comment-1",
+    targetType: "post",
+    targetId: "pinboard-post-3",
+    userId: "",
+    author: "Mila R.",
+    avatar: avatarSwatches[0],
+    message: "The door-label route explanation is going straight into my notes.",
+    createdAt: "2026-07-26T10:42:00.000Z",
+  },
+  {
+    id: "pinboard-comment-2",
+    targetType: "post",
+    targetId: "pinboard-post-4",
+    userId: "",
+    author: "Anele K.",
+    avatar: avatarSwatches[1],
+    message: "The lunchbox line is funny, but it actually makes the process feel less scary.",
+    createdAt: "2026-07-26T11:28:00.000Z",
+  },
+  {
+    id: "pinboard-comment-3",
+    targetType: "post",
+    targetId: "pinboard-post-5",
+    userId: "",
+    author: "Tara S.",
+    avatar: avatarSwatches[0],
+    message: "Critical, Error, Warning, Info finally makes sense when written that cleanly.",
+    createdAt: "2026-07-26T12:52:00.000Z",
+  },
+];
+
+const curiosityQuestions = [
+  {
+    id: "curiosity-question-1",
+    userId: "",
+    author: "Kea M.",
+    avatar: avatarSwatches[3],
+    photo: "",
+    title: "How do I explain React state without sounding like I memorised a definition?",
+    body: "I understand that state changes the screen, but I want a human explanation for a portfolio interview.",
+    topic: "JavaScript",
+    tags: "react, state, interview",
+    urgent: false,
+    acceptedAnswerId: "curiosity-answer-1",
+    createdAt: "2026-07-26T10:00:00.000Z",
+    accelerateCount: 13,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "curiosity-question-2",
+    userId: "",
+    author: "Ruan D.",
+    avatar: avatarSwatches[4],
+    photo: "",
+    title: "What should I revise first for LB3 HANA Cloud migration?",
+    body: "The lesson has lots of terms. I need a practical order for revision before I quiz myself.",
+    topic: "SAP",
+    tags: "lb3, hana, migration",
+    urgent: true,
+    acceptedAnswerId: "",
+    createdAt: "2026-07-26T12:05:00.000Z",
+    accelerateCount: 9,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "curiosity-question-3",
+    userId: "",
+    author: "Nadia P.",
+    avatar: avatarSwatches[2],
+    photo: "",
+    title: "What edge cases do you always test in a JavaScript assessment?",
+    body: "I remember the happy path, then the hidden tests humble me. What is your checklist?",
+    topic: "JavaScript",
+    tags: "assessment, javascript, testing",
+    urgent: false,
+    acceptedAnswerId: "curiosity-answer-3",
+    createdAt: "2026-07-26T14:45:00.000Z",
+    accelerateCount: 16,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "curiosity-question-4",
+    userId: "",
+    author: "Imani L.",
+    avatar: avatarSwatches[1],
+    photo: "",
+    title: "How do you turn messy project progress into portfolio proof?",
+    body: "I have commits and screenshots, but the story still feels scattered.",
+    topic: "Career",
+    tags: "portfolio, proof, projects",
+    urgent: false,
+    acceptedAnswerId: "",
+    createdAt: "2026-07-26T16:10:00.000Z",
+    accelerateCount: 7,
+    viewerHasAccelerated: false,
+  },
+];
+
+const curiosityAnswers = [
+  {
+    id: "curiosity-answer-1",
+    questionId: "curiosity-question-1",
+    userId: "",
+    author: "Mila R.",
+    avatar: avatarSwatches[0],
+    body: "I say: state is the little memory pocket a component uses when the screen needs to remember something, like a selected tab, a typed value or whether a menu is open.",
+    createdAt: "2026-07-26T10:18:00.000Z",
+    accelerateCount: 10,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "curiosity-answer-2",
+    questionId: "curiosity-question-2",
+    userId: "",
+    author: "Anele K.",
+    avatar: avatarSwatches[1],
+    body: "I would go phases first, then severity meanings, then tools: HANA Cloud Central, Cloud Connector, compatibility check, migration user and validation.",
+    createdAt: "2026-07-26T12:22:00.000Z",
+    accelerateCount: 6,
+    viewerHasAccelerated: false,
+  },
+  {
+    id: "curiosity-answer-3",
+    questionId: "curiosity-question-3",
+    userId: "",
+    author: "Tara S.",
+    avatar: avatarSwatches[0],
+    body: "My checklist is empty input, one item, repeated values, mixed casing, spaces, unexpected order, very large numbers and a value that almost matches but not quite.",
+    createdAt: "2026-07-26T15:00:00.000Z",
+    accelerateCount: 12,
+    viewerHasAccelerated: false,
+  },
+];
+
+const curiosityComments = [
+  {
+    id: "curiosity-comment-1",
+    targetType: "answer",
+    targetId: "curiosity-answer-1",
+    userId: "",
+    author: "Kea M.",
+    avatar: avatarSwatches[3],
+    message: "Memory pocket is perfect. I can actually say that out loud.",
+    createdAt: "2026-07-26T10:29:00.000Z",
+  },
+  {
+    id: "curiosity-comment-2",
+    targetType: "answer",
+    targetId: "curiosity-answer-3",
+    userId: "",
+    author: "Nadia P.",
+    avatar: avatarSwatches[2],
+    message: "Adding 'almost matches' to my hidden-test survival list.",
+    createdAt: "2026-07-26T15:12:00.000Z",
+  },
+];
+
+const circleMembers = [
+  {
+    id: "circle-member-1",
+    name: "Mila R.",
+    handle: "mila-makes",
+    programme: "SAP Experience Accelerator",
+    track: "Frontend Foundations",
+    avatar: avatarSwatches[0],
+    photo: "",
+    bio: "Turns layout chaos into neat little systems and writes notes like future teammates are already waiting.",
+    currentFocus: "Responsive grids, accessibility checks and portfolio polish.",
+    personalGoal: "Ship a small but explainable frontend project every week.",
+    skills: "HTML, CSS, JavaScript, React",
+    progress: 68,
+    acceleratesReceived: 34,
+    posts: 6,
+    questions: 2,
+    answers: 5,
+    portfolioUrl: "https://cosmicbubblegumgirl.github.io/",
+    linkedinUrl: "",
+    githubUrl: "https://github.com/cosmicbubblegumgirl",
+  },
+  {
+    id: "circle-member-2",
+    name: "Anele K.",
+    handle: "anele-orbits",
+    programme: "SAP Experience Accelerator",
+    track: "SAP Experience Lab",
+    avatar: avatarSwatches[1],
+    photo: "",
+    bio: "Likes drawing SAP processes before translating them into cleaner digital notes.",
+    currentFocus: "Customer discovery, SAP terminology and solution design evidence.",
+    personalGoal: "Build a study bank that makes SAP terms feel less foggy.",
+    skills: "SAP basics, process maps, documentation",
+    progress: 61,
+    acceleratesReceived: 29,
+    posts: 5,
+    questions: 4,
+    answers: 3,
+    portfolioUrl: "",
+    linkedinUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: "circle-member-3",
+    name: "Nadia P.",
+    handle: "node-nadia",
+    programme: "SAP Experience Accelerator",
+    track: "Node Kitchen",
+    avatar: avatarSwatches[2],
+    photo: "",
+    bio: "Backend learner with a habit of naming routes like tiny service counters.",
+    currentFocus: "Express routes, validation and MongoDB notes.",
+    personalGoal: "Explain every endpoint in plain English before writing code.",
+    skills: "Node.js, Express, APIs, MongoDB",
+    progress: 54,
+    acceleratesReceived: 22,
+    posts: 4,
+    questions: 3,
+    answers: 4,
+    portfolioUrl: "",
+    linkedinUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: "circle-member-4",
+    name: "Ruan D.",
+    handle: "hana-ruan",
+    programme: "SAP Experience Accelerator",
+    track: "HANA Cloud Runway",
+    avatar: avatarSwatches[4],
+    photo: "",
+    bio: "Turns intimidating admin terms into diagrams, checklists and calm revision paths.",
+    currentFocus: "HANA Cloud migration, severity meanings and cockpit basics.",
+    personalGoal: "Make an LB3 revision wall that survives pressure.",
+    skills: "SAP HANA Cloud, migration notes, admin basics",
+    progress: 47,
+    acceleratesReceived: 18,
+    posts: 3,
+    questions: 5,
+    answers: 2,
+    portfolioUrl: "",
+    linkedinUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: "circle-member-5",
+    name: "Imani L.",
+    handle: "proof-pocket",
+    programme: "SAP Experience Accelerator",
+    track: "Portfolio Pantry",
+    avatar: avatarSwatches[1],
+    photo: "",
+    bio: "Collects screenshots, commits and reflections before the learning story goes blurry.",
+    currentFocus: "Capstone storytelling and project evidence.",
+    personalGoal: "Turn messy progress into a portfolio page that feels honest.",
+    skills: "Portfolio writing, GitHub, project notes",
+    progress: 72,
+    acceleratesReceived: 41,
+    posts: 7,
+    questions: 2,
+    answers: 6,
+    portfolioUrl: "https://cosmicbubblegumgirl.github.io/",
+    linkedinUrl: "",
+    githubUrl: "",
+  },
+  {
+    id: "circle-member-6",
+    name: "Tara S.",
+    handle: "test-tara",
+    programme: "SAP Experience Accelerator",
+    track: "Testing Telescope",
+    avatar: avatarSwatches[0],
+    photo: "",
+    bio: "Friendly form-breaker, edge-case collector and bug-note enthusiast.",
+    currentFocus: "Manual testing rituals, Selenium basics and assessment prep.",
+    personalGoal: "Make a reusable hidden-test checklist for every small project.",
+    skills: "Testing, JavaScript, forms, Selenium",
+    progress: 58,
+    acceleratesReceived: 25,
+    posts: 5,
+    questions: 3,
+    answers: 5,
+    portfolioUrl: "",
+    linkedinUrl: "",
+    githubUrl: "",
   },
 ];
 
@@ -143,10 +605,10 @@ const xayleLines = [
   "Portfolio evidence is just a learning receipt with a little polish.",
 ];
 
-const xayleStarterMessages = [
+const xayleWelcomeMessages = [
   {
     role: "xayle",
-    body: "I am Xayle. Ask me for a hint, a study plan, a question starter, a debugging path, or help with Developer Track LB2 and LB3. I will keep it useful and a little cosmic.",
+    body: "Xayle here. Ask for a hint, a study plan, a question spark, a debugging path, or help with Developer Track LB2 and LB3. I will keep it useful and a little cosmic.",
     createdAt: "start",
   },
 ];
@@ -306,6 +768,165 @@ const xayleKnowledge = [
   },
 ];
 
+const focusModes = {
+  sprint: { label: "Sprint", minutes: 25 },
+  review: { label: "Review", minutes: 15 },
+  reset: { label: "Reset", minutes: 5 },
+};
+
+const timeThemeNames = [
+  "Moonlit Mint",
+  "Orbit Peach",
+  "Nebula Slate",
+  "Solar Cocoa",
+  "Circuit Meadow",
+  "Pixel Lagoon",
+  "Comet Coral",
+  "Hana Halo",
+  "Rocket Sage",
+  "Terminal Bloom",
+  "Chrome Clover",
+  "Astro Apricot",
+  "Syntax Tide",
+  "Binary Sunset",
+  "Cloud Fern",
+  "Velvet Console",
+  "Copper Comet",
+  "Study Aurora",
+  "Prism Pond",
+  "Lunar Lemon",
+  "Data Dahlia",
+  "Debug Denim",
+  "Spark Orchard",
+  "Midnight Mango",
+  "Nova Notebook",
+  "Queue Quartz",
+  "Module Moss",
+  "Signal Sorbet",
+  "Orbit Olive",
+  "Patchwork Pearl",
+  "Cosmic Cyan",
+  "Horizon Honey",
+  "Pixel Petal",
+  "Stack Sprout",
+  "Mercury Melon",
+  "Velvet Volt",
+  "Lagoon Latte",
+  "Sprint Sky",
+  "Retro Radial",
+  "Quantum Guava",
+  "Bento Beam",
+  "Terra Terminal",
+  "Glitch Garden",
+  "Hush Hologram",
+  "Lesson Lychee",
+  "Cascade Clay",
+  "Orbit Ink",
+  "Mango Matrix",
+  "Mint Meteor",
+  "Saturn Silk",
+  "Focus Flame",
+  "Snippet Sage",
+  "Breeze Byte",
+  "Workshop Wave",
+  "Dream Debug",
+  "Story Shell",
+  "Cobalt Cookie",
+  "Garden Graph",
+  "Radar Rose",
+  "Classroom Comet",
+  "Meeting Mint",
+  "Anchor Amber",
+  "Bubbled Blueprint",
+  "Tangerine Terminal",
+  "Cloudy Cosmos",
+  "Notebook Noir",
+  "Proof Peach",
+  "Orbit Orchid",
+  "Saffron Signal",
+  "Lime Launch",
+  "Module Mirage",
+  "Galaxy Grove",
+  "Copper Cloud",
+  "Sprinkle Stack",
+  "Velocity Vine",
+  "Velcro Violet",
+  "Hana Honeycomb",
+  "Retro Rocket",
+  "Focus Fizz",
+  "Afterglow Api",
+];
+
+const timeThemePalette = [
+  ["#31d8b1", "#2d93ff", "#fff8e5", "#0d1514"],
+  ["#ff765f", "#f4bd4f", "#fff4ea", "#27120d"],
+  ["#6255f6", "#31d8b1", "#f3f0ff", "#111024"],
+  ["#101917", "#f4bd4f", "#fff8df", "#19130a"],
+  ["#087e6b", "#ff765f", "#effbf4", "#0d1f1a"],
+  ["#2d93ff", "#31d8b1", "#eef8ff", "#0b1930"],
+  ["#ff765f", "#6255f6", "#fff0ec", "#241018"],
+  ["#31d8b1", "#f4bd4f", "#effff8", "#08201a"],
+];
+
+const timeThemes = timeThemeNames.map((name, index) => {
+  const colors = timeThemePalette[index % timeThemePalette.length];
+  return {
+    id: `time-style-${String(index + 1).padStart(2, "0")}`,
+    name,
+    accent: colors[0],
+    glow: colors[1],
+    paper: colors[2],
+    ink: colors[3],
+    pattern: ["rings", "grid", "rays", "sprinkles", "diagonal"][index % 5],
+  };
+});
+
+const stickerPalette = [
+  "spark",
+  "bolt",
+  "planet",
+  "rocket",
+  "gem",
+  "cupcake",
+  "check",
+  "bug",
+  "book",
+  "code",
+  "coffee",
+  "star",
+  "leaf",
+  "cloud",
+  "pin",
+  "timer",
+  "meet",
+  "class",
+  "hana",
+  "proof",
+];
+
+const stickerLabels = {
+  spark: "Spark",
+  bolt: "Bolt",
+  planet: "Planet",
+  rocket: "Rocket",
+  gem: "Gem",
+  cupcake: "Cupcake",
+  check: "Check",
+  bug: "Bug",
+  book: "Book",
+  code: "Code",
+  coffee: "Coffee",
+  star: "Star",
+  leaf: "Leaf",
+  cloud: "Cloud",
+  pin: "Pin",
+  timer: "Timer",
+  meet: "Meet",
+  class: "Class",
+  hana: "HANA",
+  proof: "Proof",
+};
+
 const state = {
   view: "home",
   authMode: "login",
@@ -316,12 +937,12 @@ const state = {
   progress: [],
   sessions: [],
   scheduleDraft: [],
-  posts: starterPosts,
-  postComments: [],
-  questions: [],
-  answers: [],
-  questionComments: [],
-  members: [],
+  posts: pinboardPosts,
+  postComments: pinboardComments,
+  questions: curiosityQuestions,
+  answers: curiosityAnswers,
+  questionComments: curiosityComments,
+  members: circleMembers,
   snippet: readLocal("syntax-circle-snippet", pocketSnippet),
   activeEditor: "html",
   filters: {
@@ -337,10 +958,22 @@ const state = {
   },
   pendingPhoto: "",
   pendingPostImage: "",
+  focus: readLocal("syntax-circle-focus-dock", { mode: "sprint", remaining: 25 * 60, completed: 0 }),
+  timeCustom: readLocal("syntax-circle-time-custom", {
+    selectedTheme: "time-style-01",
+    selectedStickers: ["spark", "code"],
+    sessionExtras: {},
+    reminders: { enabled: false, leadMinutes: 10, notified: {} },
+  }),
+  xayleAttachment: null,
   xayleOpen: false,
   xayleThinking: false,
-  xayleMessages: readLocal("syntax-circle-xayle-chat", xayleStarterMessages),
+  xayleMessages: readLocal("syntax-circle-xayle-chat", xayleWelcomeMessages),
 };
+
+let focusTimerId = null;
+let reminderTimerId = null;
+let focusAudio = null;
 
 const app = document.querySelector("#app");
 const toast = document.querySelector("#toast");
@@ -582,7 +1215,7 @@ function renderLanding() {
     </section>
 
     <section class="three-grid">
-      ${starterPosts
+      ${pinboardPosts
         .map(
           (post) => `
         <article class="post-card">
@@ -677,6 +1310,16 @@ function renderDashboard() {
       <article class="metric-card"><span class="muted">Circle members</span><strong>${state.members.length}</strong><span class="muted">Learners in this orbit.</span></article>
     </section>
 
+    <section class="two-grid">
+      ${renderFocusDock()}
+      ${renderBreathingCloud()}
+    </section>
+
+    <section class="two-grid">
+      ${renderQuestBoard()}
+      ${renderPortfolioBeacon()}
+    </section>
+
     <section class="split-grid">
       <article class="tool-card">
         <p class="eyebrow">Orbit Sandbox</p>
@@ -691,6 +1334,132 @@ function renderDashboard() {
           .join("")}</div>
       </article>
     </section>
+  `;
+}
+
+function renderFocusDock() {
+  const config = focusConfig();
+  const total = config.minutes * 60;
+  const progress = Math.round(((total - Math.max(0, state.focus.remaining)) / total) * 100);
+  const linkedSession = state.sessions.find((session) => session.id === state.focus.sessionId);
+  const focusSkin = timeTheme(state.focus.skin || state.timeCustom.selectedTheme || "time-style-01");
+  return `
+    <article class="tool-card focus-dock ${state.focus.running ? "running" : ""}" style="${themeVars(focusSkin)}">
+      <div>
+        <p class="eyebrow">Focus Dock</p>
+        <h2>One orbit. One task. No wandering tabs.</h2>
+      </div>
+      <div class="focus-body">
+        <div class="focus-ring" style="--focus-progress:${progress}%">
+          <strong data-focus-time>${focusTimeLabel(state.focus.remaining)}</strong>
+          <span>${escapeHtml(config.label)}</span>
+        </div>
+        <div class="list">
+          <div class="focus-mode-row">
+            ${Object.entries(focusModes)
+              .map(
+                ([mode, item]) =>
+                  `<button class="xayle-chip ${state.focus.mode === mode ? "active" : ""}" data-action="focus-mode" data-mode="${mode}" type="button">${escapeHtml(item.label)} ${item.minutes}m</button>`,
+              )
+              .join("")}
+          </div>
+          <label>Sync with timetable
+            <select data-focus-setting="sessionId">
+              <option value="">Free focus orbit</option>
+              ${state.sessions
+                .filter((session) => !session.completed)
+                .map((session) => `<option value="${session.id}" ${state.focus.sessionId === session.id ? "selected" : ""}>${escapeHtml(session.title)} - ${formatPlainDate(session.sessionDate)}</option>`)
+                .join("")}
+            </select>
+          </label>
+          ${linkedSession ? `<p class="focus-link-note">Linked to ${escapeHtml(linkedSession.title)} on ${formatPlainDate(linkedSession.sessionDate)}.</p>` : ""}
+          <div class="button-row">
+            <button class="primary-action" data-action="toggle-focus" type="button">${state.focus.running ? "Pause orbit" : "Start orbit"}</button>
+            <button class="secondary-action" data-action="reset-focus" type="button">Reset</button>
+            ${linkedSession ? `<button class="secondary-action" data-action="complete-focus-session" type="button">Mark linked session done</button>` : ""}
+            <button class="secondary-action" data-action="toggle-focus-audio" type="button">${state.focus.audio ? "Focus waves on" : "Focus waves off"}</button>
+          </div>
+          <p class="muted"><strong data-focus-count>${Number(state.focus.completed || 0)}</strong> completed focus orbit${Number(state.focus.completed || 0) === 1 ? "" : "s"} saved on this device.</p>
+          <div>
+            <p class="eyebrow">40 skins and vibes</p>
+            <div class="focus-skin-rack">
+              ${timeThemes.slice(0, 40).map((theme) => `<button class="focus-skin ${state.focus.skin === theme.id ? "active" : ""}" data-action="focus-skin" data-theme="${theme.id}" style="${themeVars(theme)}" type="button" title="${escapeHtml(theme.name)}"><span></span></button>`).join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderBreathingCloud() {
+  const mode = state.focus.breathing || "box";
+  const labels = {
+    box: "Box breath: inhale 4, hold 4, exhale 4, hold 4.",
+    calm: "Calm wave: inhale 5, exhale 5, keep the shoulders soft.",
+    reset: "Reset breath: inhale 4, hold 7, exhale 8.",
+  };
+  return `
+    <article class="tool-card breathing-cloud ${mode}">
+      <div>
+        <p class="eyebrow">Breathing Cloud</p>
+        <h2>A quiet reset for anxious study moments.</h2>
+      </div>
+      <div class="cloud-orb" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p>${escapeHtml(labels[mode])}</p>
+      <div class="button-row">
+        <button class="secondary-action small ${mode === "box" ? "active" : ""}" data-action="breath-mode" data-mode="box" type="button">Box</button>
+        <button class="secondary-action small ${mode === "calm" ? "active" : ""}" data-action="breath-mode" data-mode="calm" type="button">Calm wave</button>
+        <button class="secondary-action small ${mode === "reset" ? "active" : ""}" data-action="breath-mode" data-mode="reset" type="button">4-7-8</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderPortfolioBeacon() {
+  return `
+    <article class="tool-card portfolio-beacon">
+      <p class="eyebrow">Quantum Cupcake Creations</p>
+      <h2>Keep the proof trail connected.</h2>
+      <p>Syntax Circle links back to the main creative portfolio so learner work, projects and experiments stay in one constellation.</p>
+      <a class="primary-action" href="https://www.quantumcupcakecreations.com" target="_blank" rel="noreferrer">Open portfolio</a>
+    </article>
+  `;
+}
+
+function renderQuestBoard() {
+  const hasSession = state.sessions.some((session) => !session.completed);
+  const hasPost = state.posts.some((post) => owner(post.userId));
+  const hasQuestion = state.questions.some((question) => owner(question.userId));
+  const hasProgress = currentProgress() > 0;
+  const quests = [
+    { title: "Plan the next study block", done: hasSession, action: "timewarp", body: "Give future-you a date, time and module." },
+    { title: "Save one proof note", done: hasProgress, action: "progress", body: "Update any module with a tiny piece of evidence." },
+    { title: "Ask or answer one question", done: hasQuestion, action: "vortex", body: "Drop a blocker or help another learner out." },
+    { title: "Post one honest reflection", done: hasPost, action: "feed", body: "Share a win, wobble, snippet or useful resource." },
+  ];
+  return `
+    <article class="tool-card quest-board">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">Quest Board</p>
+          <h2>Small wins that move the week.</h2>
+        </div>
+        <span class="chip gold">${quests.filter((quest) => quest.done).length}/${quests.length}</span>
+      </div>
+      <div class="list">
+        ${quests
+          .map(
+            (quest) => `
+          <button class="quest-row ${quest.done ? "done" : ""}" data-view-target="${quest.action}" type="button">
+            <span>${quest.done ? "Done" : "Next"}</span>
+            <strong>${escapeHtml(quest.title)}</strong>
+            <small>${escapeHtml(quest.body)}</small>
+          </button>`,
+          )
+          .join("")}
+      </div>
+    </article>
   `;
 }
 
@@ -917,6 +1686,7 @@ function renderTimewarp() {
       <section class="time-layout">
         <div class="list">
           ${renderSessionForm()}
+          ${renderTimeStudio()}
           ${renderPlanBuilder()}
         </div>
         <div class="list">
@@ -930,6 +1700,7 @@ function renderTimewarp() {
 }
 
 function renderSessionForm(session = {}) {
+  const extra = sessionExtra(session);
   return `
     <article class="tool-card">
       <p class="eyebrow">${session.id ? "Edit session" : "Add study session"}</p>
@@ -951,11 +1722,69 @@ function renderSessionForm(session = {}) {
           <option value="" ${session.recurrenceRule ? "" : "selected"}>No repeat</option>
           <option value="weekly-4" ${session.recurrenceRule === "weekly-4" ? "selected" : ""}>Weekly for 4 weeks</option>
         </select></label>
+        <label>Card design<select name="themeId">${timeThemes.map((theme) => `<option value="${theme.id}" ${extra.themeId === theme.id ? "selected" : ""}>${escapeHtml(theme.name)}</option>`).join("")}</select></label>
+        <label>Stickers<input name="stickers" value="${escapeHtml(extra.stickers.join(", "))}" placeholder="spark, code, proof"></label>
+        <label>Google Meet link<input name="meetUrl" type="url" value="${escapeHtml(extra.meetUrl || "")}" placeholder="https://meet.google.com/..."></label>
+        <label>Google Classroom link<input name="classroomUrl" type="url" value="${escapeHtml(extra.classroomUrl || "")}" placeholder="https://classroom.google.com/..."></label>
         <label style="grid-column:1 / -1">Notes<textarea name="notes" placeholder="What should future-you remember?">${escapeHtml(session.notes || "")}</textarea></label>
         <button class="primary-action" type="submit">${session.id ? "Save session" : "Add session"}</button>
       </form>
     </article>
   `;
+}
+
+function renderTimeStudio() {
+  const currentTheme = timeTheme(state.timeCustom.selectedTheme);
+  return `
+    <article class="tool-card time-studio" style="${themeVars(currentTheme)}">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">Timewarp Studio</p>
+          <h2>Design the week like it belongs to you.</h2>
+        </div>
+        <span class="chip">${timeThemes.length} looks</span>
+      </div>
+      <p class="muted">Pick a card design, add stickers, and use those choices for the next sessions you save.</p>
+      <div class="theme-rack" aria-label="Timewarp custom designs">
+        ${timeThemes.map(renderThemeButton).join("")}
+      </div>
+      <div>
+        <p class="eyebrow">Sticker tray</p>
+        <div class="sticker-tray">
+          ${stickerPalette.map(renderStickerButton).join("")}
+        </div>
+      </div>
+      <div class="notification-card">
+        <div>
+          <strong>Study nudges</strong>
+          <p class="muted">Browser reminders work while the app is open. They are saved on this device.</p>
+        </div>
+        <label>Lead time
+          <select data-time-setting="leadMinutes">
+            ${[5, 10, 15, 30, 60].map((minutes) => `<option value="${minutes}" ${Number(state.timeCustom.reminders.leadMinutes) === minutes ? "selected" : ""}>${minutes} minutes</option>`).join("")}
+          </select>
+        </label>
+        <div class="button-row">
+          <button class="secondary-action small" data-action="toggle-reminders" type="button">${state.timeCustom.reminders.enabled ? "Turn reminders off" : "Turn reminders on"}</button>
+          <button class="secondary-action small" data-action="notify-permission" type="button">Allow notifications</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderThemeButton(theme) {
+  return `
+    <button class="theme-swatch ${state.timeCustom.selectedTheme === theme.id ? "active" : ""}" data-action="time-theme" data-theme="${theme.id}" style="${themeVars(theme)}" type="button" title="${escapeHtml(theme.name)}">
+      <span></span>
+      <strong>${escapeHtml(theme.name)}</strong>
+    </button>
+  `;
+}
+
+function renderStickerButton(sticker) {
+  const active = state.timeCustom.selectedStickers.includes(sticker);
+  return `<button class="sticker-button ${active ? "active" : ""}" data-action="time-sticker" data-sticker="${escapeHtml(sticker)}" type="button">${stickerSymbol(sticker)} <span>${escapeHtml(stickerLabels[sticker] || sticker)}</span></button>`;
 }
 
 function renderPlanBuilder() {
@@ -1003,7 +1832,7 @@ function renderWeekView(sessions) {
         ${Object.entries(byDay).length ? Object.entries(byDay).map(([date, items]) => `
           <div class="week-day">
             <strong>${formatPlainDate(date)}</strong>
-            ${items.map((session) => `<div class="session-pill ${escapeHtml(session.priority)}"><span>${escapeHtml(session.startTime)}</span><p>${escapeHtml(session.title)}</p></div>`).join("")}
+            ${items.map(renderSessionPill).join("")}
           </div>`).join("") : `<p class="muted">Your week map is waiting for its first orbit.</p>`}
       </div>
     </article>
@@ -1011,8 +1840,11 @@ function renderWeekView(sessions) {
 }
 
 function renderSessionCard(session) {
+  const extra = sessionExtra(session);
+  const theme = timeTheme(extra.themeId);
   return `
-    <article class="session-card ${escapeHtml(session.priority)}">
+    <article class="session-card time-designed ${escapeHtml(session.priority)} ${escapeHtml(theme.pattern)}" style="${themeVars(theme)}">
+      <div class="session-stickers">${extra.stickers.map((sticker) => `<span title="${escapeHtml(stickerLabels[sticker] || sticker)}">${stickerSymbol(sticker)}</span>`).join("")}</div>
       <div class="card-head">
         <div>
           <p class="eyebrow">${escapeHtml(moduleTitle(session.moduleId))}</p>
@@ -1025,9 +1857,27 @@ function renderSessionCard(session) {
       <div class="session-actions">
         <button class="secondary-action small" data-action="toggle-session" data-id="${escapeHtml(session.id)}" type="button">${session.completed ? "Reopen" : "Complete"}</button>
         <button class="secondary-action small" data-action="catch-up" data-id="${escapeHtml(session.id)}" type="button">Catch-up copy</button>
+        <button class="secondary-action small" data-action="focus-session" data-id="${escapeHtml(session.id)}" type="button">Focus this</button>
+        <button class="secondary-action small" data-action="style-session" data-id="${escapeHtml(session.id)}" type="button">Use studio look</button>
+        <button class="secondary-action small" data-action="open-calendar" data-id="${escapeHtml(session.id)}" type="button">Calendar invite</button>
+        <button class="secondary-action small" data-action="copy-meet" data-id="${escapeHtml(session.id)}" type="button">Copy Meet invite</button>
+        <button class="secondary-action small" data-action="copy-classroom" data-id="${escapeHtml(session.id)}" type="button">Classroom brief</button>
+        <button class="secondary-action small" data-action="download-ics" data-id="${escapeHtml(session.id)}" type="button">Download .ics</button>
         <button class="danger-action small" data-action="delete-session" data-id="${escapeHtml(session.id)}" type="button">Delete</button>
       </div>
     </article>
+  `;
+}
+
+function renderSessionPill(session) {
+  const extra = sessionExtra(session);
+  const theme = timeTheme(extra.themeId);
+  return `
+    <div class="session-pill ${escapeHtml(session.priority)} designed-pill" style="${themeVars(theme)}">
+      <span>${escapeHtml(session.startTime)}</span>
+      <p>${escapeHtml(session.title)}</p>
+      <small>${extra.stickers.slice(0, 3).map(stickerSymbol).join(" ")}</small>
+    </div>
   `;
 }
 
@@ -1040,7 +1890,7 @@ function renderVortex() {
           <p class="eyebrow">THE CURIOSITY VORTEX</p>
           <h1>Drop a question into the vortex. Someone in the circle may have the missing piece.</h1>
         </div>
-        <button class="primary-action" data-action="summon-xayle" type="button">Ask Xayle for a question starter</button>
+        <button class="primary-action" data-action="summon-xayle" type="button">Ask Xayle for a question spark</button>
       </div>
       <section class="split-grid">
         <article class="composer-card">
@@ -1387,8 +2237,401 @@ function groupBy(items, getKey) {
   }, {});
 }
 
+function saveTimeCustom() {
+  writeLocal("syntax-circle-time-custom", state.timeCustom);
+}
+
+function timeTheme(id) {
+  return timeThemes.find((theme) => theme.id === id) || timeThemes[0];
+}
+
+function themeVars(theme) {
+  return `--theme-accent:${theme.accent};--theme-glow:${theme.glow};--theme-paper:${theme.paper};--theme-ink:${theme.ink};`;
+}
+
+function parseStickers(value) {
+  const allowed = new Set(stickerPalette);
+  return text(value)
+    .split(",")
+    .map((item) => cleanHandle(item))
+    .filter((item) => allowed.has(item))
+    .slice(0, 6);
+}
+
+function stickerSymbol(sticker) {
+  const symbols = {
+    spark: "*",
+    bolt: "!",
+    planet: "O",
+    rocket: "^",
+    gem: "<>",
+    cupcake: "Q",
+    check: "+",
+    bug: "#",
+    book: "B",
+    code: "</>",
+    coffee: "~",
+    star: "x",
+    leaf: "/",
+    cloud: "C",
+    pin: "P",
+    timer: "T",
+    meet: "M",
+    class: "CL",
+    hana: "H",
+    proof: "OK",
+  };
+  return symbols[sticker] || "*";
+}
+
+function sessionExtra(session = {}) {
+  const id = session.id || "";
+  const saved = (id && state.timeCustom.sessionExtras[id]) || {};
+  return {
+    themeId: saved.themeId || state.timeCustom.selectedTheme || "time-style-01",
+    stickers: saved.stickers?.length ? saved.stickers : state.timeCustom.selectedStickers || ["spark", "code"],
+    meetUrl: saved.meetUrl || "",
+    classroomUrl: saved.classroomUrl || "",
+  };
+}
+
+function setSessionExtra(id, extra) {
+  if (!id) return;
+  state.timeCustom.sessionExtras[id] = { ...sessionExtra({ id }), ...extra };
+  saveTimeCustom();
+}
+
+function setTimeTheme(id) {
+  state.timeCustom.selectedTheme = id;
+  saveTimeCustom();
+  render();
+}
+
+function toggleTimeSticker(sticker) {
+  const current = new Set(state.timeCustom.selectedStickers || []);
+  if (current.has(sticker)) current.delete(sticker);
+  else current.add(sticker);
+  state.timeCustom.selectedStickers = [...current].slice(0, 6);
+  if (!state.timeCustom.selectedStickers.length) state.timeCustom.selectedStickers = ["spark"];
+  saveTimeCustom();
+  render();
+}
+
+function applyStudioToSession(id) {
+  setSessionExtra(id, {
+    themeId: state.timeCustom.selectedTheme,
+    stickers: state.timeCustom.selectedStickers,
+  });
+  render();
+  showToast("Studio look added to that session.");
+}
+
+function sessionById(id) {
+  return state.sessions.find((session) => session.id === id);
+}
+
+function linkFocusSession(id) {
+  const session = sessionById(id);
+  if (!session) return;
+  state.focus.sessionId = id;
+  state.focus.skin = sessionExtra(session).themeId;
+  saveFocus();
+  render();
+  showToast("Pomodoro linked to that timetable session.");
+}
+
+async function completeFocusSession() {
+  if (!state.focus.sessionId) return showToast("Choose a timetable session first.");
+  await toggleSession(state.focus.sessionId);
+}
+
+function googleDateStamp(date, time) {
+  return `${date.replaceAll("-", "")}T${time.replace(":", "")}00`;
+}
+
+function calendarUrl(session) {
+  const details = [
+    session.notes || "Study session from Syntax Circle.",
+    sessionExtra(session).meetUrl ? `Meet: ${sessionExtra(session).meetUrl}` : "",
+    sessionExtra(session).classroomUrl ? `Classroom: ${sessionExtra(session).classroomUrl}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: session.title,
+    dates: `${googleDateStamp(session.sessionDate, session.startTime)}/${googleDateStamp(session.sessionDate, session.endTime)}`,
+    details,
+    location: sessionExtra(session).meetUrl || "Study orbit",
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
+function openCalendarInvite(id) {
+  const session = sessionById(id);
+  if (!session) return;
+  window.open(calendarUrl(session), "_blank", "noopener");
+}
+
+async function copyText(value, label) {
+  try {
+    await navigator.clipboard.writeText(value);
+    showToast(`${label} copied.`);
+  } catch {
+    showToast("Copy failed. Select the text manually.");
+  }
+}
+
+function copyMeetInvite(id) {
+  const session = sessionById(id);
+  if (!session) return;
+  const extra = sessionExtra(session);
+  const invite = `${session.title}\n${formatPlainDate(session.sessionDate)} ${session.startTime}-${session.endTime}\n${extra.meetUrl || "Add your Google Meet link in the session form."}\n${session.notes || ""}`.trim();
+  copyText(invite, "Meet invite");
+}
+
+function copyClassroomBrief(id) {
+  const session = sessionById(id);
+  if (!session) return;
+  const extra = sessionExtra(session);
+  const brief = `Classroom post: ${session.title}\nWhen: ${formatPlainDate(session.sessionDate)} ${session.startTime}-${session.endTime}\nFocus: ${moduleTitle(session.moduleId)}\nInstructions: ${session.notes || "Bring notes, questions and one proof item."}\nMeet: ${extra.meetUrl || "Add Meet link"}\nClassroom: ${extra.classroomUrl || "Add Classroom link"}`;
+  copyText(brief, "Classroom brief");
+}
+
+function downloadIcs(id) {
+  const session = sessionById(id);
+  if (!session) return;
+  const extra = sessionExtra(session);
+  const body = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Syntax Circle//Timewarp//EN",
+    "BEGIN:VEVENT",
+    `UID:${session.id}@syntax-circle`,
+    `DTSTART:${googleDateStamp(session.sessionDate, session.startTime)}`,
+    `DTEND:${googleDateStamp(session.sessionDate, session.endTime)}`,
+    `SUMMARY:${session.title}`,
+    `DESCRIPTION:${(session.notes || "Study session").replace(/\n/g, "\\n")} ${extra.meetUrl || ""}`,
+    `LOCATION:${extra.meetUrl || "Study orbit"}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" }));
+  link.download = `${cleanHandle(session.title) || "study-session"}.ics`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+async function requestNotifications() {
+  if (!("Notification" in window)) return showToast("This browser does not support notifications.");
+  const result = await Notification.requestPermission();
+  showToast(result === "granted" ? "Notifications allowed." : "Notifications not enabled.");
+}
+
+function toggleReminders() {
+  state.timeCustom.reminders.enabled = !state.timeCustom.reminders.enabled;
+  saveTimeCustom();
+  scheduleReminderChecks();
+  render();
+}
+
+function scheduleReminderChecks() {
+  clearInterval(reminderTimerId);
+  reminderTimerId = null;
+  if (!state.timeCustom.reminders.enabled) return;
+  reminderTimerId = setInterval(checkSessionReminders, 30000);
+  checkSessionReminders();
+}
+
+function checkSessionReminders() {
+  if (!state.timeCustom.reminders.enabled || !("Notification" in window) || Notification.permission !== "granted") return;
+  const now = Date.now();
+  const lead = Number(state.timeCustom.reminders.leadMinutes || 10) * 60000;
+  state.sessions.forEach((session) => {
+    if (session.completed) return;
+    const start = new Date(`${session.sessionDate}T${session.startTime}:00`).getTime();
+    const key = `${session.id}-${session.sessionDate}-${session.startTime}`;
+    if (start >= now && start - now <= lead && !state.timeCustom.reminders.notified[key]) {
+      state.timeCustom.reminders.notified[key] = true;
+      saveTimeCustom();
+      new Notification("Syntax Circle study nudge", { body: `${session.title} starts at ${session.startTime}.` });
+    }
+  });
+}
+
+function normalizeLocalSettings() {
+  state.focus = {
+    mode: "sprint",
+    remaining: 25 * 60,
+    completed: 0,
+    skin: "time-style-01",
+    sessionId: "",
+    audio: false,
+    breathing: "box",
+    ...state.focus,
+  };
+  state.timeCustom = {
+    selectedTheme: "time-style-01",
+    selectedStickers: ["spark", "code"],
+    sessionExtras: {},
+    reminders: { enabled: false, leadMinutes: 10, notified: {} },
+    ...state.timeCustom,
+    reminders: {
+      enabled: false,
+      leadMinutes: 10,
+      notified: {},
+      ...(state.timeCustom?.reminders || {}),
+    },
+  };
+}
+
 function today() {
   return new Date().toISOString().slice(0, 10);
+}
+
+function focusConfig() {
+  return focusModes[state.focus.mode] || focusModes.sprint;
+}
+
+function focusTimeLabel(seconds) {
+  const safeSeconds = Math.max(0, Number(seconds || 0));
+  const minutes = Math.floor(safeSeconds / 60);
+  const remainder = safeSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+}
+
+function saveFocus() {
+  writeLocal("syntax-circle-focus-dock", state.focus);
+}
+
+function syncFocusDisplay() {
+  const config = focusConfig();
+  const total = config.minutes * 60;
+  const progress = Math.round(((total - Math.max(0, state.focus.remaining)) / total) * 100);
+  document.querySelectorAll("[data-focus-time]").forEach((item) => {
+    item.textContent = focusTimeLabel(state.focus.remaining);
+  });
+  document.querySelectorAll("[data-focus-count]").forEach((item) => {
+    item.textContent = String(Number(state.focus.completed || 0));
+  });
+  document.querySelectorAll(".focus-ring").forEach((item) => {
+    item.style.setProperty("--focus-progress", `${progress}%`);
+  });
+}
+
+function setFocusMode(mode) {
+  if (!focusModes[mode]) return;
+  stopFocusTimer(false);
+  state.focus.mode = mode;
+  state.focus.remaining = focusModes[mode].minutes * 60;
+  state.focus.running = false;
+  saveFocus();
+  render();
+}
+
+function startFocusTimer() {
+  if (focusTimerId) return;
+  state.focus.running = true;
+  saveFocus();
+  render();
+  if (state.focus.audio) startFocusWaves();
+  focusTimerId = setInterval(() => {
+    state.focus.remaining = Math.max(0, Number(state.focus.remaining || 0) - 1);
+    syncFocusDisplay();
+    if (state.focus.remaining === 0) {
+      state.focus.completed = Number(state.focus.completed || 0) + 1;
+      stopFocusTimer(false);
+      state.focus.remaining = focusConfig().minutes * 60;
+      saveFocus();
+      render();
+      showToast("Focus orbit complete. Stretch, blink, breathe.");
+    } else if (state.focus.remaining % 15 === 0) {
+      saveFocus();
+    }
+  }, 1000);
+}
+
+function stopFocusTimer(shouldRender = true) {
+  clearInterval(focusTimerId);
+  focusTimerId = null;
+  state.focus.running = false;
+  stopFocusWaves();
+  saveFocus();
+  if (shouldRender) render();
+}
+
+function toggleFocus() {
+  if (state.focus.running) stopFocusTimer();
+  else startFocusTimer();
+}
+
+function resetFocus() {
+  stopFocusTimer(false);
+  state.focus.remaining = focusConfig().minutes * 60;
+  state.focus.running = false;
+  saveFocus();
+  render();
+}
+
+function setFocusSkin(id) {
+  state.focus.skin = id;
+  saveFocus();
+  render();
+}
+
+function setBreathMode(mode) {
+  state.focus.breathing = mode;
+  saveFocus();
+  render();
+}
+
+function toggleFocusAudio() {
+  state.focus.audio = !state.focus.audio;
+  saveFocus();
+  if (state.focus.running && state.focus.audio) startFocusWaves();
+  else stopFocusWaves();
+  render();
+}
+
+function startFocusWaves() {
+  if (focusAudio) return;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return showToast("Focus waves are not supported in this browser.");
+  const context = new AudioContext();
+  const master = context.createGain();
+  master.gain.value = 0.035;
+  master.connect(context.destination);
+  const left = context.createOscillator();
+  const right = context.createOscillator();
+  const pulse = context.createOscillator();
+  const pulseGain = context.createGain();
+  left.frequency.value = 210;
+  right.frequency.value = 218;
+  pulse.frequency.value = 8;
+  pulseGain.gain.value = 0.015;
+  left.type = "sine";
+  right.type = "sine";
+  pulse.type = "sine";
+  left.connect(master);
+  right.connect(master);
+  pulse.connect(pulseGain);
+  pulseGain.connect(master);
+  [left, right, pulse].forEach((node) => node.start());
+  focusAudio = { context, nodes: [left, right, pulse] };
+}
+
+function stopFocusWaves() {
+  if (!focusAudio) return;
+  focusAudio.nodes.forEach((node) => {
+    try {
+      node.stop();
+    } catch {
+      // already stopped
+    }
+  });
+  focusAudio.context.close();
+  focusAudio = null;
 }
 
 function datePlus(days) {
@@ -1463,11 +2706,13 @@ function numberedHints(hints, limit = 4) {
     .join("\n");
 }
 
-function xayleReply(raw) {
+function xayleReply(raw, attachment = null) {
   const query = text(raw).toLowerCase();
   const pack = matchingXaylePack(raw);
   const wantsQuiz = /quiz|test me|flashcard|recall|question me/.test(query);
   const wantsPlan = /plan|schedule|prepare|prep|study|revise|warm/.test(query);
+
+  if (attachment) return reviewXayleAttachment(raw, attachment);
 
   if (pack && wantsQuiz) return xayleQuiz(pack);
   if (pack) {
@@ -1519,30 +2764,56 @@ function renderXayleMessage(message) {
     <div class="xayle-message ${role}">
       <strong>${name}</strong>
       <p>${formatMessageBody(message.body)}</p>
+      ${message.attachment ? renderXayleAttachment(message.attachment) : ""}
     </div>
   `;
 }
 
 function askXayle(raw) {
   const body = text(raw);
-  if (!body) return showToast("Ask Xayle something first.");
+  const attachment = state.xayleAttachment;
+  if (!body && !attachment) return showToast("Ask Xayle something first.");
   if (state.xayleThinking) return showToast("Xayle is still sorting that star chart.");
   state.xayleOpen = true;
-  const currentMessages = Array.isArray(state.xayleMessages) ? state.xayleMessages : xayleStarterMessages;
-  state.xayleMessages = [...currentMessages, { role: "student", body, createdAt: new Date().toISOString() }].slice(-40);
+  const currentMessages = Array.isArray(state.xayleMessages) ? state.xayleMessages : xayleWelcomeMessages;
+  state.xayleMessages = [...currentMessages, { role: "student", body: body || "Review this drop, please.", attachment, createdAt: new Date().toISOString() }].slice(-40);
+  state.xayleAttachment = null;
   state.xayleThinking = true;
   saveXayleMessages();
   syncXayle();
   setTimeout(() => {
-    state.xayleMessages = [...state.xayleMessages, { role: "xayle", body: xayleReply(body), createdAt: new Date().toISOString() }].slice(-40);
+    state.xayleMessages = [...state.xayleMessages, { role: "xayle", body: xayleReply(body, attachment), createdAt: new Date().toISOString() }].slice(-40);
     state.xayleThinking = false;
     saveXayleMessages();
     syncXayle();
   }, 520);
 }
 
+function renderXayleAttachment(attachment) {
+  const preview = attachment.kind === "image" ? `<img class="xayle-upload-preview" src="${escapeHtml(attachment.preview)}" alt="${escapeHtml(attachment.name)} preview">` : "";
+  return `<div class="xayle-attachment">${preview}<span>${escapeHtml(attachment.name)}</span><small>${escapeHtml(attachment.kind)}</small></div>`;
+}
+
+function reviewXayleAttachment(raw, attachment) {
+  const ask = text(raw).toLowerCase();
+  if (attachment.kind === "image") {
+    return `Ooh, visual drop. Xayle puts on the tiny moon goggles.\n\nReview path:\n1. Check the first thing your eye notices. Is it the thing learners need first?\n2. Check spacing around buttons, cards and headings.\n3. Check contrast: soft is lovely, unreadable is not.\n4. Check mobile: no text should sit on top of another element.\n5. Add one caption or note that explains what the image proves.\n\nIf this is a screenshot, paste the problem area in words and I will help you tighten it further.`;
+  }
+  const content = attachment.content || "";
+  if (/code|fix|correct|debug|error/.test(ask) || /\.(js|html|css|json|sql)$/i.test(attachment.name)) {
+    const issues = [];
+    if (content.includes("var ")) issues.push("Use let or const where the value has a clear scope.");
+    if (content.includes("innerHTML") && !content.includes("escape")) issues.push("Be careful with direct HTML injection when content comes from a user.");
+    if (/function\s+\w+\(\)\s*\{\s*\}/.test(content)) issues.push("Empty functions need either a purpose or removal.");
+    if (!issues.length) issues.push("I do not see an obvious syntax smell from the quick scan. Run it, then test the smallest input that could break it.");
+    return `Code review sparkle-pass:\n${numberedHints(issues, 5)}\n\nStep-by-step next move:\n1. Run the smallest version.\n2. Name the expected result.\n3. Test one normal case and one awkward case.\n4. Clean one variable name.\n5. Save the working version before changing more.`;
+  }
+  const lines = content.split(/\r?\n/).filter((line) => line.trim()).slice(0, 8);
+  return `Study-note distiller mode:\n1. Main idea: ${escapeHtml(lines[0] || "Start by naming the topic in one sentence.")}\n2. Key terms: pull out 3-5 words that repeat or feel exam-worthy.\n3. Memory hook: turn the hardest term into a tiny metaphor.\n4. Practice: write one question from the notes and answer it without looking.\n5. Proof: save a screenshot, commit, diagram or two-line reflection.\n\nXayle's tiny warning bell: do not highlight everything. If everything glows, nothing guides you.`;
+}
+
 function clearXayleChat() {
-  state.xayleMessages = xayleStarterMessages.map((message) => ({ ...message }));
+  state.xayleMessages = xayleWelcomeMessages.map((message) => ({ ...message }));
   state.xayleThinking = false;
   saveXayleMessages();
   syncXayle();
@@ -1551,7 +2822,7 @@ function clearXayleChat() {
 function syncXayle() {
   summonXayle.setAttribute("aria-expanded", String(state.xayleOpen));
   xaylePanel.hidden = !state.xayleOpen;
-  const messages = Array.isArray(state.xayleMessages) ? state.xayleMessages : xayleStarterMessages;
+  const messages = Array.isArray(state.xayleMessages) ? state.xayleMessages : xayleWelcomeMessages;
   xayleBody.innerHTML = `
     <div class="xayle-chat-card">
       <div class="xayle-chat-log" id="xayleChatLog">
@@ -1563,8 +2834,10 @@ function syncXayle() {
       </div>
       <form id="xayleChatForm" class="xayle-chat-form">
         <input name="message" autocomplete="off" placeholder="Ask for a hint, plan or quick explanation">
+        <label class="xayle-file-drop">Drop file<input name="xayleUpload" type="file" accept=".txt,.md,.js,.html,.css,.json,.sql,image/png,image/jpeg,image/webp"></label>
         <button class="primary-action small" type="submit">Send</button>
       </form>
+      ${state.xayleAttachment ? `<p class="field-help">Ready to review: ${escapeHtml(state.xayleAttachment.name)}</p>` : ""}
       <div class="button-row">
         <button class="secondary-action small" data-view-target="prep" type="button">Open Prep Orbit</button>
         <button class="secondary-action small" data-view-target="timewarp" type="button">Open Timewarp Lab</button>
@@ -1579,6 +2852,7 @@ function syncXayle() {
 function afterRender() {
   const frame = document.querySelector("#snippetFrame");
   if (frame) runSnippet(false);
+  syncFocusDisplay();
 }
 
 function readForm(form) {
@@ -1604,6 +2878,7 @@ function bindEvents() {
   app.addEventListener("change", handleChange);
   xaylePanel.addEventListener("click", handleClick);
   xaylePanel.addEventListener("submit", handleSubmit);
+  xaylePanel.addEventListener("change", handleChange);
 }
 
 async function handleClick(event) {
@@ -1621,6 +2896,23 @@ async function handleClick(event) {
   }
   if (action === "xayle-quick") askXayle(button.dataset.ask);
   if (action === "clear-xayle") clearXayleChat();
+  if (action === "focus-mode") setFocusMode(button.dataset.mode);
+  if (action === "toggle-focus") toggleFocus();
+  if (action === "reset-focus") resetFocus();
+  if (action === "toggle-focus-audio") toggleFocusAudio();
+  if (action === "focus-skin") setFocusSkin(button.dataset.theme);
+  if (action === "breath-mode") setBreathMode(button.dataset.mode);
+  if (action === "complete-focus-session") completeFocusSession();
+  if (action === "time-theme") setTimeTheme(button.dataset.theme);
+  if (action === "time-sticker") toggleTimeSticker(button.dataset.sticker);
+  if (action === "toggle-reminders") toggleReminders();
+  if (action === "notify-permission") requestNotifications();
+  if (action === "focus-session") linkFocusSession(button.dataset.id);
+  if (action === "style-session") applyStudioToSession(button.dataset.id);
+  if (action === "open-calendar") openCalendarInvite(button.dataset.id);
+  if (action === "copy-meet") copyMeetInvite(button.dataset.id);
+  if (action === "copy-classroom") copyClassroomBrief(button.dataset.id);
+  if (action === "download-ics") downloadIcs(button.dataset.id);
   if (button.dataset.editor) {
     state.activeEditor = button.dataset.editor;
     render();
@@ -1685,6 +2977,16 @@ function handleInput(event) {
     state.filters[control.dataset.filter] = control.value;
     render();
   }
+  if (control.dataset.focusSetting) {
+    state.focus[control.dataset.focusSetting] = control.value;
+    saveFocus();
+    render();
+  }
+  if (control.dataset.timeSetting) {
+    state.timeCustom.reminders[control.dataset.timeSetting] = Number(control.value);
+    saveTimeCustom();
+    scheduleReminderChecks();
+  }
   if (["htmlEditor", "cssEditor", "jsEditor"].includes(control.id)) {
     state.snippet = {
       html: document.querySelector("#htmlEditor")?.value || state.snippet.html,
@@ -1712,6 +3014,10 @@ async function handleChange(event) {
   if (control.name === "image" && control.files?.[0]) {
     state.pendingPostImage = await fileToImage(control.files[0]);
     render();
+  }
+  if (control.name === "xayleUpload" && control.files?.[0]) {
+    state.xayleAttachment = await fileToXayleAttachment(control.files[0]);
+    syncXayle();
   }
 }
 
@@ -1836,14 +3142,27 @@ async function saveProgress(form) {
 
 async function saveSession(form) {
   const data = readForm(form);
+  const extras = {
+    themeId: data.themeId || state.timeCustom.selectedTheme,
+    stickers: parseStickers(data.stickers).length ? parseStickers(data.stickers) : state.timeCustom.selectedStickers,
+    meetUrl: data.meetUrl || "",
+    classroomUrl: data.classroomUrl || "",
+  };
+  const payload = { ...data };
+  delete payload.themeId;
+  delete payload.stickers;
+  delete payload.meetUrl;
+  delete payload.classroomUrl;
   try {
     if (data.id) {
-      const result = await api("/api/timetable", { method: "PATCH", body: JSON.stringify({ ...data, completed: data.completed === "true" }) });
+      const result = await api("/api/timetable", { method: "PATCH", body: JSON.stringify({ ...payload, completed: data.completed === "true" }) });
       state.sessions = state.sessions.map((session) => (session.id === result.session.id ? result.session : session));
+      setSessionExtra(result.session.id, extras);
     } else {
-      const sessions = expandRecurring(data).map((session) => ({ ...session, completed: data.completed === "true" }));
+      const sessions = expandRecurring(payload).map((session) => ({ ...session, completed: data.completed === "true" }));
       const result = await api("/api/timetable", { method: "POST", body: JSON.stringify({ sessions }) });
       state.sessions = [...state.sessions, ...(result.sessions || [])];
+      (result.sessions || []).forEach((session) => setSessionExtra(session.id, extras));
     }
     render();
     showToast("Timewarp session saved.");
@@ -2000,7 +3319,7 @@ async function postFeed(form) {
       method: "POST",
       body: JSON.stringify({ ...data, imageUrl: state.pendingPostImage }),
     });
-    state.posts = [result.post, ...state.posts.filter((post) => !post.id.startsWith("starter-"))];
+    state.posts = [result.post, ...state.posts.filter((post) => !post.id.startsWith("pinboard-"))];
     state.pendingPostImage = "";
     form.reset();
     render();
@@ -2140,6 +3459,25 @@ async function fileToImage(file) {
   });
 }
 
+async function fileToXayleAttachment(file) {
+  if (file.size > 280000) {
+    showToast("Choose a file smaller than 280 KB for Xayle.");
+    return null;
+  }
+  if (/^image\/(png|jpe?g|webp)$/i.test(file.type)) {
+    const preview = await fileToImage(file);
+    return preview ? { name: file.name, kind: "image", preview } : null;
+  }
+  const allowed = /\.(txt|md|js|html|css|json|sql)$/i.test(file.name);
+  if (!allowed) {
+    showToast("Xayle accepts notes, code files, JSON, SQL and images.");
+    return null;
+  }
+  const content = await file.text();
+  const kind = /\.(js|html|css|json|sql)$/i.test(file.name) ? "code" : "notes";
+  return { name: file.name, kind, content: content.slice(0, 12000) };
+}
+
 function runSnippet(notify) {
   const html = document.querySelector("#htmlEditor")?.value ?? state.snippet.html;
   const css = document.querySelector("#cssEditor")?.value ?? state.snippet.css;
@@ -2197,19 +3535,25 @@ async function loadAll() {
     state.modules = progress.modules?.length ? progress.modules : localModules;
     state.progress = progress.progress || [];
     state.sessions = timetable.sessions || [];
-    state.posts = posts.posts?.length ? posts.posts : starterPosts;
-    state.postComments = posts.comments || [];
-    state.questions = questions.questions || [];
-    state.answers = questions.answers || [];
-    state.questionComments = questions.comments || [];
-    state.members = members.members || [];
+    const livePosts = posts.posts || [];
+    const liveQuestions = questions.questions || [];
+    const liveMembers = members.members || [];
+    state.posts = livePosts.length ? livePosts : pinboardPosts;
+    state.postComments = livePosts.length ? posts.comments || [] : pinboardComments;
+    state.questions = liveQuestions.length ? liveQuestions : curiosityQuestions;
+    state.answers = liveQuestions.length ? questions.answers || [] : curiosityAnswers;
+    state.questionComments = liveQuestions.length ? questions.comments || [] : curiosityComments;
+    state.members = liveMembers.length ? liveMembers : circleMembers;
   } catch (error) {
     if (state.token) showToast(error.message);
   }
 }
 
 function init() {
+  normalizeLocalSettings();
+  state.focus.running = false;
   bindEvents();
+  scheduleReminderChecks();
   if (state.token) {
     loadAll()
       .then(() => render())

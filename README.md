@@ -8,13 +8,16 @@ Syntax Circle is a playful space-tech study forum for learners moving through th
 - Learner profiles with uploaded picture previews, biography, skills, goals and links
 - Progress tracking across Experience Accelerator modules
 - The Timewarp Lab for study sessions, catch-up copies and suggested schedules
+- Timewarp Studio with 80 timetable card designs, sticker controls, browser reminders and calendar invite helpers
+- Pomodoro Focus Dock with timetable linking, 40 skins, focus-wave audio and saved focus counts
+- Breathing Cloud with calm breathing exercises for anxious study moments
 - The Curiosity Vortex for questions, answers, comments, accepted answers and reports
 - Experience Feed for posts, images, snippets, comments and member filters
 - Circle Members directory with public learner progress summaries
 - Orbit Sandbox for HTML, CSS and JavaScript experiments
 - Prep Orbit for Coderbyte, Codebyte and TestGorilla-style assessment warm-ups
 - Developer Track LB2 and LB3 revision notes inside Xayle
-- Xayle, the summonable chat guide with hints, quizzes and study plans
+- Xayle, the summonable orbit companion with hints, quizzes, file drops, code review and study plans
 - Duplicate-safe Accelerate button with a contained lightning animation
 
 ## Current Structure
