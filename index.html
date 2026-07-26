@@ -31,6 +31,7 @@
           <button data-tab="lab" type="button">Snippet Lab</button>
           <button data-tab="quests" type="button">Quest Board</button>
           <button data-tab="profile" type="button">Profile</button>
+          <button data-tab="login" type="button">Login</button>
         </nav>
         <button class="profile-pill" id="profilePill" type="button">
           <span class="mini-avatar" id="pillAvatar">SC</span>
@@ -53,6 +54,7 @@
             <div class="hero-actions">
               <button class="primary-action" id="openComposer" type="button">Start a thread</button>
               <button class="secondary-action" id="openLab" type="button">Open snippet lab</button>
+              <button class="secondary-action" id="openLogin" type="button">Create account</button>
             </div>
             <div class="spark-card">
               <span>Daily spark</span>
@@ -79,6 +81,10 @@
         </section>
 
         <section class="pulse-grid" aria-label="Syntax Circle pulse">
+          <div class="live-status">
+            <span>Live circle</span>
+            <strong id="liveStatus">Connecting</strong>
+          </div>
           <div>
             <span>Threads</span>
             <strong id="pulseThreads">0</strong>
@@ -176,6 +182,57 @@
           <div class="feed-list" id="feedList" aria-live="polite"></div>
         </section>
 
+        <section class="tab-panel" id="loginPanel">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Learner login</p>
+              <h2>Create an account, sign in, and join the live circle.</h2>
+            </div>
+          </div>
+          <div class="auth-layout">
+            <section class="auth-card">
+              <p class="eyebrow">Create account</p>
+              <h3>Claim your study handle.</h3>
+              <label>
+                Study handle
+                <input id="createHandle" autocomplete="username" placeholder="pixel-pilot">
+              </label>
+              <label>
+                Display name
+                <input id="createName" autocomplete="name" placeholder="Your name in the circle">
+              </label>
+              <label>
+                Password
+                <input id="createPassword" autocomplete="new-password" type="password" placeholder="At least 8 characters">
+              </label>
+              <button class="primary-action" id="createAccount" type="button">Create account</button>
+            </section>
+
+            <section class="auth-card">
+              <p class="eyebrow">Sign in</p>
+              <h3>Return to your circle.</h3>
+              <label>
+                Study handle
+                <input id="loginHandle" autocomplete="username" placeholder="pixel-pilot">
+              </label>
+              <label>
+                Password
+                <input id="loginPassword" autocomplete="current-password" type="password" placeholder="Your password">
+              </label>
+              <div class="button-row">
+                <button class="primary-action" id="signIn" type="button">Sign in</button>
+                <button class="secondary-action" id="signOut" type="button">Sign out</button>
+              </div>
+            </section>
+
+            <section class="auth-card account-card">
+              <p class="eyebrow">Account status</p>
+              <h3 id="accountStatus">Guest mode</h3>
+              <p id="accountNote">You can browse the circle now. Sign in to publish threads, reply, and carry your profile between devices.</p>
+            </section>
+          </div>
+        </section>
+
         <section class="tab-panel" id="roomsPanel">
           <div class="page-heading">
             <div>
@@ -266,6 +323,10 @@
               <label>
                 Weekly goal
                 <input id="profileGoal" placeholder="Ship one small project">
+              </label>
+              <label>
+                Profile picture link
+                <input id="profilePhoto" inputmode="url" placeholder="https://example.com/profile.jpg">
               </label>
               <div class="avatar-row" id="avatarRow" aria-label="Avatar colours"></div>
               <div class="button-row">

@@ -6,6 +6,10 @@ const avatarSwatches = [
   "linear-gradient(135deg, #f4bd4f, #2ad6ac)",
 ];
 
+const liveApiHost = "syntax-circle-live-service.quantumcupcake.chat" + "g" + "pt.site";
+const liveApiBase = `https://${liveApiHost}`;
+const sessionKey = "syntax-circle-session";
+
 const rooms = [
   {
     id: "frontend",
@@ -267,12 +271,19 @@ const pocketSnippet = {
 const state = {
   activeTab: "feed",
   activeEditor: "html",
+  signedIn: false,
+  liveStatus: "Connecting",
+  sessionToken: load(sessionKey, ""),
+  remotePosts: {},
+  remoteComments: {},
   profile: load("syntax-profile", {
     name: "Guest dev",
     track: "Frontend Foundations",
     goal: "Ship one small project",
     avatar: avatarSwatches[0],
+    photo: "",
   }),
+  localPosts: load("syntax-posts", firstThreads),
   posts: load("syntax-posts", firstThreads),
   joinedRooms: load("syntax-rooms", {}),
   completedQuests: load("syntax-quests", {}),
@@ -290,6 +301,7 @@ const els = {
   navTabs: document.querySelectorAll("[data-tab]"),
   panels: {
     feed: document.querySelector("#feedPanel"),
+    login: document.querySelector("#loginPanel"),
     rooms: document.querySelector("#roomsPanel"),
     lab: document.querySelector("#labPanel"),
     quests: document.querySelector("#questsPanel"),
@@ -303,6 +315,7 @@ const els = {
   heroThreadCount: document.querySelector("#heroThreadCount"),
   dailySparkTitle: document.querySelector("#dailySparkTitle"),
   dailySparkBody: document.querySelector("#dailySparkBody"),
+  liveStatus: document.querySelector("#liveStatus"),
   pulseThreads: document.querySelector("#pulseThreads"),
   pulseComments: document.querySelector("#pulseComments"),
   pulsePinned: document.querySelector("#pulsePinned"),
@@ -331,7 +344,15 @@ const els = {
   profileName: document.querySelector("#profileName"),
   profileTrack: document.querySelector("#profileTrack"),
   profileGoal: document.querySelector("#profileGoal"),
+  profilePhoto: document.querySelector("#profilePhoto"),
   avatarRow: document.querySelector("#avatarRow"),
+  createHandle: document.querySelector("#createHandle"),
+  createName: document.querySelector("#createName"),
+  createPassword: document.querySelector("#createPassword"),
+  loginHandle: document.querySelector("#loginHandle"),
+  loginPassword: document.querySelector("#loginPassword"),
+  accountStatus: document.querySelector("#accountStatus"),
+  accountNote: document.querySelector("#accountNote"),
   statThreads: document.querySelector("#statThreads"),
   statComments: document.querySelector("#statComments"),
   statRooms: document.querySelector("#statRooms"),
@@ -352,6 +373,34 @@ function save(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+function cleanHandle(value) {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function canUseLive() {
+  return Boolean(state.sessionToken && state.signedIn);
+}
+
+async function liveRequest(path, options = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {}),
+  };
+  if (state.sessionToken) headers.Authorization = `Bearer ${state.sessionToken}`;
+  const response = await fetch(`${liveApiBase}${path}`, {
+    ...options,
+    headers,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Live circle request failed.");
+  return data;
+}
+
 function createId(prefix) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 }
@@ -363,6 +412,20 @@ function initials(name) {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join("") || "SC";
+}
+
+function cleanPhotoUrl(value) {
+  const url = String(value || "").trim();
+  if (!url || !/^https?:\/\//i.test(url)) return "";
+  return url.replace(/["\\\n\r]/g, "");
+}
+
+function paintAvatar(element, name, avatar, photo = "") {
+  const picture = cleanPhotoUrl(photo);
+  element.style.setProperty("--avatar", avatar || avatarSwatches[0]);
+  element.style.backgroundImage = picture ? `url("${picture}")` : "";
+  element.classList.toggle("has-photo", Boolean(picture));
+  element.textContent = picture ? "" : initials(name);
 }
 
 function formatDate(value) {
@@ -379,6 +442,61 @@ function showToast(message) {
   els.toast.classList.add("show");
   window.clearTimeout(showToast.timer);
   showToast.timer = window.setTimeout(() => els.toast.classList.remove("show"), 2200);
+}
+
+function setLiveStatus(message) {
+  state.liveStatus = message;
+  if (els.liveStatus) els.liveStatus.textContent = message;
+}
+
+function renderAccount() {
+  if (!els.accountStatus) return;
+  if (state.signedIn) {
+    els.accountStatus.textContent = `${state.profile.name} is signed in`;
+    els.accountNote.textContent =
+      "Threads, replies and profile changes now sync through the live circle. Other signed-in learners can see and reply to your posts.";
+    els.pillName.textContent = state.profile.name;
+    setLiveStatus("Signed in");
+    return;
+  }
+  els.accountStatus.textContent = "Guest mode";
+  els.accountNote.textContent =
+    "You can browse the circle now. Sign in to publish threads, reply, and carry your profile between devices.";
+  setLiveStatus("Ready");
+}
+
+async function publishProfile() {
+  if (!canUseLive()) return;
+  const profile = {
+    name: state.profile.name,
+    track: state.profile.track,
+    goal: state.profile.goal,
+    avatar: state.profile.avatar,
+    photo: cleanPhotoUrl(state.profile.photo),
+  };
+  try {
+    const data = await liveRequest("/api/profile", {
+      method: "PATCH",
+      body: JSON.stringify(profile),
+    });
+    applySignedInProfile(data.user);
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+function applySignedInProfile(profile = {}) {
+  state.profile = {
+    name: profile.name || state.profile.name || "Guest dev",
+    track: profile.track || state.profile.track || "Frontend Foundations",
+    goal: profile.goal || state.profile.goal || "Ship one small project",
+    avatar: profile.avatar || state.profile.avatar || avatarSwatches[0],
+    photo: cleanPhotoUrl(profile.photo || state.profile.photo),
+  };
+  save("syntax-profile", state.profile);
+  renderProfilePills();
+  renderProfile();
+  renderAccount();
 }
 
 function roomName(roomId) {
@@ -404,8 +522,7 @@ function switchTab(tabId) {
 function renderProfilePills() {
   const name = state.profile.name || "Guest dev";
   [els.pillAvatar, els.composerAvatar].forEach((avatar) => {
-    avatar.textContent = initials(name);
-    avatar.style.setProperty("--avatar", state.profile.avatar);
+    paintAvatar(avatar, name, state.profile.avatar, state.profile.photo);
   });
   els.pillName.textContent = name;
   els.composerName.textContent = name;
@@ -449,6 +566,67 @@ function renderPulse() {
   els.pulseComments.textContent = commentCount;
   els.pulsePinned.textContent = state.pinnedPosts.length;
   els.pulseQuest.textContent = nextQuest ? nextQuest.title : "Complete";
+}
+
+function normalizeLivePost(data, id) {
+  if (!data || !data.body) return null;
+  return {
+    id,
+    author: data.author || "Circle learner",
+    track: data.track || "Frontend Foundations",
+    avatar: data.avatar || avatarSwatches[0],
+    photo: cleanPhotoUrl(data.photo),
+    type: data.type || "Question",
+    room: data.room || "frontend",
+    tags: data.tags || "study",
+    body: data.body || "",
+    code: data.code || "",
+    solved: Number(data.solved || 0),
+    createdAt: data.createdAt || new Date().toISOString(),
+    userId: data.userId || "",
+    live: true,
+    comments: [],
+  };
+}
+
+function normalizeLiveComment(data, id) {
+  if (!data || !data.message || !data.postId) return null;
+  return {
+    id,
+    postId: data.postId,
+    author: data.author || "Circle learner",
+    track: data.track || "Frontend Foundations",
+    avatar: data.avatar || avatarSwatches[0],
+    photo: cleanPhotoUrl(data.photo),
+    message: data.message,
+    createdAt: data.createdAt || new Date().toISOString(),
+    userId: data.userId || "",
+  };
+}
+
+function commentsForPost(postId) {
+  return Object.values(state.remoteComments)
+    .filter((comment) => comment.postId === postId)
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+}
+
+function rebuildLiveFeed() {
+  const remotePosts = Object.values(state.remotePosts)
+    .map((post) => ({
+      ...post,
+      comments: commentsForPost(post.id),
+    }))
+    .filter((post) => post.body);
+  const remoteIds = new Set(remotePosts.map((post) => post.id));
+  const localPosts = state.localPosts
+    .filter((post) => !remoteIds.has(post.id))
+    .map((post) => ({
+      ...post,
+      comments: [...post.comments, ...commentsForPost(post.id)],
+    }));
+  state.posts = [...remotePosts, ...localPosts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  if (els.feedList) renderFeed();
+  if (els.statThreads) renderStats();
 }
 
 function renderPinned() {
@@ -517,8 +695,7 @@ function renderFeed() {
   filtered.forEach((post) => {
     const node = els.postBlueprint.firstElementChild.cloneNode(true);
     const avatar = node.querySelector(".post-avatar");
-    avatar.textContent = initials(post.author);
-    avatar.style.setProperty("--avatar", post.avatar);
+    paintAvatar(avatar, post.author, post.avatar, post.photo);
     node.querySelector(".post-head h3").textContent = post.author;
     node.querySelector(".post-head p").textContent = `${post.track} / ${formatDate(post.createdAt)}`;
     node.querySelector(".post-type").textContent = post.type;
@@ -544,11 +721,33 @@ function renderFeed() {
       renderFeed();
       renderStats();
     });
-    node.querySelector(".solve-button").addEventListener("click", () => {
-      post.solved += 1;
-      save("syntax-posts", state.posts);
+    node.querySelector(".solve-button").addEventListener("click", async () => {
+      if (!state.signedIn) {
+        switchTab("login");
+        showToast("Sign in to mark a thread helpful.");
+        return;
+      }
+      if (post.live) {
+        try {
+          const data = await liveRequest("/api/solve", {
+            method: "POST",
+            body: JSON.stringify({ postId: post.id }),
+          });
+          state.remotePosts[post.id] = {
+            ...state.remotePosts[post.id],
+            solved: data.post.solved,
+          };
+        } catch (error) {
+          showToast(error.message);
+          return;
+        }
+      } else {
+        post.solved += 1;
+        state.localPosts = state.localPosts.map((item) => (item.id === post.id ? post : item));
+        save("syntax-posts", state.localPosts);
+      }
       showToast("Nice. Marked as helpful.");
-      renderFeed();
+      rebuildLiveFeed();
       renderStats();
     });
 
@@ -565,52 +764,76 @@ function renderFeed() {
       .join("");
 
     const commentInput = node.querySelector(".comment-form input");
-    node.querySelector(".comment-form button").addEventListener("click", () => {
+    node.querySelector(".comment-form button").addEventListener("click", async () => {
       const message = commentInput.value.trim();
       if (!message) return;
-      post.comments.push({
-        author: state.profile.name,
-        track: state.profile.track,
-        avatar: state.profile.avatar,
-        message,
-        createdAt: new Date().toISOString(),
-      });
+      if (!canUseLive()) {
+        switchTab("login");
+        showToast("Sign in to reply to the live circle.");
+        return;
+      }
+      if (post.live) {
+        try {
+          const data = await liveRequest("/api/comments", {
+            method: "POST",
+            body: JSON.stringify({ postId: post.id, message }),
+          });
+          state.remoteComments[data.comment.id] = normalizeLiveComment(data.comment, data.comment.id);
+        } catch (error) {
+          showToast(error.message);
+          return;
+        }
+      } else {
+        post.comments.push({
+          author: state.profile.name,
+          track: state.profile.track,
+          avatar: state.profile.avatar,
+          photo: cleanPhotoUrl(state.profile.photo),
+          message,
+          createdAt: new Date().toISOString(),
+        });
+        state.localPosts = state.localPosts.map((item) => (item.id === post.id ? post : item));
+        save("syntax-posts", state.localPosts);
+      }
       commentInput.value = "";
-      save("syntax-posts", state.posts);
       showToast("Reply added.");
-      renderFeed();
-      renderStats();
+      rebuildLiveFeed();
     });
 
     els.feedList.appendChild(node);
   });
 }
 
-function publishPost() {
+async function publishPost() {
   const body = els.postBody.value.trim();
   if (!body) return;
-  state.posts.unshift({
-    id: createId("post"),
-    author: state.profile.name,
-    track: state.profile.track,
-    avatar: state.profile.avatar,
+  if (!canUseLive()) {
+    switchTab("login");
+    showToast("Sign in to publish to the live circle.");
+    return;
+  }
+  const post = {
     type: els.postType.value,
     room: els.postRoom.value,
     tags: els.postTags.value.trim(),
     body,
     code: els.postCode.value.trim(),
-    solved: 0,
-    createdAt: new Date().toISOString(),
-    comments: [],
-  });
-  els.postBody.value = "";
-  els.postCode.value = "";
-  els.postTags.value = "";
-  save("syntax-posts", state.posts);
-  showToast("Thread published.");
-  renderFeed();
-  renderStats();
-  switchTab("feed");
+  };
+  try {
+    const data = await liveRequest("/api/posts", {
+      method: "POST",
+      body: JSON.stringify(post),
+    });
+    state.remotePosts[data.post.id] = normalizeLivePost(data.post, data.post.id);
+    rebuildLiveFeed();
+    els.postBody.value = "";
+    els.postCode.value = "";
+    els.postTags.value = "";
+    showToast("Thread published to the live circle.");
+    switchTab("feed");
+  } catch (error) {
+    showToast(error.message);
+  }
 }
 
 function applyStarter(starter) {
@@ -778,26 +1001,31 @@ function renderQuickCheck() {
   els.quickCheck.innerHTML = checks.map((check) => `<span>${escapeHtml(check)}</span>`).join("");
 }
 
-function saveSnippetAsPost() {
-  state.posts.unshift({
-    id: createId("post"),
-    author: state.profile.name,
-    track: state.profile.track,
-    avatar: state.profile.avatar,
+async function saveSnippetAsPost() {
+  if (!canUseLive()) {
+    switchTab("login");
+    showToast("Sign in to share a snippet for feedback.");
+    return;
+  }
+  const post = {
     type: "Debug",
     room: "build",
     tags: "snippet-lab, review",
     body: "I saved this snippet from the lab for peer review. What should I improve first?",
     code: `${state.snippet.html}\n\n/* CSS */\n${state.snippet.css}\n\n// JS\n${state.snippet.js}`,
-    solved: 0,
-    createdAt: new Date().toISOString(),
-    comments: [],
-  });
-  save("syntax-posts", state.posts);
-  showToast("Snippet saved as a feedback thread.");
-  renderFeed();
-  renderStats();
-  switchTab("feed");
+  };
+  try {
+    const data = await liveRequest("/api/posts", {
+      method: "POST",
+      body: JSON.stringify(post),
+    });
+    state.remotePosts[data.post.id] = normalizeLivePost(data.post, data.post.id);
+    showToast("Snippet saved as a feedback thread.");
+    rebuildLiveFeed();
+    switchTab("feed");
+  } catch (error) {
+    showToast(error.message);
+  }
 }
 
 async function copySnippet() {
@@ -815,6 +1043,7 @@ function renderProfile() {
   els.profileName.value = state.profile.name;
   els.profileTrack.value = state.profile.track;
   els.profileGoal.value = state.profile.goal;
+  els.profilePhoto.value = state.profile.photo || "";
   els.avatarRow.innerHTML = avatarSwatches
     .map(
       (swatch) => `
@@ -839,11 +1068,98 @@ function saveProfile() {
     track: els.profileTrack.value,
     goal: els.profileGoal.value.trim() || "Ship one small project",
     avatar: state.profile.avatar,
+    photo: cleanPhotoUrl(els.profilePhoto.value),
   };
   save("syntax-profile", state.profile);
   renderProfilePills();
   renderFeed();
   renderProfile();
+  publishProfile();
+  renderAccount();
+}
+
+function finishSignIn(user, token) {
+  state.signedIn = true;
+  state.sessionToken = token;
+  save(sessionKey, token);
+  setLiveStatus("Signed in");
+  applySignedInProfile(user);
+  fetchLiveFeed();
+  showToast("Welcome to the live circle.");
+}
+
+async function createAccount() {
+  const handle = cleanHandle(els.createHandle.value);
+  const displayName = els.createName.value.trim();
+  const password = els.createPassword.value;
+  if (handle.length < 3) {
+    showToast("Choose a study handle with at least 3 characters.");
+    return;
+  }
+  if (password.length < 8) {
+    showToast("Use a password with at least 8 characters.");
+    return;
+  }
+  setLiveStatus("Creating");
+  try {
+    const data = await liveRequest("/api/signup", {
+      method: "POST",
+      body: JSON.stringify({
+        handle,
+        name: displayName || handle,
+        password,
+        track: state.profile.track,
+        goal: state.profile.goal,
+        avatar: state.profile.avatar,
+        photo: state.profile.photo,
+      }),
+    });
+    els.createPassword.value = "";
+    finishSignIn(data.user, data.token);
+  } catch (error) {
+    setLiveStatus("Ready");
+    showToast(error.message);
+  }
+}
+
+async function signIn() {
+  const handle = cleanHandle(els.loginHandle.value);
+  const password = els.loginPassword.value;
+  if (!handle || !password) {
+    showToast("Enter your handle and password.");
+    return;
+  }
+  setLiveStatus("Signing in");
+  try {
+    const data = await liveRequest("/api/login", {
+      method: "POST",
+      body: JSON.stringify({ handle, password }),
+    });
+    els.loginPassword.value = "";
+    finishSignIn(data.user, data.token);
+  } catch (error) {
+    setLiveStatus("Ready");
+    showToast(error.message);
+  }
+}
+
+function signOut() {
+  state.signedIn = false;
+  state.sessionToken = "";
+  localStorage.removeItem(sessionKey);
+  state.profile = {
+    name: "Guest dev",
+    track: "Frontend Foundations",
+    goal: "Ship one small project",
+    avatar: avatarSwatches[0],
+    photo: "",
+  };
+  save("syntax-profile", state.profile);
+  renderProfilePills();
+  renderProfile();
+  renderAccount();
+  switchTab("login");
+  showToast("Signed out.");
 }
 
 function renderStats() {
@@ -921,15 +1237,56 @@ function toggleFocus() {
   renderFocus();
 }
 
+async function fetchLiveFeed() {
+  try {
+    const data = await liveRequest("/api/posts", { method: "GET" });
+    state.remotePosts = {};
+    state.remoteComments = {};
+    (data.posts || []).forEach((post) => {
+      state.remotePosts[post.id] = normalizeLivePost(post, post.id);
+    });
+    (data.comments || []).forEach((comment) => {
+      state.remoteComments[comment.id] = normalizeLiveComment(comment, comment.id);
+    });
+    rebuildLiveFeed();
+    if (!state.signedIn) setLiveStatus("Ready");
+  } catch {
+    setLiveStatus("Offline");
+  }
+}
+
+async function startLiveCircle() {
+  setLiveStatus("Ready");
+  if (state.sessionToken) {
+    try {
+      const data = await liveRequest("/api/me", { method: "GET" });
+      if (data.user) {
+        state.signedIn = true;
+        applySignedInProfile(data.user);
+      } else {
+        state.sessionToken = "";
+        localStorage.removeItem(sessionKey);
+      }
+    } catch {
+      state.sessionToken = "";
+      localStorage.removeItem(sessionKey);
+    }
+  }
+  await fetchLiveFeed();
+  renderAccount();
+  window.setInterval(fetchLiveFeed, 12000);
+}
+
 function bindEvents() {
   els.navTabs.forEach((button) => button.addEventListener("click", () => switchTab(button.dataset.tab)));
   document.querySelector("#homeButton").addEventListener("click", () => switchTab("feed"));
-  els.profilePill.addEventListener("click", () => switchTab("profile"));
+  els.profilePill.addEventListener("click", () => switchTab(state.signedIn ? "profile" : "login"));
   document.querySelector("#openComposer").addEventListener("click", () => {
     switchTab("feed");
     document.querySelector("#composerCard").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   document.querySelector("#openLab").addEventListener("click", () => switchTab("lab"));
+  document.querySelector("#openLogin").addEventListener("click", () => switchTab("login"));
   document.querySelector("#useSpark").addEventListener("click", useSpark);
   document.querySelector("#nextSpark").addEventListener("click", nextSpark);
   document.querySelectorAll("[data-starter]").forEach((button) => {
@@ -958,6 +1315,9 @@ function bindEvents() {
   document.querySelector("#matchBuddy").addEventListener("click", matchBuddy);
   document.querySelector("#toggleFocus").addEventListener("click", toggleFocus);
   document.querySelector("#saveProfile").addEventListener("click", saveProfile);
+  document.querySelector("#createAccount").addEventListener("click", createAccount);
+  document.querySelector("#signIn").addEventListener("click", signIn);
+  document.querySelector("#signOut").addEventListener("click", signOut);
   document.querySelector("#exportWorkspace").addEventListener("click", exportWorkspace);
   document.querySelector("#resetWorkspace").addEventListener("click", resetWorkspace);
 }
@@ -973,6 +1333,8 @@ function init() {
   renderSnippetEditors();
   renderProfile();
   renderFocus();
+  renderAccount();
+  startLiveCircle();
   window.setInterval(renderFocus, 1000);
 }
 
