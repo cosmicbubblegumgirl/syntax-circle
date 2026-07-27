@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Syntax Circle</string>
+    <string name="title_activity_main">Syntax Circle</string>
+    <string name="package_name">com.quantumcupcake.syntaxcircle</string>
+    <string name="custom_url_scheme">com.quantumcupcake.syntaxcircle</string>
+</resources>

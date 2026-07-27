@@ -1,0 +1,20 @@
+{
+  "appId": "com.quantumcupcake.syntaxcircle",
+  "appName": "Syntax Circle",
+  "webDir": "mobile/www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 850,
+      "backgroundColor": "#101917",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#101917"
+    }
+  }
+}

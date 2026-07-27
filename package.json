@@ -1,0 +1,25 @@
+{
+  "name": "syntax-circle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Syntax Circle mobile workspace.",
+  "scripts": {
+    "mobile:prepare": "node scripts/prepare-mobile.js",
+    "mobile:sync": "npm run mobile:prepare && cap sync",
+    "android:open": "npm run mobile:sync && cap open android",
+    "android:apk": "powershell -ExecutionPolicy Bypass -File scripts/build-android-debug.ps1",
+    "ios:sync": "npm run mobile:prepare && cap sync ios",
+    "ios:open": "npm run ios:sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/app": "^7.0.2",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.4.3",
+    "@capacitor/splash-screen": "^7.0.2",
+    "@capacitor/status-bar": "^7.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

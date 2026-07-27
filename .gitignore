@@ -1,0 +1,14 @@
+node_modules/
+mobile/www/
+android/.gradle/
+android/app/build/
+android/build/
+ios/App/build/
+ios/App/Pods/
+ios/App/DerivedData/
+*.apk
+*.aab
+*.ipa
+*.keystore
+*.jks
+local.properties
